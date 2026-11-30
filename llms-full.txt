@@ -1,0 +1,441 @@
+# Argolink — Full Machine-Readable Catalog
+
+> Konsultan perizinan usaha, perpajakan, sertifikasi & penempatan PMI Indonesia. Senin–Sabtu, 08.00–20.00 WIB. WhatsApp: 0812-2234-5856. Kantor: Andalusia Garden Cluster Granada No.11, Jl. Abdi Negara II, Kel. Mangkubumi, Kota Tasikmalaya. Garansi tertulis 100% uang kembali bila izin gagal terbit karena proses kami.
+
+## Layanan Utama (SERVICES)
+
+- NIB & OSS-RBA — mulai Rp 682,5rb, durasi 1 hari kerja. Nomor Induk Berusaha via OSS. Fondasi legal semua usaha — proses cepat, resmi pemerintah. URL: https://argolink.com/layanan/nib
+- Pendirian PT & PMA — mulai Rp 6,825jt, durasi 3-7 hari kerja. Badan usaha paling kredibel untuk investasi, tender, dan skala besar. Akta resmi + SK Kemenkumham. URL: https://argolink.com/layanan/pt
+- Pendirian CV & Firma — mulai Rp 2,925jt, durasi 2-3 hari kerja. Ideal untuk UMKM yang siap naik kelas. Murah, cepat, dan diakui lembaga keuangan. URL: https://argolink.com/layanan/cv
+- Sertifikasi Halal — mulai Rp 2,34jt, durasi 14-30 hari. Wajib bagi produk F&B (UU JPH). Proses via SEHATI — kami urus sampai label halal terbit. URL: https://argolink.com/layanan/halal
+- Izin Edar BPOM & PIRT — mulai Rp 4,875jt, durasi 30-60 hari. Jualan produk legally di marketplace & toko. MD untuk suplemen, PIRT untuk makanan olahan. URL: https://argolink.com/layanan/bpom
+- PBG & SLF — mulai Rp 3,9jt, durasi 14-30 hari. Persetujuan Bangunan Gedung + Sertifikat Laik Fungsi — syarat buka usaha berbasis lokasi. URL: https://argolink.com/layanan/pbg
+- Izin Lingkungan (AMDAL/UKL-UPL) — mulai Rp 14,625jt, durasi 30-90 hari. Legalitas lingkungan sesuai PP 22/2021 — penting untuk pabrik, tambang, dan konstruksi. URL: https://argolink.com/layanan/lingkungan
+- SNI & Sertifikasi Mutu — mulai Rp 9,75jt, durasi 60-90 hari. Standar nasional produk — buka akses tender dan kepercayaan pasar modern. URL: https://argolink.com/layanan/sni
+- Izin Pariwisata & Hotel — mulai Rp 4,875jt, durasi 14-21 hari. TDAU, Sertifikat Usaha Pariwisata, hingga pendirian travel & wisata bahari. URL: https://argolink.com/layanan/pariwisata
+- Izin Klinik & Farmasi — mulai Rp 14,625jt, durasi 30-60 hari. SIPA, SIA, SIKIA hingga izin apotek — kami paham betul regulasi Kemenkes. URL: https://argolink.com/layanan/kesehatan
+- Izin Logistik & Angkutan — mulai Rp 6,825jt, durasi 21-45 hari. TDUP, Izin Niaga, hingga armada perizinan gudang & distribusi antar-pulau. URL: https://argolink.com/layanan/logistik
+- IUP / IUPK & Energi — mulai Rp 48,75jt, durasi 90-180 hari. Perizinan tambang, pengolahan, dan energi terbarukan bersama tim ahli komoditas. URL: https://argolink.com/layanan/tambang
+- Izin Umroh (PPIU) — mulai Rp 23,4jt, durasi 30-45 hari. Legalitas travel umroh resmi Kemenag: SIPU & SPPU via SIMPONI. Jamaah aman, travel naik kelas. URL: https://argolink.com/layanan/ppi-umroh
+- Izin Haji (PPIH) — mulai Rp 48,75jt, durasi 60-120 hari. Puncak legalitas travel ibadah — izin PPIH Kemenag. Modal, dokumen & uji kelayakan kami pandu penuh. URL: https://argolink.com/layanan/ppi-haji
+- Registrasi IATA — mulai Rp 20,475jt, durasi 45-90 hari. Akreditasi IATA untuk terbitkan tiket internasional resmi — standar global, akses BSP & komisi penuh. URL: https://argolink.com/layanan/iata
+- Izin Usaha Arab Saudi (MISA) — mulai Rp 87,75jt, durasi 60-120 hari. Ekspansi ke Arab Saudi era Vision 2030: lisensi MISA, CR & kepatuhan lokal — tim internasional kami. URL: https://argolink.com/layanan/saudi-arabia
+- RKAB & Kepatuhan Tambang — mulai Rp 15,6jt, durasi 30-90 hari. RKAB 3 tahunan, perpanjangan IUP/IUPK, izin angkut & jual via MODI — kepatuhan penuh ESDM-Minerba. URL: https://argolink.com/layanan/rkab-tambang
+- PT Perorangan (Cipta Kerja) — mulai Rp 1.462,5rb, durasi 1-3 hari kerja. Badan usaha tanpa notaris via OSS — modal tanpa minimum, NIB sebagai identitas. Paling murah & tercepat untuk wirausaha. URL: https://argolink.com/layanan/pt-perorangan
+- Koperasi, Yayasan & Perkumpulan — mulai Rp 6,825jt, durasi 7-14 hari kerja. Badan hukum sosial & anggota: RKSM koperasi, akta yayasan, sampai SK Kemenkumham — lengkap dengan NPWP & NIB. URL: https://argolink.com/layanan/koperasi-yayasan
+- Pendaftaran Merek (DJKI) — mulai Rp 1,755jt, durasi 6-12 bulan. Lindungi brand Anda sebelum dibajak: cek ketersediaan, pengajuan online DJKI, perlindungan 10 tahun — per kelas Nice. URL: https://argolink.com/layanan/merek
+- Paten, Hak Cipta & Desain Industri — mulai Rp 4,875jt, durasi 1-24 bulan. Perlindungan invensi (20 tahun), paten sederhana, hak cipta karya & desain industri — draft klaim sampai substantif examination. URL: https://argolink.com/layanan/paten-hki
+- API-U / API-P & Ekspor Impor — mulai Rp 2,925jt, durasi 3-7 hari kerja. Angka Pengenal Impor-Ekspor via NIB, izin barang tertentu, sampai fasilitas PLB/KBN — buka pintu pasar global usaha Anda. URL: https://argolink.com/layanan/api-impex
+- HS Code & COO (Form E/ATIGA) — mulai Rp 1.462,5rb, durasi 1-7 hari kerja. Klasifikasi barang & Sertifikat Asal preferensi — nikmati tarif bea 0% via FTA/ATIGA dan hindari shipping hold di Bea Cukai. URL: https://argolink.com/layanan/hscoo
+- ISO 9001/14001/45001/22000 — mulai Rp 24,375jt, durasi 60-90 hari. Sertifikasi sistem manajemen mutu, lingkungan, K3 & keamanan pangan via LS akreditasi KAN — syarat tender & buyer global. URL: https://argolink.com/layanan/iso
+- SMK3 & Kepatuhan K3 — mulai Rp 14,625jt, durasi 30-60 hari. Sistem Manajemen Keselamatan Kesehatan Kerja (PP 50/2012) — wajib untuk perusahaan ≥100 pekerja atau berisiko tinggi, plus pembentukan P2K3. URL: https://argolink.com/layanan/smk3
+- RPTKA, Notifikasi & KITAS Expatriat — mulai Rp 6,825jt, durasi 7-14 hari kerja. Pekerja asing legal di perusahaan Anda: RPTKA, notifikasi (ex-IMTA), VITAS/KITAS index kerja, sampai KITAP & penanganan DKPTKA. URL: https://argolink.com/layanan/rptka-kitas
+- Izin Alkes & PKRT (AKL/AKD) — mulai Rp 6,825jt, durasi 45-90 hari. Izin edar alat kesehatan & perlengkapan PKRT: AKD lokal, AKL impor, IPAK distributor — semua kelas risiko A sampai D Kemenkes. URL: https://argolink.com/layanan/alkes
+- Izin Lembaga Pendidikan & Kursus — mulai Rp 7,8jt, durasi 30-90 hari. Pendirian LKP/lembaga kursus & pelatihan: izin operasional, NPSN, sampai akreditasi BAN-PNF — siap serap program government. URL: https://argolink.com/layanan/pendidikan
+- PSE Komdigi (Digital Platform) — mulai Rp 4,875jt, durasi 7-21 hari. Tanda Daftar Penyelenggara Sistem Elektronik — wajib untuk website/aplikasi/OCR. Hindari pemblokiran & patuhi UU PDP. URL: https://argolink.com/layanan/pse-komdigi
+- LKPM & Kepatuhan OSS Tahunan — mulai Rp 2,925jt, durasi 2-5 hari kerja. Laporan Kegiatan Penanaman Modal berkala (triwulan/semester/tahunan) — syarat perpanjangan izin & RPTKA, antisipasi pencabutan NIB. URL: https://argolink.com/layanan/lkpm
+- Izin B3, TPS LB3 & PROPER — mulai Rp 19,5jt, durasi 30-120 hari. Pengelolaan limbah B3: izin simpan/angkut/olah, TPS LB3, PROPER biru-hijau-emas — kepatuhan lingkungan penuh KLHK/DLH. URL: https://argolink.com/layanan/b3-proper
+- Pendirian Entitas Luar Negeri — mulai Rp 35,1jt, durasi 1 hari-8 minggu. Ekspansi global: Pte Ltd Singapura, Sdn Bhd Malaysia, Free Zone Dubai, US LLC, Hong Kong, sampai Saudi MISA — bank account & compliance penuh. URL: https://argolink.com/layanan/ekspansi-asing
+- Kantor Perwakilan Asing (KPPA) — mulai Rp 23,4jt, durasi 2-3 minggu. Hadir di Indonesia tanpa pendirian PT PMA — kantor perwakilan resmi via BKPM/OSS untuk riset pasar & koordinasi regional. URL: https://argolink.com/layanan/kppa
+- BPJS Ketenagakerjaan & Kesehatan — mulai Rp 1,755jt, durasi 3-5 hari kerja. Penuhi kewajiban ketenagakerjaan perusahaan: registrasi program JHT, JKK, JKM, JP & BPJS Kesehatan untuk seluruh karyawan. URL: https://argolink.com/layanan/bpjs
+- Sertifikat Higiene Sanitasi — mulai Rp 2,925jt, durasi 1-2 minggu. Wajib bagi usaha makanan & minuman dari Dinas Kesehatan — restoran, kafe, katering, cloud kitchen, hingga kantin sekolah. URL: https://argolink.com/layanan/higiene-sanitasi
+- Izin Terbit Reklame — mulai Rp 4,875jt, durasi 1-3 minggu. Pasang billboard, videotron, banner, atau neon box secara legal — sesuai perda & retribusi daerah setempat. URL: https://argolink.com/layanan/reklame
+
+## KepatuhanPRO — Langganan Kepatuhan Usaha (recurring)
+
+Langganan bulanan/tahunan: LKPM OSS-RBA, SPT Masa PPN & PPh 21/23, monitoring masa berlaku izin, payroll & kepatuhan sektoral. Halaman: https://argolink.com/kepatuhan-pro. Paket:
+
+- KepatuhanPRO Starter — Rp 1.267.500/bulan atau Rp 6.500.000/tahun (hemat 2 bulan). UMKM & usaha perorangan yang belum pernah kena denda — dan tidak ingin pernah. Pesan: https://argolink.com/checkout?paket=kepatuhan-starter
+- KepatuhanPRO Growth — Rp 2.910.000/bulan atau Rp 19.400.000/tahun (hemat 2 bulan). PT/CV aktif dengan omzet jalan — tim pajak penuh tanpa rekrut pegawai. Pesan: https://argolink.com/checkout?paket=kepatuhan-growth
+- KepatuhanPRO Scale — Rp 7.785.000/bulan atau Rp 51.900.000/tahun (hemat 2 bulan). Perusahaan menengah-besar: siap tender, siap audit, siap due diligence investor. Pesan: https://argolink.com/checkout?paket=kepatuhan-scale
+
+## Katalog Lengkap per Divisi (31 divisi)
+
+### Perizinan Ibadah & Perjalanan Haji-Umrah (travel-haji-umrah)
+Kategori: https://argolink.com/katalog/travel-haji-umrah
+- PPIU — Penyelenggara Perjalanan Ibadah Umrah — mulai Rp 23.625.000, timeline 90–120 hari. Izin dasar yang WAJIB dimiliki sebelum bisa mengajukan PIHK (Haji Khusus). Kami urus dari PT dengan KBLI 79122, SIUP Pariwisata (TDUP) aktif, NIB via OSS, NPWP badan, rekening khusus operasional, registrasi SISKOPATUH, hingga rekomendasi Kanwil Kemenag setempat.
+- PIHK — Penyelenggara Ibadah Haji Khusus (Haji Plus) — mulai Rp 39.375.000, timeline 120–150 hari (setelah PPIU 2 tahun aktif). Izin paling bernilai untuk travel besar: membuka kuota haji plus di luar kuota reguler dengan harga premium. Syarat intinya PPIU aktif 2 tahun, track record minimal 2.000 jamaah umrah, laporan keuangan auditan 2 tahun, nol keluhan signifikan, dan rekomendasi asosiasi/dewan penasehat.
+- Izin Keberangkatan Haji Plus (Kuota Tambahan) — mulai Rp 7.500.000, timeline 30–60 hari per musim haji. Layanan tahunan untuk travel yang sudah memegang PIHK: pengajuan kuota tambahan tiap musim haji. Proses cepat, permintaan stabil, dan klien kami umumnya repeat order setiap musim.
+- Sertifikasi Tour Leader (Pemandu Jamaah Haji-Umrah) — mulai Rp 7.500.000, timeline 30–60 hari termasuk training & ujian. Tour leader haji-umrah wajib bersertifikat resmi Kemenag (valid 5 tahun) yang membuktikan kompetensi kepemimpinan jamaah, pengetahuan ibadah, dan manajemen krisis. Syarat: SMA/SMK, pengalaman guide 1–2 tahun, pelatihan 40 jam, ujian teori & praktik.
+- Sertifikasi Tour Guide (Kemenpar) — mulai Rp 5.250.000, timeline 15–30 hari. Lisensi pemandu wisata resmi Kemenpar (valid 5 tahun) — prasyarat bekerja sebagai guide profesional. Mencakup pelatihan 20 jam, ujian lisan & praktik, hingga sertifikat resmi.
+- Paket Legalitas Perusahaan untuk Bisnis Haji-Umrah — mulai Rp 4.500.000, timeline 60–90 hari. Paket all-in-one untuk pelaku baru: pendirian PT (akta & SK Kemenkumham), NIB & NPWP, SIUP Pariwisata (TDUP), izin OSS lengkap, virtual office 1 tahun bila diperlukan, dan setup akun SISKOPATUH — langsung siap mengajukan PPIU.
+- Perpajakan & Keuangan Bisnis Haji-Umrah — mulai Rp 3.000.000. Travel haji-umrah punya regulasi pajak khusus — terutama penempatan dana jamaah (escrow). Kami bantu setup NPWP & PKP, struktur akun escrow yang tax-compliant, laporan SPT tahunan, dan perencanaan keuangan bisnis.
+- Perpanjangan PPIU/PIHK (Siklus 5 Tahun) — mulai Rp 12.000.000, timeline 60–90 hari sebelum izin kedaluwarsa. PPIU & PIHK berlaku 5 tahun. Kami menangani verifikasi dokumen, pembaruan data, persiapan laporan compliance, pengajuan ke Kemenag, dan follow-up hingga izin baru terbit — bisnis tetap legal tanpa jeda.
+- Audit Compliance PPIU/PIHK (Persiapan Pra-Audit) — mulai Rp 7.500.000. Kemenag rutin mengaudit PPIU/PIHK. Kami bantu travel mempersiapkan diri: review kelengkapan dokumen, pengecekan kesesuaian dengan peraturan terbaru, identifikasi gap, sesi mock audit, dan training staf.
+
+### Perizinan Pariwisata & Perhotelan (pariwisata-perhotelan)
+Kategori: https://argolink.com/katalog/pariwisata-perhotelan
+- Tanda Daftar Usaha Pariwisata (TDUP) — mulai Rp 18.000.000, timeline ± 30–60 hari. Tanda daftar usaha pariwisata status Efektif untuk travel, restoran, coffee shop, dan event organizer — sekaligus prasyarat pengajuan PPIU.
+- Izin Usaha Hotel — mulai Rp 22.500.000. Paket lengkap operasional hotel: NIB dengan KBLI perhotelan, sertifikat standar usaha hotel, Sertifikat Laik Fungsi (SLF), dan izin operasional.
+- Pengurusan MICE (Meeting, Incentive, Conference, Exhibition) — mulai Rp 17.550.000. Untuk event organizer profesional yang membutuhkan konvensi & licensing ruang acara skala besar.
+- BPW — Biro Perjalanan Wisata (Izin Dasar Travel) — mulai Rp 12.000.000. Pendaftaran biro perjalanan wisata dalam sistem TDUP Kemenpar — prasyarat sebelum mengajukan PPIU/PIHK. Termasuk dalam paket TDUP.
+- Sertifikasi Laik Hygiene Sanitasi (Restoran/Hotel) — mulai Rp 5.250.000. Sertifikasi laik hygiene sanitasi untuk jasa boga, katering, dan restoran melalui audit Dinkes setempat.
+- Sertifikasi Halal untuk Produk Hospitality — mulai Rp 6.750.000. Sertifikat halal BPJPH untuk hotel dengan katering halal — fatwa MUI terintegrasi dalam prosesnya.
+
+### ISO & Sertifikasi Mutu Internasional (iso-sertifikasi-internasional)
+Kategori: https://argolink.com/katalog/iso-sertifikasi-internasional
+- ISO 9001:2015 — Quality Management System — mulai Rp 13.500.000. Sistem manajemen mutu: konsultasi, audit internal, dan pembuktian komitmen kualitas kepada pelanggan/mitra.
+- ISO 14001:2015 — Environmental Management — mulai Rp 13.500.000. Sistem manajemen lingkungan — kredensial green tourism dan praktik bisnis berkelanjutan.
+- ISO 45001:2018 — Health & Safety Management — mulai Rp 13.500.000. Sistem manajemen K3. Kritis untuk travel haji/umrah sebagai bentuk pengelolaan risiko dan komitmen keselamatan jamaah.
+- ISO 27001:2022 — Information Security Management — mulai Rp 18.000.000. Keamanan informasi untuk perusahaan dengan sistem digital/booking online: perlindungan data pelanggan dan standar keamanan siber global.
+- Bundel “Travel Excellence Certification” — mulai Rp 45.000.000. ISO 9001 + ISO 14001 + ISO 45001 dalam satu paket dengan diskon bundel Rp 11,7 juta — profesional di tiga dimensi sekaligus: mutu, lingkungan, keselamatan.
+
+### Pendirian Badan Usaha (pendirian-badan-usaha)
+Kategori: https://argolink.com/katalog/pendirian-badan-usaha
+- Pendirian PT (Perseroan Terbatas) — 6 pilihan paket — mulai Rp 3.000.000. Dari PT Perorangan yang ringan hingga paket premium all-in-one dengan izin lengkap dan virtual office.
+- Pendirian CV (Commanditaire Vennootschap) — 3 paket — mulai Rp 3.375.000. CV Dasar Rp 4,395 juta; CV + Izin Rp 8,775 juta; CV + Izin + Virtual Office Rp 13,455 juta.
+- Pendirian Firma — 3 paket — mulai Rp 3.375.000. Untuk kemitraan profesional: Firma Dasar Rp 4,395 juta; Firma + Izin Rp 8,775 juta; Firma + Izin + Virtual Office Rp 13,455 juta.
+- Pendirian Persekutuan Perdata — 3 paket — mulai Rp 3.375.000. Persekutuan Perdata Dasar Rp 4,395 juta; + Izin Rp 8,775 juta; + Izin + Virtual Office Rp 13,455 juta.
+- Pendirian Yayasan — 3 paket — mulai Rp 4.500.000. Yayasan Dasar Rp 3,9 juta; Yayasan + Izin Rp 11,7 juta; Yayasan + Izin + Virtual Office Rp 16,38 juta.
+- Pendirian Perkumpulan — mulai Rp 9.000.000. Perkumpulan + izin dalam satu paket.
+- Pendirian PMA (Penanaman Modal Asing) — 3 paket — mulai Rp 7.875.000. PMA Dasar Rp 10,245 juta; PMA + Izin Rp 20,475 juta; PMA + Izin + Virtual Office Rp 24,18 juta.
+- Pendirian UD (Usaha Dagang) — mulai Rp 8.100.000. UD lengkap: NIB + NPWP + izin usaha.
+- Pendirian Koperasi — mulai Rp 5.250.000. Koperasi (KUD/KSU/koperasi simpan pinjam): badan hukum Kemenkop, RAT, pengurus.
+- Kantor Perwakilan Asing (KPPA) — mulai Rp 18.000.000. Representasi perusahaan asing di Indonesia via BKPM/OSS tanpa badan hukum — jalur validasi pasar.
+
+### Perpajakan & Registrasi (perpajakan-registrasi)
+Kategori: https://argolink.com/katalog/perpajakan-registrasi
+- NPWP Badan — mulai Rp 675.000. Untuk PT, CV, Firma, Yayasan.
+- SKT Badan — mulai Rp 675.000. Surat Keterangan Terdaftar.
+- Pengukuhan PKP — mulai Rp 2.700.000. Penetapan sebagai Pengusaha Kena Pajak.
+- EFIN — mulai Rp 750.000. Electronik Filing Identification Number untuk layanan pajak online.
+
+### Izin Usaha & Perdagangan (izin-usaha-perdagangan)
+Kategori: https://argolink.com/katalog/izin-usaha-perdagangan
+- NIB di OSS — mulai Rp 2.700.000, timeline 3–7 hari kerja. Nomor Induk Berusaha — identitas utama usaha di OSS RBA.
+- SIUP di OSS — mulai Rp 1.350.000. Surat Izin Usaha Perdagangan (Status Efektif).
+- API (Izin Impor) — mulai Rp 1.500.000. Angka Pengenal Importir.
+- NIK Bea Cukai — mulai Rp 1.500.000. Nomor Induk Kepabeanan.
+- IUMK — mulai Rp 2.025.000. Izin Usaha Mikro Kecil untuk UMKM.
+- IUI (Izin Usaha Industri) — mulai Rp 67.500.000. Untuk manufaktur berbasis risiko.
+- KITE — mulai Rp 20.250.000. Kemudahan impor untuk tujuan ekspor.
+- Persetujuan Ekspor (PE) — mulai Rp 12.750.000. Untuk komoditas tertentu (migas, CPO, dll).
+- STP Distributor — mulai Rp 5.250.000. Surat Tanda Pendaftaran Distributor.
+- STPW Waralaba — mulai Rp 18.000.000. Izin operasi waralaba/franchise.
+
+### Perizinan Konstruksi & Properti (konstruksi-properti)
+Kategori: https://argolink.com/katalog/konstruksi-properti
+- SBU + SIUJK K1 — mulai Rp 47.250.000. Kualifikasi kelas kecil, status Efektif.
+- SBU + SIUJK M1 — mulai Rp 60.750.000. Kualifikasi kelas menengah.
+- SBU + SIUJK B1 — mulai Rp 105.300.000. Kualifikasi kelas besar.
+- IMB (Jabodetabek) — mulai Rp 40.500.000. Izin Mendirikan Bangunan untuk kasus yang masih berlaku IMB.
+- PBG — mulai Rp 30.000.000. Persetujuan Bangunan Gedung — pengganti IMB pasca UU Cipta Kerja.
+- SLF — mulai Rp 27.000.000. Sertifikat Laik Fungsi Bangunan.
+
+### Perizinan Lingkungan (perizinan-lingkungan)
+Kategori: https://argolink.com/katalog/perizinan-lingkungan
+- AMDAL — mulai Rp 52.500.000. Analisis Mengenai Dampak Lingkungan untuk kegiatan berdampak penting.
+- UKL-UPL — mulai Rp 22.500.000. Upaya Pengelolaan & Pemantauan Lingkungan.
+- SPPL — mulai Rp 5.250.000. Surat Pernyataan Kesanggupan Pengelolaan Lingkungan.
+
+### Perizinan Kesehatan & Farmasi (kesehatan-farmasi)
+Kategori: https://argolink.com/katalog/kesehatan-farmasi
+- PKRT — mulai Rp 20.250.000. Izin Perbekalan Kesehatan Rumah Tangga (kosmetik & produk rumah tangga).
+- TDG Obat Tradisional — mulai Rp 20.250.000. Tanda Daftar Golongan Obat tradisional.
+- Izin Edar BPOM (MD) — mulai Rp 14.250.000. Makanan/minuman domestik.
+- Izin Edar BPOM (ML) — mulai Rp 22.500.000. Makanan/minuman impor.
+- PIRT — mulai Rp 3.750.000. Produk Industri Rumah Tangga untuk UMKM pangan.
+- Sertifikat Halal BPJPH — mulai Rp 6.750.000. Sertifikasi halal resmi.
+- Izin Klinik — mulai Rp 24.300.000. Izin operasional klinik.
+- PBF — mulai Rp 37.500.000. Izin Pedagang Besar Farmasi.
+- IPAK — mulai Rp 20.250.000. Izin Penyalur Alat Kesehatan.
+- SIA (Surat Izin Apotek) — mulai Rp 18.000.000. Izin mendirikan & menjalankan apotek.
+- SIPA — mulai Rp 5.250.000. Surat Izin Praktik Apoteker.
+- Izin Edar Alat Kesehatan (AKD) — mulai Rp 22.500.000. Izin edar Kemenkes untuk alat kesehatan & alat kesehatan diagnostik in vitro (AKL).
+- Sertifikat Higiene Sanitasi — mulai Rp 2.250.000. Wajib bagi usaha makanan/minuman dari Dinkes — restoran, katering, cloud kitchen.
+
+### Ketenagakerjaan & TKA (ketenagakerjaan-tka)
+Kategori: https://argolink.com/katalog/ketenagakerjaan-tka
+- RPTKA — mulai Rp 22.500.000. Rencana Penggunaan Tenaga Kerja Asing — dasar legal semua TKA.
+- KITAS Investor — mulai Rp 27.000.000. Kartu Izin Tinggal Sementara untuk investor.
+- KITAS Tenaga Kerja — mulai Rp 24.300.000. KITAS untuk tenaga kerja asing dengan indeks kerja.
+- KITAP — mulai Rp 35.100.000. Kartu Izin Tinggal Tetap.
+- Paspor RI (elektronik) — mulai Rp 2.700.000. Paspor Indonesia dengan chip.
+- BPJS Ketenagakerjaan & Kesehatan — mulai Rp 1.350.000. Registrasi & daftar ulang kewajiban ketenagakerjaan untuk seluruh karyawan.
+
+### Keselamatan Kerja (K3) (keselamatan-kerja-k3)
+Kategori: https://argolink.com/katalog/keselamatan-kerja-k3
+- Registrasi K3L — mulai Rp 15.000.000. Uji lab + izin K3L dari OSS.
+- Ahli K3 Umum (Kemnaker) — mulai Rp 9.750.000. Pelatihan 12 hari + sertifikat resmi.
+- Ahli K3 Umum (BNSP) — mulai Rp 5.250.000. Pelatihan 4 hari + uji kompetensi.
+- Ahli K3 Konstruksi — mulai Rp 11.250.000. Sertifikat Kemnaker untuk proyek konstruksi.
+- Ahli K3 Listrik — mulai Rp 12.000.000. Sertifikat Kemnaker untuk instalasi & pemeliharaan listrik.
+- Ahli K3 Kimia — mulai Rp 12.750.000. Sertifikat Kemnaker untuk industri kimia.
+- Sertifikasi APAR — mulai Rp 3.750.000. Pemeriksaan Alat Pemadam Api Ringan.
+- Izin Proteksi Kebakaran — mulai Rp 13.500.000. Sistem keselamatan kebakaran gedung.
+
+### Transportasi & Logistik (transportasi-logistik)
+Kategori: https://argolink.com/katalog/transportasi-logistik
+- SIUJPT — mulai Rp 33.750.000. Surat Izin Usaha Perusahaan Jasa Transportasi.
+- Izin Angkutan Barang — mulai Rp 27.000.000. Izin usaha & izin trayek.
+- Izin Angkutan Penumpang — mulai Rp 30.000.000. Izin usaha & izin trayek.
+
+### Digital & Teknologi (digital-teknologi)
+Kategori: https://argolink.com/katalog/digital-teknologi
+- Izin E-Commerce — mulai Rp 13.500.000. Izin transaksi elektronik.
+- PMSE — mulai Rp 16.500.000. Perdagangan Melalui Sistem Elektronik (Kemendag).
+- PSE — mulai Rp 7.500.000. Penyelenggara Sistem Elektronik (Kominfo) — pendaftaran TDPSE.
+
+### Minuman Beralkohol (minuman-beralkohol)
+Kategori: https://argolink.com/katalog/minuman-beralkohol
+- SIUP-MB Golongan A — mulai Rp 22.500.000. Kadar 1–5% (bir, minuman ringan beralkohol).
+- SIUP-MB Golongan B — mulai Rp 27.000.000. Kadar 5–20% (wine, cider).
+- SIUP-MB Golongan C — mulai Rp 33.000.000. Kadar >20% (spirits, minuman keras).
+- SITU-MB — mulai Rp 12.000.000. Surat Izin Tempat Usaha penjualan minuman beralkohol.
+
+### Sertifikasi Produk & Standar (sertifikasi-produk-standar)
+Kategori: https://argolink.com/katalog/sertifikasi-produk-standar
+- Sertifikasi SNI — mulai Rp 18.000.000. Standar Nasional Indonesia.
+- Sertifikasi Industri Hijau (SIH) — mulai Rp 12.750.000. Standar industri hijau.
+- Sertifikasi CPPOB/GMP — mulai Rp 10.500.000. Cara Produksi Pangan Olahan yang Baik.
+- Sertifikasi Kompetensi BNSP — mulai Rp 3.750.000. Sertifikasi profesi berbagai bidang.
+
+### Perizinan Khusus Lainnya (perizinan-khusus)
+Kategori: https://argolink.com/katalog/perizinan-khusus
+- Izin Operasional Yayasan (TDY) — mulai Rp 6.750.000. Tanda Daftar Yayasan.
+- Izin LKP/LPK — mulai Rp 14.250.000. Lembaga Kursus & Pelatihan.
+- Sertifikat Laik Hygiene Sanitasi — mulai Rp 5.250.000. Untuk rumah makan/restoran.
+- Izin Usaha Penyalur BBM — mulai Rp 52.500.000. Izin usaha niaga BBM.
+- CBAM Registration — mulai Rp 37.500.000. Carbon Border Adjustment Mechanism (Uni Eropa) untuk eksportir.
+
+### Perubahan & Perpanjangan (perubahan-perpanjangan)
+Kategori: https://argolink.com/katalog/perubahan-perpanjangan
+- Perubahan Data Perusahaan — mulai Rp 5.250.000. Update alamat, pengurus, modal (akta + NIB + izin turunan).
+- Perpanjangan Izin Usaha — mulai Rp 3.000.000. Perpanjangan NIB & izin operasional.
+- Penutupan/Pembubaran Perusahaan — mulai Rp 12.000.000. Likuidasi & pencabutan izin — agar tidak meninggalkan kewajiban menggantung.
+
+### Penerbangan & Transportasi Udara (penerbangan)
+Kategori: https://argolink.com/katalog/penerbangan
+- Air Operator Certificate (AOC) — mulai Rp 75.000.000. Sertifikat Operator Maskapai.
+- Sertifikat Standar Angkutan Udara — mulai Rp 37.500.000. Izin angkutan niaga berjadwal/tidak berjadwal.
+
+### Perikanan & Kelautan (perikanan-kelautan)
+Kategori: https://argolink.com/katalog/perikanan-kelautan
+- SIUP (Surat Izin Usaha Perikanan) — mulai Rp 7.500.000. Penangkapan, pengumpulan, budidaya, pengolahan ikan.
+
+### Pertambangan (pertambangan)
+Kategori: https://argolink.com/katalog/pertambangan
+- IUP (Izin Usaha Pertambangan) — mulai Rp 75.000.000. Mineral logam/non-logam: eksplorasi sampai operasi produksi.
+- WIUP (Wilayah Izin Usaha) — mulai Rp 37.500.000. Tahap awal penunjukan wilayah.
+
+### Pertanian & Perkebunan (pertanian-perkebunan)
+Kategori: https://argolink.com/katalog/pertanian-perkebunan
+- Izin Usaha Pertanian — mulai Rp 4.500.000. Via portal SIMPEL (Sistem Perizinan Pertanian Elektronik).
+- Izin Usaha Perkebunan — mulai Rp 15.000.000. Kelapa sawit, karet, kopi, kakao, teh.
+
+### Gudang & Logistik (gudang-logistik)
+Kategori: https://argolink.com/katalog/gudang-logistik
+- Tanda Daftar Gudang (TDG) — mulai Rp 3.000.000. Gudang tertutup, terbuka, silo, tangki.
+
+### Media & Komunikasi (media-komunikasi)
+Kategori: https://argolink.com/katalog/media-komunikasi
+- Izin Prinsip Radio — mulai Rp 15.000.000. Stasiun radio swasta + hak frekuensi.
+- Izin Televisi — mulai Rp 30.000.000. Stasiun televisi swasta.
+- Izin Penyiaran Streaming — mulai Rp 7.500.000. Media online & streaming konten.
+- Izin Terbit Reklame — mulai Rp 3.750.000. Pemasangan billboard/videotron/spanduk sesuai perda daerah setempat.
+
+### Jasa Profesional & Konsultasi (jasa-profesional)
+Kategori: https://argolink.com/katalog/jasa-profesional
+- Izin Konsultan Manajemen — mulai Rp 7.500.000. Firma konsultan manajemen bisnis.
+- Izin Konsultan Hukum — mulai Rp 9.000.000. Law firm / kantor hukum.
+- Izin Konsultan Pajak — mulai Rp 6.750.000. Praktik konsultan pajak bersertifikat.
+- Izin Praktik Akuntan Publik (KAP) — mulai Rp 10.500.000. Kantor Akuntan Publik.
+
+### Jasa Keamanan & Perlindungan (jasa-keamanan)
+Kategori: https://argolink.com/katalog/jasa-keamanan
+- Izin Jasa Pengamanan (BUJP) — mulai Rp 27.000.000. Badan Usaha Jasa Pengamanan.
+- Sertifikasi Satpam — mulai Rp 5.250.000. Sertifikasi Satuan Pengamanan (Gada Pratama).
+- Izin Jasa Pemadam Kebakaran — mulai Rp 18.000.000. Jasa pemadam kebakaran swasta.
+
+### Pendidikan & Pelatihan (pendidikan-pelatihan)
+Kategori: https://argolink.com/katalog/pendidikan-pelatihan
+- Izin Operasional Sekolah — mulai Rp 12.000.000. SD/SMP/SMA.
+- Izin Kampus (Perguruan Tinggi) — mulai Rp 22.500.000. Perguruan tinggi/universitas.
+- Izin LKP (Lembaga Kursus Pelatihan) — mulai Rp 9.000.000. Lembaga kursus & pelatihan profesi.
+- Sertifikasi BNSP Lembaga — mulai Rp 7.500.000. Lembaga pelatihan terakreditasi.
+
+### Keuangan & Asuransi (keuangan-asuransi)
+Kategori: https://argolink.com/katalog/keuangan-asuransi
+- Izin Usaha Bank — mulai Rp 75.000.000. Bank umum atau BPR (jasa konsultan; modal inti diatur OJK).
+- Izin Perusahaan Pembiayaan — mulai Rp 37.500.000. Leasing / multifinance.
+- Izin Perusahaan Asuransi — mulai Rp 112.500.000. Asuransi / reasuransi.
+- Izin Pialang Asuransi — mulai Rp 22.500.000. Broker asuransi / reasuransi.
+- Izin Fintech Lending (P2P) — mulai Rp 30.000.000. Platform peer-to-peer lending terdaftar OJK.
+
+### Event, Hiburan & Kreatif (event-hiburan-kreatif)
+Kategori: https://argolink.com/katalog/event-hiburan-kreatif
+- Izin Event Organizer (EO) — mulai Rp 12.000.000. Penyelenggara event & konser.
+- Izin Bioskop — mulai Rp 18.000.000. Bioskop & teater.
+- Izin Production House — mulai Rp 9.000.000. Studio film / video production.
+- Izin Reklame — mulai Rp 4.500.000. Izin pemasangan billboard / iklan.
+
+### Kekayaan Intelektual (HAKI) (kekayaan-intelektual)
+Kategori: https://argolink.com/katalog/kekayaan-intelektual
+- Pendaftaran Merek Dagang — mulai Rp 5.250.000. Merek nasional atau Madrid Protocol.
+- Pendaftaran Paten — mulai Rp 7.500.000. Paten standar atau sederhana.
+- Pendaftaran Hak Cipta — mulai Rp 3.000.000. Hak cipta karya (musik, software, dll).
+
+### Legalitas Perusahaan & Perubahan Korporasi (legalitas-korporasi)
+Kategori: https://argolink.com/katalog/legalitas-korporasi
+- Perubahan Akta Perusahaan — mulai Rp 5.250.000. Perubahan nama, maksud tujuan, alamat.
+- Perubahan Pengurus/Direksi — mulai Rp 3.750.000. Perubahan struktur manajemen.
+- Merger & Akuisisi — mulai Rp 15.000.000. Penggabungan/pengambilalihan perusahaan.
+
+### Perpajakan & Akuntansi (perpajakan-akuntansi)
+Kategori: https://argolink.com/katalog/perpajakan-akuntansi
+- Penyusunan SPT Tahunan — mulai Rp 3.000.000. SPT Badan/Pribadi + audit keuangan.
+- Laporan Keuangan Audit — mulai Rp 7.500.000. Opini auditor & laporan keuangan tahunan.
+- Konsultasi Pajak & Insentif — mulai Rp 4.500.000. Tax holiday, PPnBM, super deduction, dll.
+- LKPM (Laporan Penanaman Modal) — mulai Rp 1.125.000. Kewajiban laporan berkala triwulan/semester via OSS — hindari sanksi & pembekuan NIB.
+
+
+## Katalog Premium PP-XXX (500 layanan, edisi Terlengkap Se-Asia)
+
+Enam kategori: Badan Usaha (PP-BU), Bangunan & Properti (PP-BP), Pertambangan & Energi (PP-PE), Kehutanan & Lingkungan (PP-KL), Transportasi & Logistik (PP-TL), Kesehatan (PP-KS). Halaman detail = /layanan/{slug} berisi harga diskon, syarat, estimasi proses, masa berlaku & lembaga penerbit. Contoh:
+
+- [PP-BU-001] Pendaftaran NIB UMKM Perorangan — Rp 1.410.000 (diskon 15%), 3-5 hari (5 hari kerja), Kemenkumham (OSS): https://argolink.com/layanan/pendaftaran-nib-umkm-perorangan-pp-bu-001
+- [PP-BU-002] Pendaftaran NIB PT Perseroan — Rp 11.160.000 (diskon 12%), 7-14 hari (12 hari kerja), Kemenkumham (OSS) + Notaris: https://argolink.com/layanan/pendaftaran-nib-pt-perseroan-pp-bu-002
+- [PP-BU-003] Pendaftaran NIB CV — Rp 7.725.000 (diskon 12%), 7-14 hari (10 hari kerja), Kemenkumham (OSS) + Notaris: https://argolink.com/layanan/pendaftaran-nib-cv-pp-bu-003
+- [PP-BU-004] Pendaftaran NIB Yayasan — Rp 12.135.000 (diskon 17%), 10-14 hari (14 hari kerja), Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-yayasan-pp-bu-004
+- [PP-BU-005] Pendaftaran NIB Koperasi — Rp 9.225.000 (diskon 14%), 10-21 hari (14 hari kerja), Kemenkop UKM + Kemenkumham: https://argolink.com/layanan/pendaftaran-nib-koperasi-pp-bu-005
+- [PP-BU-006] Pendaftaran NIB Persekutuan Komanditer — Rp 8.145.000 (diskon 13%), 7-14 hari (12 hari kerja), Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-persekutuan-komanditer-pp-bu-006
+- [PP-BU-007] Pendaftaran NIB Perum Perusahaan Negara — Rp 151.905.000 (diskon 18%), 30-60 hari (45 hari kerja), Kemen BUMN + Kemenkumham: https://argolink.com/layanan/pendaftaran-nib-perum-perusahaan-negara-pp-bu-007
+- [PP-BU-008] Pendaftaran NIB PT PMA (Penanaman Modal Asing) — Rp 29.130.000 (diskon 17%), 14-21 hari (18 hari kerja), BKPM + Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-pt-pma-penanaman-modal-asing-pp-bu-008
+- [PP-BU-009] Pendaftaran NIB PT PMDN — Rp 15.375.000 (diskon 17%), 10-14 hari (14 hari kerja), BKPM + Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-pt-pmdn-pp-bu-009
+- [PP-BU-010] Pendaftaran NIB UD (Usaha Dagang) — Rp 2.100.000 (diskon 10%), 3-5 hari (5 hari kerja), Kemenkumham (OSS): https://argolink.com/layanan/pendaftaran-nib-ud-usaha-dagang-pp-bu-010
+- [PP-BU-011] Pendaftaran NIB Perorangan (Freelance/Konsultan) — Rp 1.245.000 (diskon 15%), 2-3 hari (3 hari kerja), Kemenkumham (OSS): https://argolink.com/layanan/pendaftaran-nib-perorangan-freelancekonsultan-pp-bu-011
+- [PP-BU-012] Pendaftaran NIB Lembaga Sertifikasi Profesi (LSP) — Rp 37.545.000 (diskon 23%), 30-60 hari (45 hari kerja), Kemenkumham + BNSP: https://argolink.com/layanan/pendaftaran-nib-lembaga-sertifikasi-profesi-lsp-pp-bu-012
+- [PP-BU-013] Pendaftaran NIB Asosiasi/Perkumpulan — Rp 11.160.000 (diskon 12%), 10-14 hari (12 hari kerja), Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-asosiasiperkumpulan-pp-bu-013
+- [PP-BU-014] Pendaftaran NIB PT Persekutuan Komanditer atas Saham — Rp 17.790.000 (diskon 24%), 14-21 hari (18 hari kerja), Kemenkumham + Notaris: https://argolink.com/layanan/pendaftaran-nib-pt-persekutuan-komanditer-atas-saham-pp-bu-014
+- [PP-BU-015] Pendaftaran NIB Koperasi Simpan Pinjam (KSP) — Rp 53.925.000 (diskon 21%), 45-90 hari (60 hari kerja), OJK + Kemenkop UKM + Kemenkumham: https://argolink.com/layanan/pendaftaran-nib-koperasi-simpan-pinjam-ksp-pp-bu-015
+- [PP-BU-016] Pendaftaran NIB Koperasi Sekunder — Rp 14.580.000 (diskon 12%), 14-21 hari (18 hari kerja), Kemenkop UKM + Kemenkumham: https://argolink.com/layanan/pendaftaran-nib-koperasi-sekunder-pp-bu-016
+- [PP-BU-017] Perubahan Data PT Perseroan (Susunan Pengurus) — Rp 6.000.000 (diskon 12%), 7-14 hari (10 hari kerja), Notaris + Kemenkumham + OSS: https://argolink.com/layanan/perubahan-data-pt-perseroan-susunan-pengurus-pp-bu-017
+- [PP-BU-018] Perubahan Modal Dasar PT — Rp 7.200.000 (diskon 12%), 7-14 hari (12 hari kerja), Notaris + Kemenkumham: https://argolink.com/layanan/perubahan-modal-dasar-pt-pp-bu-018
+- [PP-BU-019] Perubahan Nama PT Perseroan — Rp 9.330.000 (diskon 13%), 10-21 hari (14 hari kerja), Notaris + Kemenkumham + OSS: https://argolink.com/layanan/perubahan-nama-pt-perseroan-pp-bu-019
+- [PP-BU-020] Perubahan Klasifikasi & Penyesuaian KBLI PT — Rp 4.755.000 (diskon 13%), 5-10 hari (7 hari kerja), Notaris + OSS: https://argolink.com/layanan/perubahan-klasifikasi-penyesuaian-kbli-pt-pp-bu-020
+- [PP-BU-021] Perubahan Alamat PT (Dalam Satu Kab/Kota) — Rp 5.235.000 (diskon 16%), 5-10 hari (7 hari kerja), Notaris + Kemenkumham: https://argolink.com/layanan/perubahan-alamat-pt-dalam-satu-kabkota-pp-bu-021
+- [PP-BU-022] Perubahan Alamat PT (Lintas Kab/Kota) — Rp 9.015.000 (diskon 16%), 10-14 hari (12 hari kerja), Notaris + Kemenkumham: https://argolink.com/layanan/perubahan-alamat-pt-lintas-kabkota-pp-bu-022
+- [PP-BU-023] Pembubaran PT Sukarela (Likuidasi) — Rp 24.870.000 (diskon 15%), 60-180 hari (90 hari kerja), Notaris + Kemenkumham + KPP: https://argolink.com/layanan/pembubaran-pt-sukarela-likuidasi-pp-bu-023
+- [PP-BU-024] Pembubaran CV Sukarela — Rp 10.650.000 (diskon 16%), 30-60 hari (30 hari kerja), Notaris + Kemenkumham + OSS: https://argolink.com/layanan/pembubaran-cv-sukarela-pp-bu-024
+- [PP-BU-025] Pembubaran Yayasan Sukarela — Rp 14.415.000 (diskon 13%), 30-90 hari (45 hari kerja), Notaris + Kemenkumham: https://argolink.com/layanan/pembubaran-yayasan-sukarela-pp-bu-025
+- …dan 475 layanan lainnya — daftar penuh via sitemap seksi layanan-pp
+
+## Katalog Pro PP3-XXX (500 layanan, edisi ekspansi terbaru)
+
+Enam kategori baru: Pendidikan & Pelatihan (PP3-PN), Pariwisata & Ekonomi Kreatif (PP3-WK), Pertanian, Peternakan & Perikanan (PP3-AG), Digital, Media & Penyiaran (PP3-DT), Keuangan & Fintech (PP3-KF), Ketenagakerjaan & Keamanan (PP3-TK). Termasuk varian lifecycle per layanan: pengurusan baru, perpanjangan, dan perubahan data/upgrade. Halaman detail = /layanan/{slug} berisi harga diskon, syarat, estimasi proses, masa berlaku & lembaga penerbit. Contoh:
+
+- [PP3-PN-001] Izin Operasional Lembaga Kursus — Bidang Bahasa Asing — Rp 7.455.000 (diskon 15%), 21-30 hari (30 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/izin-operasional-lembaga-kursus-bidang-bahasa-asing-pp3-pn-001
+- [PP3-PN-002] Izin Operasional Lembaga Kursus Mengemudi — Rp 9.435.000 (diskon 12%), 21-30 hari (30 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/izin-operasional-lembaga-kursus-mengemudi-pp3-pn-002
+- [PP3-PN-003] Perpanjangan Izin Lembaga Kursus Mengemudi — Rp 6.870.000 (diskon 12%), 14-21 hari (21 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/perpanjangan-izin-lembaga-kursus-mengemudi-pp3-pn-003
+- [PP3-PN-004] Perubahan Data Izin Kursus Mengemudi — Penambahan Armada — Rp 4.800.000 (diskon 12%), 10-14 hari (14 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/perubahan-data-izin-kursus-mengemudi-penambahan-armada-pp3-pn-004
+- [PP3-PN-005] Izin Operasional Sekolah Dasar (SD) Swasta — Rp 12.870.000 (diskon 12%), 30-45 hari (45 hari kerja), Dinas Pendidikan Kota/Kabupaten: https://argolink.com/layanan/izin-operasional-sekolah-dasar-sd-swasta-pp3-pn-005
+- [PP3-PN-006] Perubahan Data Izin Sekolah Swasta — Perpindahan Lokasi Gedung — Rp 8.295.000 (diskon 15%), 14-21 hari (21 hari kerja), Dinas Pendidikan Kota/Kabupaten: https://argolink.com/layanan/perubahan-data-izin-sekolah-swasta-perpindahan-lokasi-gedung-pp3-pn-006
+- [PP3-PN-007] Izin Prinsip Pendirian Sekolah Swasta (Jenjang SD-SMA) — Rp 20.595.000 (diskon 12%), 30-60 hari (45 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/izin-prinsip-pendirian-sekolah-swasta-jenjang-sd-sma-pp3-pn-007
+- [PP3-PN-008] Pendirian Yayasan Penyelenggara Satuan Pendidikan (Akta + NIB) — Rp 14.250.000 (diskon 14%), 14-21 hari (18 hari kerja), Kemenkumham + OSS-RBA: https://argolink.com/layanan/pendirian-yayasan-penyelenggara-satuan-pendidikan-akta-nib-pp3-pn-008
+- [PP3-PN-009] Perubahan Anggaran Dasar & Pengurus Yayasan Pendidikan — Rp 9.225.000 (diskon 14%), 10-14 hari (14 hari kerja), Kemenkumham: https://argolink.com/layanan/perubahan-anggaran-dasar-dan-pengurus-yayasan-pendidikan-pp3-pn-009
+- [PP3-PN-010] Izin Operasional Madrasah Ibtidaiyah (MI) Swasta — Rp 12.015.000 (diskon 12%), 30-45 hari (45 hari kerja), Kemenag Kab/Kota: https://argolink.com/layanan/izin-operasional-madrasah-ibtidaiyah-mi-swasta-pp3-pn-010
+- [PP3-PN-011] Izin Operasional Madrasah Aliyah (MA) Swasta — Rp 15.450.000 (diskon 12%), 30-45 hari (45 hari kerja), Kemenag Kab/Kota: https://argolink.com/layanan/izin-operasional-madrasah-aliyah-ma-swasta-pp3-pn-011
+- [PP3-PN-012] Izin Operasional Yayasan Pesantren & Madrasah Diniyah — Rp 12.870.000 (diskon 12%), 30-45 hari (40 hari kerja), Kemenag Kab/Kota: https://argolink.com/layanan/izin-operasional-yayasan-pesantren-dan-madrasah-diniyah-pp3-pn-012
+- [PP3-PN-013] Izin Operasional Sekolah Luar Biasa (SLB) Swasta — Rp 13.725.000 (diskon 12%), 30-45 hari (45 hari kerja), Dinas Pendidikan Kota/Kabupaten: https://argolink.com/layanan/izin-operasional-sekolah-luar-biasa-slb-swasta-pp3-pn-013
+- [PP3-PN-014] Izin Operasional Satuan Pendidikan Kerja Sama (SPK) — Kurikulum Internasional — Rp 26.325.000 (diskon 10%), 45-60 hari (60 hari kerja), Dinas Pendidikan Provinsi: https://argolink.com/layanan/izin-operasional-satuan-pendidikan-kerja-sama-spk-kurikulum-internasional-pp3-pn-014
+- [PP3-PN-015] Izin Operasional Taman Pendidikan Al-Qur'an (TPA/TPQ) — Rp 5.865.000 (diskon 14%), 14-21 hari (21 hari kerja), Kemenag Kab/Kota: https://argolink.com/layanan/izin-operasional-taman-pendidikan-al-qur-an-tpa-tpq-pp3-pn-015
+- [PP3-PN-016] Perpanjangan Izin Operasional TPA/TPQ — Rp 4.290.000 (diskon 12%), 10-14 hari (14 hari kerja), Kemenag Kab/Kota: https://argolink.com/layanan/perpanjangan-izin-operasional-tpa-tpq-pp3-pn-016
+- [PP3-PN-017] Izin Operasional Bimbingan Belajar Intensif (Bimbel UTBK & Olimpiade) — Rp 7.050.000 (diskon 14%), 14-21 hari (21 hari kerja), Dinas Pendidikan Kota/Kabupaten: https://argolink.com/layanan/izin-operasional-bimbingan-belajar-intensif-bimbel-utbk-dan-olimpiade-pp3-pn-017
+- [PP3-PN-018] Akreditasi BAN-S/M — Jenjang SD/SMP — Rp 24.030.000 (diskon 12%), 60-90 hari (90 hari kerja), BAN-S/M: https://argolink.com/layanan/akreditasi-ban-s-m-jenjang-sd-smp-pp3-pn-018
+- [PP3-PN-019] Akreditasi BAN-S/M — Jenjang SMA/SMK — Rp 27.450.000 (diskon 12%), 60-90 hari (90 hari kerja), BAN-S/M: https://argolink.com/layanan/akreditasi-ban-s-m-jenjang-sma-smk-pp3-pn-019
+- [PP3-PN-020] Akreditasi BAN-PDM — PKBM & LKP (Nonformal) — Rp 22.305.000 (diskon 12%), 60-90 hari (90 hari kerja), BAN-PDM: https://argolink.com/layanan/akreditasi-ban-pdm-pkbm-dan-lkp-nonformal-pp3-pn-020
+- [PP3-PN-021] Peremajaan Akreditasi BAN-S/M Sekolah — Rp 18.870.000 (diskon 12%), 45-75 hari (75 hari kerja), BAN-S/M: https://argolink.com/layanan/peremajaan-akreditasi-ban-s-m-sekolah-pp3-pn-021
+- [PP3-PN-022] Akreditasi Program Studi (BAN-PT) PTS — Rp 30.885.000 (diskon 12%), 90-120 hari (120 hari kerja), BAN-PT: https://argolink.com/layanan/akreditasi-program-studi-ban-pt-pts-pp3-pn-022
+- [PP3-PN-023] Izin Operasional Sekolah Tinggi Swasta (PTS) — Baru — Rp 166.725.000 (diskon 10%), 90-180 hari (180 hari kerja), Kemendikdasmen (Ditjen Belmawa) / Lldikti: https://argolink.com/layanan/izin-operasional-sekolah-tinggi-swasta-pts-baru-pp3-pn-023
+- [PP3-PN-024] Perpanjangan Izin Operasional PTS — Rp 131.625.000 (diskon 10%), 90-150 hari (150 hari kerja), Kemendikdasmen (Ditjen Belmawa) / Lldikti: https://argolink.com/layanan/perpanjangan-izin-operasional-pts-pp3-pn-024
+- [PP3-PN-025] Izin Pembukaan Program Studi Baru di PTS — Rp 60.060.000 (diskon 12%), 60-120 hari (120 hari kerja), Kemendikdasmen (Ditjen Belmawa) / Lldikti: https://argolink.com/layanan/izin-pembukaan-program-studi-baru-di-pts-pp3-pn-025
+- …dan 475 layanan lainnya — daftar penuh via sitemap seksi layanan-pp3
+
+## Paket Bundel Unggulan
+
+- GO UMRAH! — Rp 67.500.000 untuk Untuk startup travel yang ingin langsung operasional umrah. Termasuk: Pendirian PT lengkap (akta, SK Menteri); Semua izin usaha (NPWP, NIB, SIUP/TDUP); Izin PPIU (Kemenag) — siap jemput jamaah; Virtual office 1 tahun (jika diperlukan); Training operasional PPIU dasar; Akses jaringan mitra travel Argolink; Konsultasi AI 24/7 via ARGO + validasi dokumen AI
+- GO HAJI PLUS! — Rp 120.000.000 untuk Untuk travel yang serius menjadi generator revenue haji plus. Termasuk: Pendirian PT + semua izin lengkap; Izin PPIU (umrah); Izin PIHK (haji plus) — jalan tol revenue; Virtual office 1 tahun premium; Training & pendampingan operasional lengkap; Konsultasi strategi PIHK; Akses jaringan mitra + partner Saudi; Monitoring kepatuhan lewat dashboard layanan berjalan
+- UPGRADE PPIU KE PIHK — Rp 45.000.000 untuk Untuk travel yang sudah punya PPIU dan ingin naik level. Termasuk: Analisis kelayakan upgrade ke PIHK; Persiapan dokumentasi lengkap; Koordinasi intensif dengan Kemenag; Dukungan hingga approval PIHK; Training operasional PIHK
+- SERTIFIKASI ISO LENGKAP — Rp 45.000.000 untuk Untuk upgrade kredibilitas perusahaan travel & korporasi. Termasuk: ISO 9001 (Quality Management); ISO 14001 (Environmental); ISO 45001 (Health & Safety — kritis untuk travel); Konsultasi + audit internal + persiapan; Pendampingan implementasi
+- PERIZINAN HOTEL COMPLETE — Rp 82.500.000 untuk Untuk bisnis hospitality resort/hotel. Termasuk: TDUP (Pariwisata); Izin usaha hotel; SLF (Sertifikat Laik Fungsi); Sertifikat halal; Sertifikasi hotel bintang (1–5); Sertifikat kualitas air
+- LEGALITAS LENGKAP STARTUP — Rp 37.500.000 untuk Untuk startup apa pun yang perlu semua izin dasar. Termasuk: Pendirian PT; NPWP + NIB + SIUP; Virtual office 3 bulan; Konsultasi bisnis dasar
+
+## Jasa Perpajakan
+
+- NPWP Pribadi 16 Digit & NITKU — Daftar NPWP baru, konversi NPWP 15→16 digit berbasis NIK (PER-6/PJ/2024), NITKU usaha, aktivasi EFIN & akun Coretax DJP.
+- Lapor SPT Tahunan Orang Pribadi — Penyusunan & pelaporan SPT 1770/1770S/1770SS via e-Filing Coretax — termasuk skema final 0,5% UU HPP untuk omzet ≤ Rp500 juta.
+- SPT Masa PPh (21/23/4(2)) & e-Bupot — Hitung, potong, buat bukti potong digital (e-Bupot Coretax format PER-11/PJ/2025) dan lapor SPT Masa bulanan — untuk karyawan, tenaga ahli, dan pemotong pajak.
+- Pengukuhan PKP Orang Pribadi (SPPKP) — Pengukuhan Pengusaha Kena Pajak untuk usaha pribadi — wajib saat omzet > Rp4,8 M/tahun (PMK 164/2023), termasuk penanganan PKP divergence.
+- Keberatan, Banding & Pengadilan Pajak — Kuasa pajak untuk keberatan ke DJP, banding & Peninjauan Kembali di Pengadilan Pajak, serta pengurangan/pendewasaan pajak (Pasal 17B KUP).
+- Konsultasi Aset, Warisan & BPHTB — Perencanaan pajak kepemilikan aset pribadi: properti, saham, bisnis keluarga — efisiensi PPh final pengalihan hak (2,5%) & BPHTB (5%).
+- NPWP Badan & Setup Coretax — Pendaftaran NPWP badan 16 digit + NITKU per cabang, sinkronisasi NIB-OSS, aktivasi EFIN, sertifikat elektronik & akun Coretax perusahaan.
+- Pengukuhan PKP Badan & e-Faktur — Pengukuhan PKP wajib/sukarela, aktivasi faktur pajak Coretax, dan resolusi PKP divergence agar pengukuhan tidak dicabut.
+- Paket SPT Masa Bulanan (PPN + PPh) — Langganan pelaporan pajak bulanan: SPT Masa PPN (e-Faktur) + seluruh SPT Masa PPh 21/23/4(2)/25, e-Billing MPN, dan rekonsiliasi transaksi.
+- SPT Tahunan Badan (1771) & Fiskal — Penyusunan SPT Tahunan PPh Badan dengan rekonsiliasi komersial vs fiskal, Formulir TP, hingga opsi SPT auditan bersama KAP.
+- Pajak UMKM PPh Final 0,5% — Pengurusan PPh final 0,5% dari omzet (PP 55/2022): orang pribadi s/d 2028, badan s/d TA 2025 — plus skema 1770-UU HPP dan transisi tarif umum.
+- Transfer Pricing & Dokumen TP — Penyusunan Formulir TP, Master File & Local File (wajib bila transaksi afiliasi > Rp10 M), benchmarking studi sebanding, dan pembelaan audit TP.
+- Pendampingan Pemeriksaan & SP2DK — Pendampingan penuh saat SP2DK, pemeriksaan lapangan, respons SPHP, hingga penyelesaian STP/SKPKB — meminimalkan koreksi & sanksi bunga 17A.
+- Restitusi Pajak & Pengembalian — Klaim pengembalian kelebihan bayar PPh/PPN (Nihil Lebih Bayar) termasuk skema pengembalian pendahuluan bagi Wajib Pajak berkinerja kepatuhan tinggi.
+- Pajak Daerah & Retribusi (HKPD) — Kepatuhan & advisory pajak daerah pasca UU 1/2022: PBB-P2, BPHTB, PBJT, PBJK — termasuk keberatan & litigasi sengketa pajak daerah.
+- Tax Planning & Advisory Korporasi — Perencanaan pajak korporasi: struktur grup usaha, efisiensi tarif 22%/19% (tercatat), insentif tax allowance/holiday, retainer advisory bulanan.
+
+## Penempatan Pekerja Migran (PMI)
+
+- Izin P3MI / PPTKIS — Perizinan lengkap badan usaha penempatan PMI: pendirian PT + NIB KBLI 78202, Surat Izin Pengerahan (SIP) per negara, deposito bank, sampai sertifikasi manajemen.
+- Pendirian LPK Berizin (LPK-P) — Legalitas Lembaga Pendidikan & Pelatihan kerja: izin Disnaker, verifikasi kesiapan penempatan PMI oleh BP2MI, kurikulum bahasa & keterampilan sesuai job order.
+- Sertifikasi Kompetensi BNSP — Sertifikasi kompetensi kerja PMI via LSP berlisensi BNSP — meningkatkan nilai jual di negara tujuan (perawat, kaigo, CRT, konstruksi, manufaktur).
+- Bundle Dokumen Keberangkatan — Semua dokumen dasar PMI diurus satu paket: e-Paspor, SKU/SKCK, MCU (medical check-up), SO (Surat Keterangan Sehat), hingga vaksin lengkap.
+- Pelatihan Bahasa & Budaya Kerja — Kelas bahasa sesuai negara tujuan: JFT-Basic/JLPT N4 (Jepang), EPS-TOPIK (Korea), bahasa Mandarin dasar (Taiwan), bahasa Inggris kerja (HK/SG/Barat).
+- Kontrak Kerja, Visa & Legalisasi — Pencocokan job order resmi SISKOP2MI, kontrak kerja sah, legalisasi dokumen, visa kerja & permit negara tujuan (Musaned Saudi, e-visa Taiwan, COE Jepang).
+- Ticketing BI, Asuransi & Keberangkatan — Finishing hulu-hilir: tiket BI via BNI, asuransi JPKK BPJS Ketenagakerjaan, registrasi SISKOP2MI, pengurusan OPP sampai penerbangan berangkat.
+- Penempatan Jepang — SSW/Specified Skilled Worker — Kerja resmi Jepang skema Tokutei Ginou (SSW): 12 sektor (kaigo, manufaktur, konstruksi, pangan) atau program magang via IMJ — gaji ¥180-300 ribu/bulan.
+- Penempatan Korea Selatan — EPS — Program EPS Korea (G2G): lulus EPS-TOPIK, masuk roster giga hiring, kontrak manufaktur/pertanian/perikanan — gaji mulai ₩2,1 juta/bulan.
+- Penempatan Asia: Taiwan, Hong Kong, Singapura — Fabrik Taiwan (NT$29.500+/bln), pembantu rumah tangga Hong Kong (HK$5.100+ tunjangan makan) & Singapura (S$650+) — jalur resmi agen berizin.
+- Penempatan Timur Tengah: Saudi, UAE, Qatar, Kuwait — PRT, sopir, teknisi & profesional ke Arab Saudi (Musaned), UAE, Qatar, Kuwait, Oman — vaksin meningitis, SO, dan kontrak embassy attestation lengkap.
+- Penempatan Barat: Jerman, UK, Canada, Australia — Skema terbaik gaji tertinggi: Triple Win Jerman (perawat EUR 2.000-2.800), Health & Care Worker UK, caregiver/nurse Canada (CAD 15-20/jam), seasonal Australia/NZ.
+- Layanan Purna & Perlindungan PMI — Perlindungan sesuai UU 18/2017: pendampingan keluhan, repatriasi, reintegrasi & pemberdayaan dana PMI (KUR hingga Rp100 juta) kembali ke kampung halaman.
+
+## Panduan Mendalam (Knowledge Hub)
+
+- Panduan NIB (Nomor Induk Berusaha): https://argolink.com/panduan/nib
+- Panduan Pendirian PT (Perseroan Terbatas): https://argolink.com/panduan/pt
+- Panduan Sertifikasi Halal (SJPH — Sertifikasi Jaminan Produk Halal): https://argolink.com/panduan/halal
+- Panduan Izin Edar BPOM & PIRT: https://argolink.com/panduan/bpom
+- Panduan OSS-RBA & Sertifikat Standar: https://argolink.com/panduan/oss
+- Panduan PBG & SLF (Persetujuan Bangunan Gedung): https://argolink.com/panduan/pbg
+- Panduan Izin Lingkungan (SPPL / UKL-UPL / AMDAL): https://argolink.com/panduan/lingkungan
+- Panduan Pendirian CV (Commanditaire Vennootschap): https://argolink.com/panduan/cv
+- Panduan Izin Klinik, Farmasi & Kesehatan: https://argolink.com/panduan/klinik
+- Panduan Pendirian PMA (Investasi Asing): https://argolink.com/panduan/pma
+- Panduan Pajak Usaha: NPWP, PKP & PPh UMKM: https://argolink.com/panduan/pajak
+- Panduan Izin Umroh (PPIU — Perusahaan Perjalanan Ibadah Umrah): https://argolink.com/panduan/ppi-umroh
+- Panduan Izin Haji (PPIH — Perusahaan Perjalanan Ibadah Haji): https://argolink.com/panduan/ppi-haji
+- Panduan Registrasi IATA (Agen Tiket Penerbangan Internasional): https://argolink.com/panduan/iata
+- Panduan Izin Usaha Arab Saudi (Lisensi MISA & CR): https://argolink.com/panduan/saudi-arabia
+- Panduan RKAB & Kepatuhan Tambang (IUP/IUPK — ESDM & Minerba): https://argolink.com/panduan/rkab-tambang
+
+## Artikel Blog
+
+- Panduan Lengkap NIB via OSS-RBA: Syarat, Biaya, dan Langkah demi Langkah: https://argolink.com/blog/panduan-nib-oss-rba (Panduan)
+- Berapa Biaya Mendirikan PT di 2026? Rincian Lengkap dari Notaris sampai NIB: https://argolink.com/blog/biaya-mendirikan-pt (Biaya & Modal)
+- KBLI untuk Usaha Kuliner: 56101, 56102, dan Kode Lain yang Wajib Anda Tahu: https://argolink.com/blog/kbli-usaha-kuliner (Regulasi)
+- PMA vs PT Lokal: Panduan Lengkap Investor Asing Membangun Bisnis di Indonesia: https://argolink.com/blog/pma-vs-pt-lokal (Panduan)
+- Sertifikasi Halal Gratis untuk UMKM: Syarat SEHATI dan Cara Mendaftarnya: https://argolink.com/blog/izin-halal-umkm-gratis (Panduan)
+- Buka Usaha di Arab Saudi: Panduan Lengkap MISA License untuk Pengusaha Indonesia: https://argolink.com/blog/izin-usaha-arab-saudi-misa (Internasional)
+- Cara Membuka Travel Umroh Legal: Syarat PPIU, SIPU, dan SIMPONI: https://argolink.com/blog/cara-membuka-travel-umroh-ppiu (Travel Ibadah)
+- RKAB Tambang: Cara Menyusun Rencana Kerja & Anggaran Biaya yang Lolos Verifikasi: https://argolink.com/blog/rkab-panduan-perizinan-tambang (Tambang & Energi)
+- Registrasi IATA untuk Biro Perjalanan: Syarat BSP, CASS, dan Bank Guarantee: https://argolink.com/blog/registrasi-iata-biro-perjalanan (Internasional)
+- PBG vs SLF: Perbedaan, Syarat, dan Cara Mengurusnya (Pengganti IMB): https://argolink.com/blog/pbg-slf-perbedaan (Panduan)
+- Studi Kasus: Buka Kafe di Bandung dalam 45 Hari — Timeline Perizinan Lengkap: https://argolink.com/blog/studi-kasus-kafe-bandung-45-hari (Studi Kasus)
+- AMDAL vs UKL-UPL vs SPPL: Dokumen Lingkungan Mana yang Wajib untuk Usaha Anda?: https://argolink.com/blog/amdal-vs-ukl-upl (Regulasi)
+- Pajak Usaha untuk Pemula: PPh Final 0,5%, PPN, NPWP, dan LKPM: https://argolink.com/blog/pajak-usaha-pemula (Pajak)
+
+## Halaman Program
+
+- Kalender Kepatuhan (jadwal LKPM/SPT/JAMSOSTEK): https://argolink.com/kalender-kepatuhan
+- Paket Usaha per industri: https://argolink.com/paket-usaha
+- Company registration Indonesia (EN): https://argolink.com/pma-company-registration
+- Program Kemitraan Cabang Resmi (buka cabang, pusat mengurus; komisi 25-45%): https://argolink.com/mitra
+- Solusi korporat B2B: https://argolink.com/solusi-korporat
+- Layanan BUMDes: https://argolink.com/bumdes
+- Cek izin dengan AI: https://argolink.com/#cek-izin

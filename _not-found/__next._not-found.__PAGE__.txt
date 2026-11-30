@@ -1,0 +1,50 @@
+2:"$Sreact.fragment"
+3:I[57121,[],""]
+4:I[74581,[],""]
+9:I[90484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+d:"ViewportBoundary"
+e:I[90484,[],"$d"]
+f:"MetadataBoundary"
+10:I[90484,[],"$f"]
+:HL["/logo-icon.png","image"]
+6:X
+6:C
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"min-h-screen flex flex-col items-center justify-center bg-background px-4 py-16 text-center","children":[["$","img",null,{"src":"/logo-icon.png","alt":"Logo Argolink","className":"h-16 w-16 mb-6"}],["$","p",null,{"className":"text-xs font-bold uppercase tracking-[0.3em] text-primary","children":"Error 404"}],["$","h1",null,{"className":"mt-3 text-3xl md:text-4xl font-extrabold tracking-tight","children":"Halaman Tidak Ditemukan"}],["$","p",null,{"className":"mt-4 max-w-md text-muted-foreground leading-relaxed","children":"Maaf, halaman yang Anda cari tidak tersedia atau sudah dipindahkan. Kembali ke beranda untuk lanjut mengurus izin usaha Anda — NIB 1 hari, PT 3 hari, garansi 100%."}],["$","div",null,{"className":"mt-8 flex flex-col sm:flex-row gap-3 w-full sm:w-auto","children":[["$","a",null,{"href":"/","className":"inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow hover:opacity-90 transition min-h-[44px]","children":"← Kembali ke Beranda"}],["$","a",null,{"href":"https://wa.me/6281222345856","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold hover:bg-accent transition min-h-[44px]","children":"Tanya via WhatsApp"}]]}]]}],null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":"$@c","v":null,"s":"$7"}}]]
+1:[["children",{"s":"_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+11:T824,jasa perizinan usaha,jasa pengurusan izin usaha,konsultan perizinan,konsultan izin usaha,jasa pendirian PT,biaya pendirian PT,cara mendirikan PT,syarat pendirian PT,jasa pendirian CV,biaya pendirian CV,syarat pendirian CV,jasa pendirian PMA,pendirian PMA untuk asing,syarat PMA Indonesia,cara membuat NIB,biaya NIB,syarat NIB,NIB online,NIB tanpa badan usaha,OSS RBA,cara daftar OSS,sertifikat standar,level risiko KBLI,OSS beli,sertifikasi halal,biaya sertifikasi halal,cara daftar sertifikat halal,SEHATI halal,izin BPOM,cara daftar BPOM,PIRT online,biaya PIRT,izin edar produk,CPPOB,sertifikat CPPOB home industry,PBG online,cara mengurus PBG,SLF gedung,biaya SLF,pengganti IMB,AMDAL,UKL UPL,SPPL online,biaya AMDAL,izin lingkungan usaha,izin usaha kuliner,izin kafe,izin restoran,izin klinik,SIA klinik,izin apotek,TDAU pariwisata,izin travel,izin tambang,IUP,IUPK,izin ekspor impor,izin konstruksi,SBU konstruksi,izin logistik,TDUP,pusat perizinan terlengkap,pusat perizinan terpercaya,akreditasi PPIU,akreditasi PIHK,sertifikasi PPIU,sertifikasi PIHK,izin umroh,izin haji,syarat izin umroh,biaya izin umroh,PPIU,PPIH,PIHK,SIPU,SPPU,izin travel umroh,cara jadi PPIU,registrasi IATA,akreditasi IATA,IATA agent Indonesia,izin usaha arab saudi,MISA license,MISA saudi arabia,buka usaha di arab saudi,commercial registration saudi,RKAB,RKAB 3 tahunan,perpanjangan IUP,izin jual batubara,MODI minerba,izin pertambangan,konsultan perizinan se indonesia,jasa perizinan 38 provinsi,perizinan 514 kabupaten kota,NPWP usaha,PPh final 0.5,pajak UMKM,SPPKP,pengukuhan PKP,LKPM,KBLI,cari KBLI usaha,daftar KBLI,KBLI terlaris,panduan perizinan,izin usaha,legalitas usaha,legalitas UMKM,urus izin murah,blog perizinan,artikel perizinan usaha,panduan perizinan lengkap,kursus email perizinan gratis,panduan NIB 2026,biaya pendirian PT 2026,syarat izin usaha 2026,pusat pengetahuan perizinan,konsultan perizinan tasikmalaya,argolink,jasa haji umrah terpercaya,jasa perizinan bandung,jasa perizinan surabaya,jasa perizinan bali,perizinan PMA bali,argolink,argolink.com,pt arofah global sistem link0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#0b3d30"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Argolink — Pusat Perizinan Terlengkap & Terpercaya | Sertifikasi & Akreditasi PPIU & PIHK No. 1 di Indonesia"}],["$","meta","1",{"name":"description","content":"Argolink (PT Arofah Global Sistem Link) — pusat perizinan terlengkap dan terpercaya, pusat sertifikasi & akreditasi PPIU & PIHK terbaik di Indonesia No. 1. NIB 1 hari, pendirian PT 3 hari, sertifikasi halal, BPOM, PBG/SLF, izin umroh (PPIU) & haji (PIHK), registrasi IATA, MISA Arab Saudi. Melayani 38 provinsi & 514 kabupaten/kota. Panduan perizinan terlengkap + AI checker + kalkulator biaya gratis. Garansi 100% uang kembali."}],["$","link","2",{"rel":"author","href":"https://argolink.com"}],["$","meta","3",{"name":"author","content":"Argolink"}],["$","link","4",{"rel":"manifest","href":"/manifest.json"}],["$","meta","5",{"name":"keywords","content":"$11"}],["$","meta","6",{"name":"creator","content":"Argolink"}],["$","meta","7",{"name":"publisher","content":"PT AROFAH GLOBAL SISTEM LINK"}],["$","meta","8",{"name":"robots","content":"index, follow"}],"$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]}],null]}],"$L2a"]}],"p":"$@2b","v":null,"s":"$7"}},"a":"$@2c","u":"$@2d","b":"uHZ-uxFeDmVxE-3SMR2pk"}
+2e:I[86869,[],"IconMark"]
+b:null
+12:["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}]
+13:["$","meta","10",{"name":"category","content":"Business Legal Services"}]
+14:["$","link","11",{"rel":"canonical","href":"https://argolink.com"}]
+15:["$","link","12",{"rel":"alternate","hrefLang":"id-ID","href":"https://argolink.com"}]
+16:["$","link","13",{"rel":"alternate","hrefLang":"x-default","href":"https://argolink.com"}]
+17:["$","link","14",{"rel":"alternate","type":"application/rss+xml","href":"https://argolink.com/feed.xml"}]
+18:["$","meta","15",{"property":"og:title","content":"Argolink — Pusat Perizinan Terlengkap & Terpercaya · PPIU & PIHK No. 1 Indonesia"}]
+19:["$","meta","16",{"property":"og:description","content":"Argolink (PT Arofah Global Sistem Link) — pusat sertifikasi & akreditasi PPIU & PIHK terbaik di Indonesia No. 1. NIB 1 hari, PT 3 hari, Halal, BPOM, PBG/SLF, AMDAL, PMA, izin umroh/haji (PPIU/PIHK), IATA, MISA Arab Saudi — garansi 100%. Melayani 38 provinsi & 514 kabupaten/kota."}]
+1a:["$","meta","17",{"property":"og:url","content":"https://argolink.com"}]
+1b:["$","meta","18",{"property":"og:site_name","content":"Argolink"}]
+1c:["$","meta","19",{"property":"og:locale","content":"id_ID"}]
+1d:["$","meta","20",{"property":"og:image","content":"https://argolink.com/og-argolink.png"}]
+1e:["$","meta","21",{"property":"og:image:width","content":"1200"}]
+1f:["$","meta","22",{"property":"og:image:height","content":"630"}]
+20:["$","meta","23",{"property":"og:image:alt","content":"Argolink — Pusat Perizinan Terlengkap & Terpercaya · Sertifikasi & Akreditasi PPIU & PIHK No. 1 di Indonesia"}]
+21:["$","meta","24",{"property":"og:type","content":"website"}]
+22:["$","meta","25",{"name":"twitter:card","content":"summary_large_image"}]
+23:["$","meta","26",{"name":"twitter:title","content":"Argolink — Pusat Sertifikasi & Akreditasi PPIU & PIHK No. 1 Indonesia"}]
+24:["$","meta","27",{"name":"twitter:description","content":"Pusat perizinan terlengkap & terpercaya. NIB 1 hari, PT 3 hari, garansi 100%. Cek Izin AI gratis."}]
+25:["$","meta","28",{"name":"twitter:image","content":"https://argolink.com/og-argolink.png"}]
+26:["$","link","29",{"rel":"shortcut icon","href":"/logo-icon.png"}]
+27:["$","link","30",{"rel":"icon","href":"/logo-icon.png"}]
+28:["$","link","31",{"rel":"apple-touch-icon","href":"/logo-icon.png"}]
+29:["$","$L2e","32",{}]
+2a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+2d:true
+7:300
+7:C
+2c:0
+5:"$undefined"
+c:"$undefined"
+2b:"$undefined"

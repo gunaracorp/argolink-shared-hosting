@@ -1,0 +1,590 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  /* ============================================================
+     REDESIGN 2026 — Palet "Zamrud & Emas Editorial"
+     Identitas visual BARU (sengaja dibuat tega jauh dari template
+     lama): kanvas kertas porselen netral-hangat, tinta hijau-hitam,
+     primary zamrud pekat (hijau kiswah malam), aksen emas logo.
+     Hue digeser dari 70-85° (amber/perunggu) ke 160-170° (zamrud)
+     + emas dipertahankan sebagai spark brand dari logo Kaaba.
+     ============================================================ */
+  --background: oklch(0.988 0.005 115);
+  --foreground: oklch(0.235 0.02 170);
+  --card: oklch(0.997 0.003 115);
+  --card-foreground: oklch(0.235 0.02 170);
+  --popover: oklch(0.997 0.003 115);
+  --popover-foreground: oklch(0.235 0.02 170);
+  /* Primary — zamrud pekat: dasar tombol pejal, ikon, tautan */
+  --primary: oklch(0.45 0.085 168);
+  --primary-foreground: oklch(0.985 0.01 115);
+  --secondary: oklch(0.945 0.02 165);
+  --secondary-foreground: oklch(0.33 0.05 168);
+  --muted: oklch(0.955 0.008 150);
+  --muted-foreground: oklch(0.47 0.018 160);
+  --accent: oklch(0.935 0.028 165);
+  --accent-foreground: oklch(0.33 0.05 168);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.90 0.015 160);
+  --input: oklch(0.90 0.015 160);
+  --ring: oklch(0.55 0.10 168);
+  --chart-1: oklch(0.45 0.085 168);
+  --chart-2: oklch(0.60 0.10 165);
+  --chart-3: oklch(0.36 0.06 172);
+  --chart-4: oklch(0.50 0.105 70);
+  --chart-5: oklch(0.55 0.03 160);
+  /* Gold premium accent — perunggu emas logo (aman sebagai teks &
+     tombol di kertas porselen); mode gelap memakai emas terang. */
+  --gold: oklch(0.50 0.105 70);
+  --gold-foreground: oklch(0.99 0.005 115);
+  --sidebar: oklch(0.988 0.005 115);
+  --sidebar-foreground: oklch(0.235 0.02 170);
+  --sidebar-primary: oklch(0.45 0.085 168);
+  --sidebar-primary-foreground: oklch(0.985 0.01 115);
+  --sidebar-accent: oklch(0.945 0.02 165);
+  --sidebar-accent-foreground: oklch(0.33 0.05 168);
+  --sidebar-border: oklch(0.90 0.015 160);
+  --sidebar-ring: oklch(0.55 0.10 168);
+}
+
+.dark {
+  /* Mode gelap "Zamrud Kiswah" — hijau hitam-hangat, teks gading,
+     primary mint terang & emas logo terang (kontras 8:1+). */
+  --background: oklch(0.19 0.02 168);
+  --foreground: oklch(0.955 0.012 115);
+  --card: oklch(0.23 0.024 168);
+  --card-foreground: oklch(0.955 0.012 115);
+  --popover: oklch(0.23 0.024 168);
+  --popover-foreground: oklch(0.955 0.012 115);
+  --primary: oklch(0.80 0.12 160);
+  --primary-foreground: oklch(0.22 0.04 168);
+  --secondary: oklch(0.27 0.02 168);
+  --secondary-foreground: oklch(0.955 0.012 115);
+  --muted: oklch(0.27 0.02 168);
+  --muted-foreground: oklch(0.72 0.02 160);
+  --accent: oklch(0.30 0.03 168);
+  --accent-foreground: oklch(0.955 0.012 115);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0/ 10%);
+  --input: oklch(1 0 0/ 15%);
+  --ring: oklch(0.80 0.12 160);
+  --gold: oklch(0.82 0.15 80);
+  --gold-foreground: oklch(0.22 0.04 70);
+  --sidebar: oklch(0.23 0.024 168);
+  --sidebar-foreground: oklch(0.955 0.012 115);
+  --sidebar-primary: oklch(0.80 0.12 160);
+  --sidebar-primary-foreground: oklch(0.22 0.04 168);
+  --sidebar-accent: oklch(0.27 0.02 168);
+  --sidebar-accent-foreground: oklch(0.955 0.012 115);
+  --sidebar-border: oklch(1 0 0/ 10%);
+  --sidebar-ring: oklch(0.80 0.12 160);
+}
+
+/* ============================================================
+   STUDIO CMS — TEMA (v2.4.0)
+   Setiap tema = satu blok html[data-theme="<id>"] yang menimpa
+   token :root. Tema default "zamrud" TIDAK punya blok — tanpa
+   atribut data-theme, situs memakai :root persis seperti v2.3.
+   Tema gelap ("kiswah-malam") tidak menimpa token: layout
+   memberi class .dark — nilai diambil dari blok .dark di atas.
+   Menambah tema baru: tambah blok serupa di bawah + entri di
+   src/lib/themes.ts. Kontras target WCAG AA+.
+   ============================================================ */
+
+/* Tema "emas-nusantara" — gading hangat + perunggu premium */
+html[data-theme="emas-nusantara"] {
+  --background: oklch(0.975 0.02 85);
+  --foreground: oklch(0.25 0.03 70);
+  --card: oklch(0.985 0.012 85);
+  --card-foreground: oklch(0.25 0.03 70);
+  --popover: oklch(0.985 0.012 85);
+  --popover-foreground: oklch(0.25 0.03 70);
+  --primary: oklch(0.48 0.10 65);
+  --primary-foreground: oklch(0.985 0.01 85);
+  --secondary: oklch(0.93 0.035 80);
+  --secondary-foreground: oklch(0.33 0.06 65);
+  --muted: oklch(0.94 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 75);
+  --accent: oklch(0.92 0.045 82);
+  --accent-foreground: oklch(0.33 0.06 65);
+  --border: oklch(0.88 0.025 80);
+  --input: oklch(0.88 0.025 80);
+  --ring: oklch(0.55 0.11 65);
+  --chart-1: oklch(0.48 0.10 65);
+  --chart-2: oklch(0.62 0.10 70);
+  --chart-3: oklch(0.38 0.07 60);
+  --chart-4: oklch(0.55 0.105 45);
+  --chart-5: oklch(0.55 0.04 75);
+  --gold: oklch(0.47 0.11 60);
+  --gold-foreground: oklch(0.99 0.005 85);
+  --sidebar: oklch(0.975 0.02 85);
+  --sidebar-foreground: oklch(0.25 0.03 70);
+  --sidebar-primary: oklch(0.48 0.10 65);
+  --sidebar-primary-foreground: oklch(0.985 0.01 85);
+  --sidebar-accent: oklch(0.93 0.035 80);
+  --sidebar-accent-foreground: oklch(0.33 0.06 65);
+  --sidebar-border: oklch(0.88 0.025 80);
+  --sidebar-ring: oklch(0.55 0.11 65);
+}
+html[data-theme="emas-nusantara"] .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, oklch(0.60 0.09 70/ 0.12), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 110%, oklch(0.50 0.10 60/ 0.08), transparent),
+    linear-gradient(180deg, oklch(0.972 0.02 85) 0%, oklch(0.988 0.012 85) 100%);
+}
+html[data-theme="emas-nusantara"] .band-sun {
+  background:
+    radial-gradient(ellipse 90% 70% at 88% -10%, oklch(0.90 0.07 80/ 0.50), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 6% 110%, oklch(0.90 0.05 65/ 0.45), transparent 60%),
+    linear-gradient(180deg, oklch(0.970 0.025 80) 0%, oklch(0.988 0.012 85) 100%);
+}
+html[data-theme="emas-nusantara"] .text-gradient-brand {
+  background: linear-gradient(100deg, oklch(0.45 0.09 65) 15%, oklch(0.52 0.09 72) 55%, oklch(0.48 0.105 55) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tema "tirta" — putih kabut + teal segar */
+html[data-theme="tirta"] {
+  --background: oklch(0.985 0.008 200);
+  --foreground: oklch(0.24 0.03 210);
+  --card: oklch(0.995 0.004 200);
+  --card-foreground: oklch(0.24 0.03 210);
+  --popover: oklch(0.995 0.004 200);
+  --popover-foreground: oklch(0.24 0.03 210);
+  --primary: oklch(0.52 0.10 200);
+  --primary-foreground: oklch(0.985 0.01 200);
+  --secondary: oklch(0.94 0.025 195);
+  --secondary-foreground: oklch(0.32 0.05 205);
+  --muted: oklch(0.95 0.01 200);
+  --muted-foreground: oklch(0.45 0.02 210);
+  --accent: oklch(0.93 0.03 195);
+  --accent-foreground: oklch(0.32 0.05 205);
+  --border: oklch(0.89 0.02 200);
+  --input: oklch(0.89 0.02 200);
+  --ring: oklch(0.60 0.11 200);
+  --chart-1: oklch(0.52 0.10 200);
+  --chart-2: oklch(0.64 0.10 190);
+  --chart-3: oklch(0.40 0.07 210);
+  --chart-4: oklch(0.55 0.105 80);
+  --chart-5: oklch(0.55 0.03 200);
+  --gold: oklch(0.55 0.10 80);
+  --gold-foreground: oklch(0.99 0.005 85);
+  --sidebar: oklch(0.985 0.008 200);
+  --sidebar-foreground: oklch(0.24 0.03 210);
+  --sidebar-primary: oklch(0.52 0.10 200);
+  --sidebar-primary-foreground: oklch(0.985 0.01 200);
+  --sidebar-accent: oklch(0.94 0.025 195);
+  --sidebar-accent-foreground: oklch(0.32 0.05 205);
+  --sidebar-border: oklch(0.89 0.02 200);
+  --sidebar-ring: oklch(0.60 0.11 200);
+}
+html[data-theme="tirta"] .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, oklch(0.60 0.09 200/ 0.12), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 110%, oklch(0.50 0.10 190/ 0.07), transparent),
+    linear-gradient(180deg, oklch(0.980 0.010 200) 0%, oklch(0.992 0.004 200) 100%);
+}
+html[data-theme="tirta"] .band-sun {
+  background:
+    radial-gradient(ellipse 90% 70% at 88% -10%, oklch(0.90 0.06 190/ 0.50), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 6% 110%, oklch(0.90 0.05 205/ 0.45), transparent 60%),
+    linear-gradient(180deg, oklch(0.972 0.014 195) 0%, oklch(0.988 0.008 200) 100%);
+}
+html[data-theme="tirta"] .text-gradient-brand {
+  background: linear-gradient(100deg, oklch(0.48 0.09 205) 15%, oklch(0.54 0.09 195) 55%, oklch(0.52 0.10 80) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tema "terra" — pasir hangat + terakota Tasikmalaya */
+html[data-theme="terra"] {
+  --background: oklch(0.975 0.012 55);
+  --foreground: oklch(0.26 0.03 40);
+  --card: oklch(0.99 0.008 55);
+  --card-foreground: oklch(0.26 0.03 40);
+  --popover: oklch(0.99 0.008 55);
+  --popover-foreground: oklch(0.26 0.03 40);
+  --primary: oklch(0.55 0.13 40);
+  --primary-foreground: oklch(0.99 0.005 55);
+  --secondary: oklch(0.93 0.03 45);
+  --secondary-foreground: oklch(0.35 0.06 40);
+  --muted: oklch(0.94 0.012 55);
+  --muted-foreground: oklch(0.46 0.025 45);
+  --accent: oklch(0.92 0.04 50);
+  --accent-foreground: oklch(0.35 0.06 40);
+  --border: oklch(0.88 0.02 50);
+  --input: oklch(0.88 0.02 50);
+  --ring: oklch(0.60 0.12 40);
+  --chart-1: oklch(0.55 0.13 40);
+  --chart-2: oklch(0.65 0.11 50);
+  --chart-3: oklch(0.42 0.08 35);
+  --chart-4: oklch(0.50 0.10 65);
+  --chart-5: oklch(0.55 0.04 45);
+  --gold: oklch(0.48 0.10 65);
+  --gold-foreground: oklch(0.99 0.005 55);
+  --sidebar: oklch(0.975 0.012 55);
+  --sidebar-foreground: oklch(0.26 0.03 40);
+  --sidebar-primary: oklch(0.55 0.13 40);
+  --sidebar-primary-foreground: oklch(0.99 0.005 55);
+  --sidebar-accent: oklch(0.93 0.03 45);
+  --sidebar-accent-foreground: oklch(0.35 0.06 40);
+  --sidebar-border: oklch(0.88 0.02 50);
+  --sidebar-ring: oklch(0.60 0.12 40);
+}
+html[data-theme="terra"] .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, oklch(0.60 0.10 40/ 0.12), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 110%, oklch(0.50 0.10 65/ 0.08), transparent),
+    linear-gradient(180deg, oklch(0.972 0.014 55) 0%, oklch(0.990 0.008 55) 100%);
+}
+html[data-theme="terra"] .band-sun {
+  background:
+    radial-gradient(ellipse 90% 70% at 88% -10%, oklch(0.90 0.06 50/ 0.50), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 6% 110%, oklch(0.90 0.05 65/ 0.45), transparent 60%),
+    linear-gradient(180deg, oklch(0.970 0.016 50) 0%, oklch(0.988 0.010 55) 100%);
+}
+html[data-theme="terra"] .text-gradient-brand {
+  background: linear-gradient(100deg, oklch(0.50 0.12 40) 15%, oklch(0.56 0.10 50) 55%, oklch(0.48 0.10 65) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Jaring pengaman horizontal-overflow (audit CWV): konten programatik
+       (testimoni pengguna, dsb.) dapat membawa token tak-terputus yang
+       memaksa lebar layout. `clip` tidak membuat scroll container sehingga
+       position:sticky & scroll-behavior tetap bekerja (beda dari `hidden`). */
+    overflow-x: clip;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ============================================================
+   ARGOLINK — Custom Styles (Redesign "Zamrud & Emas Terang")
+   Catatan revisi owner (ketum): seluruh band gelap dibuang —
+   identitas zamrud & emas dipertahankan tapi di atas kanvas
+   porcelain yang cerah penuh. Klas .band-emerald* lama dihapus.
+   ============================================================ */
+
+/* Band terang "Fajar Porcelain" — section premium (hero, produk
+   andalan, CTA): pancaran aurora emas & mint di atas kertas terang */
+.band-sun {
+  background:
+    radial-gradient(ellipse 90% 70% at 88% -10%, oklch(0.90 0.06 95/ 0.50), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 6% 110%, oklch(0.90 0.05 168/ 0.45), transparent 60%),
+    linear-gradient(180deg, oklch(0.972 0.014 165) 0%, oklch(0.988 0.008 130) 100%);
+  color: oklch(0.30 0.05 168);
+}
+
+/* Band terang paling hangat — hero */
+.band-sun-deep {
+  background:
+    radial-gradient(ellipse 80% 60% at 82% -12%, oklch(0.88 0.075 95/ 0.55), transparent 52%),
+    radial-gradient(ellipse 65% 55% at 8% 112%, oklch(0.87 0.06 168/ 0.50), transparent 58%),
+    linear-gradient(180deg, oklch(0.966 0.018 165) 0%, oklch(0.985 0.012 140) 100%);
+  color: oklch(0.27 0.05 168);
+}
+
+/* Hero gradient versi kertas (dipakai halaman lain) — aurora zamrud+emas */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, oklch(0.60 0.09 168/ 0.10), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 110%, oklch(0.50 0.105 70/ 0.07), transparent),
+    linear-gradient(180deg, oklch(0.975 0.006 120) 0%, oklch(0.992 0.003 115) 100%);
+}
+
+.dark .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, oklch(0.55 0.10 168/ 0.3), transparent),
+    radial-gradient(ellipse 60% 50% at 10% 110%, oklch(0.5 0.10 80/ 0.1), transparent),
+    linear-gradient(180deg, oklch(0.21 0.024 168) 0%, oklch(0.19 0.02 170) 100%);
+}
+
+/* Kartu glassmorphism premium — di atas band zamrud */
+.glass-card {
+  background: oklch(1 0 0/ 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.45 0.085 168/ 0.12);
+}
+
+.dark .glass-card {
+  background: oklch(0.25 0.024 168/ 0.7);
+  border: 1px solid oklch(0.80 0.12 160/ 0.2);
+}
+
+/* Kartu kaca putih premium — di atas band terang (form hero, tiket produk) */
+.glass-bright {
+  background: oklch(1 0 0/ 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid oklch(0.45 0.085 168/ 0.14);
+  box-shadow: 0 24px 60px -28px oklch(0.45 0.085 168/ 0.28);
+}
+
+/* Text gradient brand — zamrud → emas (identitas dua nada) */
+.text-gradient-brand {
+  background: linear-gradient(100deg, oklch(0.45 0.085 168) 15%, oklch(0.52 0.09 130) 55%, oklch(0.50 0.105 70) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animasi float untuk elemen hero */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+.animate-float-delayed {
+  animation: float 6s ease-in-out 1.2s infinite;
+}
+
+/* Marquee untuk logo/sektor berjalan */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Pulse ring untuk tombol WA floating */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.45 0.085 168/ 0.5); }
+  70% { box-shadow: 0 0 0 16px oklch(0.45 0.085 168/ 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.45 0.085 168/ 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom scrollbar (webkit + fallback Firefox) */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.45 0.085 168/ 0.35) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: oklch(0.45 0.085 168/ 0.35);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0.085 168/ 0.6);
+}
+
+/* Grid pattern halus untuk section terang — PSEUDO-ELEMENT overlay
+   agar tidak menimpa background band/gradient di elemen yang sama
+   (konflik kaskade background-image vs shorthand background). */
+.pattern-grid {
+  position: relative;
+}
+.pattern-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(oklch(0.45 0.085 168/ 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.45 0.085 168/ 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+
+
+/* Shimmer effect untuk badge premium (emas logo) */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    110deg,
+    oklch(0.45 0.085 168) 40%,
+    oklch(0.82 0.15 80) 50%,
+    oklch(0.45 0.085 168) 60%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   MOTION SYSTEM — Sistem Animasi Compositor-Only
+   Semua keyframes HANYA menganimasikan transform & opacity
+   → berjalan di compositor thread, nol layout thrashing.
+   ============================================================ */
+
+/* Entrance CSS murni — untuk server components (stats-bar, dll.) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient aurora — drift halus GPU-friendly (transform-only) */
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+/* Kilau menyapu tombol CTA (dipicu hover via .btn-shine) */
+@keyframes shine-sweep {
+  from {
+    transform: translateX(-150%) skewX(-12deg);
+  }
+  to {
+    transform: translateX(250%) skewX(-12deg);
+  }
+}
+
+/* Utility entrance: fade-up dengan signature easing */
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Delay berantai untuk koreografi berurutan (stagger ~0.1s) */
+.reveal-1 { animation-delay: 0.1s; }
+.reveal-2 { animation-delay: 0.2s; }
+.reveal-3 { animation-delay: 0.3s; }
+.reveal-4 { animation-delay: 0.4s; }
+.reveal-5 { animation-delay: 0.5s; }
+.reveal-6 { animation-delay: 0.6s; }
+
+/* Card lift — hover premium transform-only (pasangkan dengan
+   kelas shadow eksisting, mis. hover:shadow-xl) */
+.card-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Button shine — sapuan kilau saat hover tombol CTA utama */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-150%) skewX(-12deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine-sweep 0.8s ease;
+}
+
+/* ============================================================
+   AKSESIBILITAS (WCAG 2.2)
+   ============================================================ */
+
+/* Fokus keyboard selalu terlihat jelas (2.4.11 Focus Not Obscured /
+   2.4.13 Focus Appearance) — fallback zamrud brand */
+:focus-visible {
+  outline: 2px solid var(--primary, #0b5b43);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Hormati preferensi pengguna: matikan semua animasi & transisi CSS.
+   (Animasi framer-motion ditangani MotionConfig reducedMotion="user") */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

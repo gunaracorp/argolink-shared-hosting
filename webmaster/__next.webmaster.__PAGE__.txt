@@ -1,0 +1,50 @@
+2:"$Sreact.fragment"
+3:I[57121,[],""]
+4:I[74581,[],""]
+9:"static/chunks/6993-b8b0efc5e75392da.js"
+a:"static/chunks/8785-0c8da1f5245652d3.js"
+b:"static/chunks/523-888ad186b248a343.js"
+c:"static/chunks/2002-ac46b6f80b273763.js"
+d:"static/chunks/app/webmaster/page-4b68a522c0491031.js"
+e:I[22430,["6993","$9","8785","$a","523","$b","2002","$c","3029","$d"],"WebmasterClient"]
+f:I[90484,[],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[90484,[],"$13"]
+15:"MetadataBoundary"
+16:I[90484,[],"$15"]
+6:X
+6:C
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"verifications":{},"siteChecks":[{"label":"robots.txt tersaji & membuka 10+ crawler (termasuk bot AI/GEO)","ok":true,"detail":"/robots.txt"},{"label":"Sitemap index + 14 seksi programatik (±11.200 URL)","ok":true,"detail":"/sitemap.xml → /sitemap/<seksi>.xml"},{"label":"llms.txt — ringkasan situs untuk asisten AI (GEO)","ok":true,"detail":"/llms.txt"},{"label":"RSS feed blog — penemuan konten oleh reader & agregator","ok":true,"detail":"/feed.xml"},{"label":"OG image — preview sosial & chat WhatsApp","ok":true,"detail":"/og-argolink.png"},{"label":"Manifest PWA — situs installable","ok":true,"detail":"/manifest.json"},{"label":"Tag verifikasi Google (GSC) aktif via env","ok":false,"detail":"set NEXT_PUBLIC_GSC_VERIFICATION"},{"label":"Kunci IndexNow aktif via env","ok":false,"detail":"set INDEXNOW_KEY"}],"sitemapUrls":[{"id":"index","label":"Sitemap Index (otomatis menarik 14 seksi)","url":"https://argolink.com/sitemap.xml"},{"id":"static","label":"Halaman statis & legal","url":"https://argolink.com/sitemap/static.xml"},{"id":"blog","label":"Blog","url":"https://argolink.com/sitemap/blog.xml"},{"id":"panduan","label":"Panduan izin","url":"https://argolink.com/sitemap/panduan.xml"},{"id":"testimoni","label":"Testimoni","url":"https://argolink.com/sitemap/testimoni.xml"},{"id":"layanan","label":"Layanan detail","url":"https://argolink.com/sitemap/layanan.xml"},{"id":"kbli","label":"KBLI","url":"https://argolink.com/sitemap/kbli.xml"},{"id":"hubs","label":"Hub layanan","url":"https://argolink.com/sitemap/hubs.xml"},{"id":"jobs","label":"Lowongan kerja","url":"https://argolink.com/sitemap/jobs.xml"},{"id":"bandingkan","label":"Perbandingan","url":"https://argolink.com/sitemap/bandingkan.xml"},{"id":"katalog","label":"Katalog (31 divisi)","url":"https://argolink.com/sitemap/katalog.xml"},{"id":"layanan500","label":"Katalog 500 (BU-XX)","url":"https://argolink.com/sitemap/layanan500.xml"},{"id":"layanan-pp","label":"Katalog Premium v2 (PP-XX)","url":"https://argolink.com/sitemap/layanan-pp.xml"},{"id":"layanan-pp3","label":"Katalog Pro v3 (PP3-XX)","url":"https://argolink.com/sitemap/layanan-pp3.xml"},{"id":"seo-expansion","label":"Ekspansi SEO (biaya/syarat/industri)","url":"https://argolink.com/sitemap/seo-expansion.xml"}],"indexNowConfigured":false,"indexNowKeyUrl":null}],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$7"}}]]
+1:[["children",{"s":"webmaster","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+17:T824,jasa perizinan usaha,jasa pengurusan izin usaha,konsultan perizinan,konsultan izin usaha,jasa pendirian PT,biaya pendirian PT,cara mendirikan PT,syarat pendirian PT,jasa pendirian CV,biaya pendirian CV,syarat pendirian CV,jasa pendirian PMA,pendirian PMA untuk asing,syarat PMA Indonesia,cara membuat NIB,biaya NIB,syarat NIB,NIB online,NIB tanpa badan usaha,OSS RBA,cara daftar OSS,sertifikat standar,level risiko KBLI,OSS beli,sertifikasi halal,biaya sertifikasi halal,cara daftar sertifikat halal,SEHATI halal,izin BPOM,cara daftar BPOM,PIRT online,biaya PIRT,izin edar produk,CPPOB,sertifikat CPPOB home industry,PBG online,cara mengurus PBG,SLF gedung,biaya SLF,pengganti IMB,AMDAL,UKL UPL,SPPL online,biaya AMDAL,izin lingkungan usaha,izin usaha kuliner,izin kafe,izin restoran,izin klinik,SIA klinik,izin apotek,TDAU pariwisata,izin travel,izin tambang,IUP,IUPK,izin ekspor impor,izin konstruksi,SBU konstruksi,izin logistik,TDUP,pusat perizinan terlengkap,pusat perizinan terpercaya,akreditasi PPIU,akreditasi PIHK,sertifikasi PPIU,sertifikasi PIHK,izin umroh,izin haji,syarat izin umroh,biaya izin umroh,PPIU,PPIH,PIHK,SIPU,SPPU,izin travel umroh,cara jadi PPIU,registrasi IATA,akreditasi IATA,IATA agent Indonesia,izin usaha arab saudi,MISA license,MISA saudi arabia,buka usaha di arab saudi,commercial registration saudi,RKAB,RKAB 3 tahunan,perpanjangan IUP,izin jual batubara,MODI minerba,izin pertambangan,konsultan perizinan se indonesia,jasa perizinan 38 provinsi,perizinan 514 kabupaten kota,NPWP usaha,PPh final 0.5,pajak UMKM,SPPKP,pengukuhan PKP,LKPM,KBLI,cari KBLI usaha,daftar KBLI,KBLI terlaris,panduan perizinan,izin usaha,legalitas usaha,legalitas UMKM,urus izin murah,blog perizinan,artikel perizinan usaha,panduan perizinan lengkap,kursus email perizinan gratis,panduan NIB 2026,biaya pendirian PT 2026,syarat izin usaha 2026,pusat pengetahuan perizinan,konsultan perizinan tasikmalaya,argolink,jasa haji umrah terpercaya,jasa perizinan bandung,jasa perizinan surabaya,jasa perizinan bali,perizinan PMA bali,argolink,argolink.com,pt arofah global sistem link0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#0b3d30"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Webmaster Tools Master — Verifikasi Semua Mesin Pencari Dunia | Argolink"}],["$","meta","1",{"name":"description","content":"Panel verifikasi argolink.com di 200+ mesin pencari dunia: Google Search Console (prioritas #1), Bing, Yandex, Baidu, Naver, protokol IndexNow, dan GEO (AI search). Katalog 26 mesin terkurasi + checklist progres."}],["$","link","2",{"rel":"author","href":"https://argolink.com"}],["$","meta","3",{"name":"author","content":"Argolink"}],["$","link","4",{"rel":"manifest","href":"/manifest.json"}],["$","meta","5",{"name":"keywords","content":"$17"}],["$","meta","6",{"name":"creator","content":"Argolink"}],["$","meta","7",{"name":"publisher","content":"PT AROFAH GLOBAL SISTEM LINK"}],["$","meta","8",{"name":"robots","content":"noindex, nofollow"}],["$","meta","9",{"name":"googlebot","content":"noindex, nofollow"}],["$","meta","10",{"name":"category","content":"Business Legal Services"}],["$","link","11",{"rel":"canonical","href":"https://argolink.com"}],["$","link","12",{"rel":"alternate","hrefLang":"id-ID","href":"https://argolink.com"}],["$","link","13",{"rel":"alternate","hrefLang":"x-default","href":"https://argolink.com"}],"$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a"]}]}],null]}],"$L2b"]}],"p":"$@2c","v":null,"s":"$7"}},"a":"$@2d","u":"$@2e","b":"uHZ-uxFeDmVxE-3SMR2pk"}
+2f:I[86869,[],"IconMark"]
+11:null
+18:["$","link","14",{"rel":"alternate","type":"application/rss+xml","href":"https://argolink.com/feed.xml"}]
+19:["$","meta","15",{"property":"og:title","content":"Argolink — Pusat Perizinan Terlengkap & Terpercaya · PPIU & PIHK No. 1 Indonesia"}]
+1a:["$","meta","16",{"property":"og:description","content":"Argolink (PT Arofah Global Sistem Link) — pusat sertifikasi & akreditasi PPIU & PIHK terbaik di Indonesia No. 1. NIB 1 hari, PT 3 hari, Halal, BPOM, PBG/SLF, AMDAL, PMA, izin umroh/haji (PPIU/PIHK), IATA, MISA Arab Saudi — garansi 100%. Melayani 38 provinsi & 514 kabupaten/kota."}]
+1b:["$","meta","17",{"property":"og:url","content":"https://argolink.com"}]
+1c:["$","meta","18",{"property":"og:site_name","content":"Argolink"}]
+1d:["$","meta","19",{"property":"og:locale","content":"id_ID"}]
+1e:["$","meta","20",{"property":"og:image","content":"https://argolink.com/og-argolink.png"}]
+1f:["$","meta","21",{"property":"og:image:width","content":"1200"}]
+20:["$","meta","22",{"property":"og:image:height","content":"630"}]
+21:["$","meta","23",{"property":"og:image:alt","content":"Argolink — Pusat Perizinan Terlengkap & Terpercaya · Sertifikasi & Akreditasi PPIU & PIHK No. 1 di Indonesia"}]
+22:["$","meta","24",{"property":"og:type","content":"website"}]
+23:["$","meta","25",{"name":"twitter:card","content":"summary_large_image"}]
+24:["$","meta","26",{"name":"twitter:title","content":"Argolink — Pusat Sertifikasi & Akreditasi PPIU & PIHK No. 1 Indonesia"}]
+25:["$","meta","27",{"name":"twitter:description","content":"Pusat perizinan terlengkap & terpercaya. NIB 1 hari, PT 3 hari, garansi 100%. Cek Izin AI gratis."}]
+26:["$","meta","28",{"name":"twitter:image","content":"https://argolink.com/og-argolink.png"}]
+27:["$","link","29",{"rel":"shortcut icon","href":"/logo-icon.png"}]
+28:["$","link","30",{"rel":"icon","href":"/logo-icon.png"}]
+29:["$","link","31",{"rel":"apple-touch-icon","href":"/logo-icon.png"}]
+2a:["$","$L2f","32",{}]
+2b:["$","meta",null,{"name":"next-size-adjust","content":""}]
+2e:true
+7:300
+7:C
+2d:0
+5:"$undefined"
+12:"$undefined"
+2c:"$undefined"

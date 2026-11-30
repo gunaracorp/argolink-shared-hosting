@@ -1,0 +1,24 @@
+{
+  "name": "Argolink — Pusat Perizinan & Sertifikasi PPIU PIHK",
+  "short_name": "Argolink",
+  "description": "Pusat perizinan terlengkap & terpercaya, pusat sertifikasi & akreditasi PPIU/PIHK terbaik di Indonesia No. 1 (PT Arofah Global Sistem Link). Garansi 100%.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7ef",
+  "theme_color": "#0b3d30",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/logo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-icon-white.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

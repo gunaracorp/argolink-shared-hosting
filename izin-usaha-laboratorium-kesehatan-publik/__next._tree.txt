@@ -1,0 +1,10 @@
+:HL["/_next/static/media/636a5ac981f94f8b-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/78d0dd042ac6d54d-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7d4881bb7e1bf84d-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/eaead17c7dbfcd5d-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/01f3702b77f9a790.css","style"]
+:HL["/_next/static/css/2f73274bf18ca591.css","style"]
+:HL["/logo-icon.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"d","k":"izin-usaha-laboratorium-kesehatan-publik","s":["_not-found","_global-error","bandingkan","biaya","blog","bumdes","cek-dokumen","cek-izin","checkout","faq","feed.xml","garansi","glosarium","industri","kalender-kepatuhan","kalkulator-pajak","kalkulator","kanal-resmi","katalog","kbli","kebijakan-privasi","kepatuhan-pro","konsultasi","kontak","layanan","llms-full.txt","lowongan-kerja","mitra","p","paket-usaha","paket","panduan","pma-company-registration","roadmap","sitemap","solusi-korporat","syarat-ketentuan","syarat","tentang-kami","testimoni","virtual-office","webmaster","wilayah"]},"h":65600,"c":"$Q2"}]]
+0:{"b":"uHZ-uxFeDmVxE-3SMR2pk","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
