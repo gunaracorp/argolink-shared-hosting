@@ -1,0 +1,66 @@
+# ============================================================
+# ARGOLINK — Shared Hosting Edition
+# Clean URLs + cache + keamanan dasar (mod_rewrite Apache)
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- 1. Paksa HTTPS (aktifkan bila hosting sudah punya SSL gratis) ---
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # --- 2. Paksa tanpa www (opsional) ---
+  # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # --- 3. Lewati file/folder yang benar-benar ada ---
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # --- 4. Clean URLs ---
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^layanan/([a-z0-9\-]+)/?$ layanan.php?slug=$1 [L,QSA]
+  RewriteRule ^layanan/?$ katalog.php [L,QSA]
+  RewriteRule ^katalog/?$ katalog.php [L,QSA]
+  RewriteRule ^harga/?$ harga.php [L,QSA]
+  RewriteRule ^pesan/?$ pesan.php [L,QSA]
+  RewriteRule ^checkout/?$ pesan.php [L,QSA]
+  RewriteRule ^virtual-office/?$ virtual-office.php [L,QSA]
+  RewriteRule ^faq/?$ faq.php [L,QSA]
+  RewriteRule ^tentang-kami/?$ tentang-kami.php [L,QSA]
+  RewriteRule ^kontak/?$ kontak.php [L,QSA]
+  RewriteRule ^garansi/?$ garansi.php [L,QSA]
+  RewriteRule ^kebijakan-privasi/?$ kebijakan-privasi.php [L,QSA]
+  RewriteRule ^syarat-ketentuan/?$ syarat-ketentuan.php [L,QSA]
+
+  # --- 5. 404 ---
+  ErrorDocument 404 /404.php
+</IfModule>
+
+# --- Cache aset statis ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# --- Proteksi folder data ---
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(json|md)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# --- Header keamanan ringan ---
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
