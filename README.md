@@ -69,13 +69,13 @@ Seluruh isi folder `docs/` pada repo ini di-deploy ke **GitHub Pages** sebagai d
 
 > ### 👉 [https://gunaracorp.github.io/argolink-shared-hosting/](https://gunaracorp.github.io/argolink-shared-hosting/)
 
-Demo ini bukan satu halaman — **super web app 10 halaman** yang membuktikan situs berjalan baik pada hosting statis murni:
+Demo ini bukan satu halaman — **super web app 10 halaman + 1.559 halaman detail KBLI** yang membuktikan situs berjalan baik pada hosting statis murni:
 
 | Halaman | Isi & Interaktivitas |
 | --- | --- |
 | `index.html` | Landing: hero, statistik animasi, trio harga, bundel, testimoni, FAQ |
 | `katalog.html` | **144 layanan asli** dari 31 kategori — live search + filter, harga v3.2.0 riil, tombol WhatsApp per-layanan |
-| `kbli.html` | **131 kode KBLI 2020 asli** dalam 16 sektor — live search, tautan panduan lengkap |
+| `kbli.html` | **Database KBLI 2025 penuh (PerBPS 7/2025): 1.559 kode + 1.559 halaman detail** (`kbli/<kode>-<slug>.html`) — 21 seksi, 87 golongan pokok, 519 subgolongan, deskripsi resmi BPS per kode, live search + filter sektor |
 | `kalkulator.html` | 4 tab aktif: **biaya 124 layanan ber-harga**, PPh 21 (bracket UU HPP + PTKP), PPh Final UMKM 0,5% (PP 23/2018), PPN 11% |
 | `paket.html` | Trio PPIU/PIHK/IATA + bundel GO UMRAH/GO HAJI PLUS + tabel "termasuk vs terpisah" |
 | `wilayah.html` | 38 provinsi (nyata) + pencarian instan |
@@ -167,7 +167,8 @@ argolink-shared-hosting/
 ├── docs/                               # 🌐 DEMO WEB SUPER APP GitHub Pages (statis)
 │   ├── index.html                      # landing demo
 │   ├── katalog.html                    # 144 layanan asli + search & filter kategori
-│   ├── kbli.html                       # 131 kode KBLI + filter 16 sektor
+│   ├── kbli.html                       # indeks 1.559 kode KBLI 2025 (PerBPS 7/2025)
+│   ├── kbli/                           # 1 KBLI = 1 halaman detail (1.559 halaman)
 │   ├── kalkulator.html                 # biaya layanan · PPh 21 · UMKM 0,5% · PPN
 │   ├── paket.html · wilayah.html · blog.html
 │   ├── tentang.html · konsultasi.html · faq.html
@@ -253,10 +254,12 @@ Checklist yang **sudah dijalankan** pada demo `docs/` sebelum rilis (dan cara me
 | Pemeriksaan | Hasil | Cara mengulang |
 | --- | --- | --- |
 | Link internal 10 halaman | ✅ **semua valid** | parse `href="*.html"` vs file di `docs/` |
-| Overflow horizontal @1440px | ✅ **0 px di 10 halaman** | Playwright `scrollWidth - clientWidth` |
-| Overflow horizontal @375px (mobile) | ✅ **0 px di 10 halaman** | idem, viewport 375 |
+| Link 1.559 halaman KBLI | ✅ **semua valid** (indeks→detail & detail→detail) | idem, termasuk `docs/kbli/` |
+| Struktur KBLI 2025 vs resmi | ✅ **87 golongan pokok & 519 subgolongan PERSIS** angka resmi BPS | hitung prefix unik di dataset |
+| Overflow horizontal @1440px | ✅ **0 px di 10 halaman + sampel detail KBLI** | Playwright `scrollWidth - clientWidth` |
+| Overflow horizontal @375px (mobile) | ✅ **0 px** di halaman yang sama | idem, viewport 375 |
 | Error JavaScript runtime | ✅ **nol error** | Playwright `page.on('pageerror')` |
-| Render dinamis | ✅ katalog 144 kartu · KBLI 131 · wilayah 38 · blog 13 · FAQ 12 | buka halaman, hitung selector |
+| Render dinamis | ✅ katalog 144 kartu · KBLI 1559 · wilayah 38 · blog 13 · FAQ 12 | buka halaman, hitung selector |
 | Kalkulator PPh 21 | ✅ netto 180 jt TK/0 → **Rp 12.900.000** (cocok hitung manual) | isi `#netto`, klik hitung |
 | Counter statistik tanpa JS | ✅ nilai final langsung di HTML (no-JS safe) | matikan JS → angka tetap benar |
 | Screenshot visual desktop + mobile | ✅ lolos | `docs/assets/` |

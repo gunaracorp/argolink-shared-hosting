@@ -58,7 +58,7 @@
   var DATA = [
     {t:"Beranda", d:"Landing Argolink", h:"index.html"},
     {t:"Katalog Layanan", d:"144 layanan · 31 kategori · harga asli", h:"katalog.html"},
-    {t:"Database KBLI", d:"131 kode KBLI 2020 + sektor", h:"kbli.html"},
+    {t:"Database KBLI", d:"1.559 kode KBLI 2025 · 21 sektor · halaman detail", h:"kbli.html"},
     {t:"Kalkulator Biaya & Pajak", d:"Biaya layanan · PPh 21 · UMKM · PPN", h:"kalkulator.html"},
     {t:"Paket & Bundel", d:"PPIU · PIHK · IATA · GO UMRAH · GO HAJI", h:"paket.html"},
     {t:"Wilayah Layanan", d:"38 provinsi · 514+ kota/kab", h:"wilayah.html"},
@@ -77,7 +77,7 @@
     {t:"Kalkulator PPh 21", d:"Brackets UU HPP + PTKP", h:"kalkulator.html#pph21"},
     {t:"Kalkulator PPh Final UMKM", d:"0,5% omzet · PP 23/2018", h:"kalkulator.html#umkm"},
     {t:"Kalkulator PPN", d:"Tarif 11% + catatan barang mewah", h:"kalkulator.html#ppn"},
-    {t:"KBLI 79121", d:"Biro perjalanan jasa keagenan umrah", h:"kbli.html?q=79121"},
+    {t:"KBLI 79121", d:"Aktivitas Biro Perjalanan Wisata (KBLI 2025)", h:"kbli.html?q=79121"},
     {t:"KBLI 56101", d:"Restoran", h:"kbli.html?q=56101"},
     {t:"Konsultasi Gratis via WhatsApp", d:"+62 812-2234-5856", h:WA}
   ];
