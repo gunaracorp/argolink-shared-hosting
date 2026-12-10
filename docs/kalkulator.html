@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Biaya Layanan &amp; Pajak (PPh 21, UMKM, PPN) | Demo Argolink</title>
+<meta name="description" content="Hitung biaya 124 layanan Argolink, PPh 21 brackets UU HPP + PTKP, PPh Final UMKM 0,5% (PP 23/2018), dan PPN 11% — langsung di browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>🏆 <b>PPIU &amp; PIHK No. 1</b> — pusat sertifikasi &amp; akreditasi Indonesia</span>
+    <span>☎ <a href="https://wa.me/6281222345856" target="_blank" rel="noopener">+62 812-2234-5856</a> · ✉ <a href="mailto:halo@argolink.com">halo@argolink.com</a></span>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Argolink beranda">
+      <span class="logo">A</span>
+      <span>Argolink<small>Perizinan · Sertifikasi</small></span>
+    </a>
+    <div class="nav-links" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="katalog.html">Layanan</a><a href="kbli.html">KBLI</a><a href="kalkulator.html" aria-current="page">Kalkulator</a><a href="paket.html">Paket</a><a href="wilayah.html">Wilayah</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="tentang.html">Tentang</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="kalkulator.html">Cek Biaya</a>
+      <a class="btn btn-primary" href="https://wa.me/6281222345856" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6a11.6 11.6 0 0 1-5.6-5c-.4-.7-.7-1.5-.7-2.2 0-.7.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.9 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.6 1 1.2 1.7 2.1 2.3.5.4 1 .6 1.3.8.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 .9c.3.2.4.3.4.5s0 .7-.2 1.2Z"/></svg>
+        Konsultasi Gratis
+      </a>
+    </div>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Beranda</a><a href="katalog.html">Layanan</a><a href="kbli.html">KBLI</a><a href="kalkulator.html" aria-current="page">Kalkulator</a><a href="paket.html">Paket</a><a href="wilayah.html">Wilayah</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="tentang.html">Tentang</a>
+      <a class="btn btn-primary" href="https://wa.me/6281222345856" target="_blank" rel="noopener">Konsultasi Gratis via WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Beranda</a><span class="sep">/</span><b>Kalkulator</b></div>
+    <h1>Kalkulator <em>Biaya &amp; Pajak</em></h1>
+    <p>Empat alat hitung gratis: biaya 124 layanan Argolink, PPh 21 (UU HPP + PTKP), PPh Final UMKM 0,5%, dan PPN. Semua dihitung di browser — tanpa server.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-t="tab-biaya">💰 Biaya Layanan</button>
+      <button class="tab-btn" data-t="tab-pph21">📊 PPh 21</button>
+      <button class="tab-btn" data-t="tab-umkm">🏪 PPh Final UMKM</button>
+      <button class="tab-btn" data-t="tab-ppn">🧾 PPN</button>
+    </div>
+
+    <div class="tab-panel panel" id="tab-biaya">
+      <div class="field" style="max-width:640px">
+        <label for="svc">Pilih layanan (124 layanan ber-harga asli v3.2.0)</label>
+        <select id="svc"></select>
+      </div>
+      <div class="calc-result" id="svc-res"></div>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" id="svc-wa" href="https://wa.me/6281222345856" target="_blank" rel="noopener">Ajukan via WhatsApp</a>
+        <a class="btn btn-ghost" href="katalog.html">Lihat Katalog Lengkap →</a>
+      </div>
+      <div class="alert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Harga jasa Argolink v3.2.0 — <b>biaya resmi negara, honorarium notaris &amp; bank garansi terpisah</b> sesuai tagihan instansi (tidak naik sejak kebijakan +50%).</div>
+    </div>
+
+    <div class="tab-panel panel" id="tab-pph21">
+      <div class="form-grid" style="max-width:760px">
+        <div class="field"><label for="netto">Penghasilan netto per tahun (setelah biaya)</label><input id="netto" inputmode="numeric" placeholder="mis. 180000000"></div>
+        <div class="field"><label for="ptkp">Status PTKP (PMK 101/2016)</label><select id="ptkp"><option value="54000000">TK/0 — Belum menikah — Rp 54 juta</option><option value="58500000">K/0 — Menikah, 0 tanggungan — Rp 58,5 juta</option><option value="63000000">K/1 — Menikah, 1 tanggungan — Rp 63 juta</option><option value="67500000">K/2 — Menikah, 2 tanggungan — Rp 67,5 juta</option><option value="72000000">K/3 — Menikah, 3 tanggungan — Rp 72 juta</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="pph-go" style="margin-top:16px">Hitung PPh 21</button>
+      <div class="calc-result" id="pph-res"><span class="lbl">Masukkan penghasilan lalu tekan hitung</span></div>
+      <div class="alert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Brackets Pasal 17 UU HPP: 5% ≤60 jt · 15% 60–250 jt · 25% 250–500 jt · 30% 500 jt–5 M · 35% &gt;5 M. Estimasi edukatif — bukan nasihat pajak resmi.</div>
+    </div>
+
+    <div class="tab-panel panel" id="tab-umkm">
+      <div class="field" style="max-width:640px"><label for="omzet">Omzet bruto per bulan (tanpa PPh 21/22/26 dipungut pihak lain)</label><input id="omzet" inputmode="numeric" placeholder="mis. 25000000"></div>
+      <button class="btn btn-primary" id="umkm-go" style="margin-top:16px">Hitung PPh Final UMKM</button>
+      <div class="calc-result" id="umkm-res"><span class="lbl">Masukkan omzet lalu tekan hitung</span></div>
+      <div class="alert-note" id="umkm-warn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/></svg>Omzet tahunan melebihi <b>Rp 4,8 miliar</b> — tidak lagi memenuhi syarat PPh Final UMKM (PP 23/2018).</div>
+    </div>
+
+    <div class="tab-panel panel" id="tab-ppn">
+      <div class="field" style="max-width:640px"><label for="dpp">Dasar Pengenaan Pajak (DPP)</label><input id="dpp" inputmode="numeric" placeholder="mis. 1000000"></div>
+      <button class="btn btn-primary" id="ppn-go" style="margin-top:16px">Hitung PPN</button>
+      <div class="calc-result" id="ppn-res"><span class="lbl">Masukkan DPP lalu tekan hitung</span></div>
+      <div class="alert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Tarif PPN umum <b>11%</b> (UU HPP). Tarif 12% sejak 2025 hanya untuk barang mewah — konsumsi umum tetap efektif 11%.</div>
+    </div>
+  </div>
+</section>
+<script id="calc-data" type="application/json">{"p": [{"n": "Izin E-Commerce", "h": 13500000, "c": "Digital & Teknologi", "d": "Izin transaksi elektronik."}, {"n": "PMSE", "h": 16500000, "c": "Digital & Teknologi", "d": "Perdagangan Melalui Sistem Elektronik (Kemendag)."}, {"n": "PSE", "h": 7500000, "c": "Digital & Teknologi", "d": "Penyelenggara Sistem Elektronik (Kominfo) — pendaftaran TDPSE."}, {"n": "Izin Event Organizer (EO)", "h": 12000000, "c": "Event, Hiburan & Kreatif", "d": "Penyelenggara event & konser."}, {"n": "Izin Bioskop", "h": 18000000, "c": "Event, Hiburan & Kreatif", "d": "Bioskop & teater."}, {"n": "Izin Production House", "h": 9000000, "c": "Event, Hiburan & Kreatif", "d": "Studio film / video production."}, {"n": "Izin Reklame", "h": 4500000, "c": "Event, Hiburan & Kreatif", "d": "Izin pemasangan billboard / iklan."}, {"n": "Tanda Daftar Gudang (TDG)", "h": 3000000, "c": "Gudang & Logistik", "d": "Gudang tertutup, terbuka, silo, tangki."}, {"n": "Bundel “Travel Excellence Certification”", "h": 45000000, "c": "ISO & Sertifikasi Mutu Internasional", "d": "ISO 9001 + ISO 14001 + ISO 45001 dalam satu paket dengan diskon bundel Rp 11,7 juta — profesional di tiga dimensi sekaligus: mutu, lingkungan, keselamatan."}, {"n": "SIUP di OSS", "h": 1350000, "c": "Izin Usaha & Perdagangan", "d": "Surat Izin Usaha Perdagangan (Status Efektif)."}, {"n": "API (Izin Impor)", "h": 1500000, "c": "Izin Usaha & Perdagangan", "d": "Angka Pengenal Importir."}, {"n": "NIK Bea Cukai", "h": 1500000, "c": "Izin Usaha & Perdagangan", "d": "Nomor Induk Kepabeanan."}, {"n": "IUMK", "h": 2025000, "c": "Izin Usaha & Perdagangan", "d": "Izin Usaha Mikro Kecil untuk UMKM."}, {"n": "IUI (Izin Usaha Industri)", "h": 67500000, "c": "Izin Usaha & Perdagangan", "d": "Untuk manufaktur berbasis risiko."}, {"n": "KITE", "h": 20250000, "c": "Izin Usaha & Perdagangan", "d": "Kemudahan impor untuk tujuan ekspor."}, {"n": "Persetujuan Ekspor (PE)", "h": 12750000, "c": "Izin Usaha & Perdagangan", "d": "Untuk komoditas tertentu (migas, CPO, dll)."}, {"n": "STP Distributor", "h": 5250000, "c": "Izin Usaha & Perdagangan", "d": "Surat Tanda Pendaftaran Distributor."}, {"n": "STPW Waralaba", "h": 18000000, "c": "Izin Usaha & Perdagangan", "d": "Izin operasi waralaba/franchise."}, {"n": "Izin Jasa Pengamanan (BUJP)", "h": 27000000, "c": "Jasa Keamanan & Perlindungan", "d": "Badan Usaha Jasa Pengamanan."}, {"n": "Sertifikasi Satpam", "h": 5250000, "c": "Jasa Keamanan & Perlindungan", "d": "Sertifikasi Satuan Pengamanan (Gada Pratama)."}, {"n": "Izin Jasa Pemadam Kebakaran", "h": 18000000, "c": "Jasa Keamanan & Perlindungan", "d": "Jasa pemadam kebakaran swasta."}, {"n": "Izin Konsultan Manajemen", "h": 7500000, "c": "Jasa Profesional & Konsultasi", "d": "Firma konsultan manajemen bisnis."}, {"n": "Izin Konsultan Hukum", "h": 9000000, "c": "Jasa Profesional & Konsultasi", "d": "Law firm / kantor hukum."}, {"n": "Izin Konsultan Pajak", "h": 6750000, "c": "Jasa Profesional & Konsultasi", "d": "Praktik konsultan pajak bersertifikat."}, {"n": "Izin Praktik Akuntan Publik (KAP)", "h": 10500000, "c": "Jasa Profesional & Konsultasi", "d": "Kantor Akuntan Publik."}, {"n": "Pendaftaran Merek Dagang", "h": 5250000, "c": "Kekayaan Intelektual (HAKI)", "d": "Merek nasional atau Madrid Protocol."}, {"n": "Pendaftaran Paten", "h": 7500000, "c": "Kekayaan Intelektual (HAKI)", "d": "Paten standar atau sederhana."}, {"n": "Pendaftaran Hak Cipta", "h": 3000000, "c": "Kekayaan Intelektual (HAKI)", "d": "Hak cipta karya (musik, software, dll)."}, {"n": "PKRT", "h": 20250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin Perbekalan Kesehatan Rumah Tangga (kosmetik & produk rumah tangga)."}, {"n": "TDG Obat Tradisional", "h": 20250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Tanda Daftar Golongan Obat tradisional."}, {"n": "Izin Edar BPOM (MD)", "h": 14250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Makanan/minuman domestik."}, {"n": "Izin Edar BPOM (ML)", "h": 22500000, "c": "Perizinan Kesehatan & Farmasi", "d": "Makanan/minuman impor."}, {"n": "PIRT", "h": 3750000, "c": "Perizinan Kesehatan & Farmasi", "d": "Produk Industri Rumah Tangga untuk UMKM pangan."}, {"n": "Sertifikat Halal BPJPH", "h": 6750000, "c": "Perizinan Kesehatan & Farmasi", "d": "Sertifikasi halal resmi."}, {"n": "Izin Klinik", "h": 24300000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin operasional klinik."}, {"n": "PBF", "h": 37500000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin Pedagang Besar Farmasi."}, {"n": "IPAK", "h": 20250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin Penyalur Alat Kesehatan."}, {"n": "SIA (Surat Izin Apotek)", "h": 18000000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin mendirikan & menjalankan apotek."}, {"n": "SIPA", "h": 5250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Surat Izin Praktik Apoteker."}, {"n": "Izin Edar Alat Kesehatan (AKD)", "h": 22500000, "c": "Perizinan Kesehatan & Farmasi", "d": "Izin edar Kemenkes untuk alat kesehatan & alat kesehatan diagnostik in vitro (AKL)."}, {"n": "Sertifikat Higiene Sanitasi", "h": 2250000, "c": "Perizinan Kesehatan & Farmasi", "d": "Wajib bagi usaha makanan/minuman dari Dinkes — restoran, katering, cloud kitchen."}, {"n": "Registrasi K3L", "h": 15000000, "c": "Keselamatan Kerja (K3)", "d": "Uji lab + izin K3L dari OSS."}, {"n": "Ahli K3 Umum (Kemnaker)", "h": 9750000, "c": "Keselamatan Kerja (K3)", "d": "Pelatihan 12 hari + sertifikat resmi."}, {"n": "Ahli K3 Umum (BNSP)", "h": 5250000, "c": "Keselamatan Kerja (K3)", "d": "Pelatihan 4 hari + uji kompetensi."}, {"n": "Ahli K3 Konstruksi", "h": 11250000, "c": "Keselamatan Kerja (K3)", "d": "Sertifikat Kemnaker untuk proyek konstruksi."}, {"n": "Ahli K3 Listrik", "h": 12000000, "c": "Keselamatan Kerja (K3)", "d": "Sertifikat Kemnaker untuk instalasi & pemeliharaan listrik."}, {"n": "Ahli K3 Kimia", "h": 12750000, "c": "Keselamatan Kerja (K3)", "d": "Sertifikat Kemnaker untuk industri kimia."}, {"n": "Sertifikasi APAR", "h": 3750000, "c": "Keselamatan Kerja (K3)", "d": "Pemeriksaan Alat Pemadam Api Ringan."}, {"n": "Izin Proteksi Kebakaran", "h": 13500000, "c": "Keselamatan Kerja (K3)", "d": "Sistem keselamatan kebakaran gedung."}, {"n": "RPTKA", "h": 22500000, "c": "Ketenagakerjaan & TKA", "d": "Rencana Penggunaan Tenaga Kerja Asing — dasar legal semua TKA."}, {"n": "KITAS Investor", "h": 27000000, "c": "Ketenagakerjaan & TKA", "d": "Kartu Izin Tinggal Sementara untuk investor."}, {"n": "KITAS Tenaga Kerja", "h": 24300000, "c": "Ketenagakerjaan & TKA", "d": "KITAS untuk tenaga kerja asing dengan indeks kerja."}, {"n": "KITAP", "h": 35100000, "c": "Ketenagakerjaan & TKA", "d": "Kartu Izin Tinggal Tetap."}, {"n": "Paspor RI (elektronik)", "h": 2700000, "c": "Ketenagakerjaan & TKA", "d": "Paspor Indonesia dengan chip."}, {"n": "BPJS Ketenagakerjaan & Kesehatan", "h": 1350000, "c": "Ketenagakerjaan & TKA", "d": "Registrasi & daftar ulang kewajiban ketenagakerjaan untuk seluruh karyawan."}, {"n": "Izin Usaha Bank", "h": 75000000, "c": "Keuangan & Asuransi", "d": "Bank umum atau BPR (jasa konsultan; modal inti diatur OJK)."}, {"n": "Izin Perusahaan Pembiayaan", "h": 37500000, "c": "Keuangan & Asuransi", "d": "Leasing / multifinance."}, {"n": "Izin Perusahaan Asuransi", "h": 112500000, "c": "Keuangan & Asuransi", "d": "Asuransi / reasuransi."}, {"n": "Izin Pialang Asuransi", "h": 22500000, "c": "Keuangan & Asuransi", "d": "Broker asuransi / reasuransi."}, {"n": "Izin Fintech Lending (P2P)", "h": 30000000, "c": "Keuangan & Asuransi", "d": "Platform peer-to-peer lending terdaftar OJK."}, {"n": "SBU + SIUJK K1", "h": 47250000, "c": "Perizinan Konstruksi & Properti", "d": "Kualifikasi kelas kecil, status Efektif."}, {"n": "SBU + SIUJK M1", "h": 60750000, "c": "Perizinan Konstruksi & Properti", "d": "Kualifikasi kelas menengah."}, {"n": "SBU + SIUJK B1", "h": 105300000, "c": "Perizinan Konstruksi & Properti", "d": "Kualifikasi kelas besar."}, {"n": "IMB (Jabodetabek)", "h": 40500000, "c": "Perizinan Konstruksi & Properti", "d": "Izin Mendirikan Bangunan untuk kasus yang masih berlaku IMB."}, {"n": "PBG", "h": 30000000, "c": "Perizinan Konstruksi & Properti", "d": "Persetujuan Bangunan Gedung — pengganti IMB pasca UU Cipta Kerja."}, {"n": "SLF", "h": 27000000, "c": "Perizinan Konstruksi & Properti", "d": "Sertifikat Laik Fungsi Bangunan."}, {"n": "Perubahan Akta Perusahaan", "h": 5250000, "c": "Legalitas Perusahaan & Perubahan Korporasi", "d": "Perubahan nama, maksud tujuan, alamat."}, {"n": "Perubahan Pengurus/Direksi", "h": 3750000, "c": "Legalitas Perusahaan & Perubahan Korporasi", "d": "Perubahan struktur manajemen."}, {"n": "Merger & Akuisisi", "h": 15000000, "c": "Legalitas Perusahaan & Perubahan Korporasi", "d": "Penggabungan/pengambilalihan perusahaan."}, {"n": "Izin Prinsip Radio", "h": 15000000, "c": "Media & Komunikasi", "d": "Stasiun radio swasta + hak frekuensi."}, {"n": "Izin Televisi", "h": 30000000, "c": "Media & Komunikasi", "d": "Stasiun televisi swasta."}, {"n": "Izin Penyiaran Streaming", "h": 7500000, "c": "Media & Komunikasi", "d": "Media online & streaming konten."}, {"n": "Izin Terbit Reklame", "h": 3750000, "c": "Media & Komunikasi", "d": "Pemasangan billboard/videotron/spanduk sesuai perda daerah setempat."}, {"n": "SIUP-MB Golongan A", "h": 22500000, "c": "Minuman Beralkohol", "d": "Kadar 1–5% (bir, minuman ringan beralkohol)."}, {"n": "SIUP-MB Golongan B", "h": 27000000, "c": "Minuman Beralkohol", "d": "Kadar 5–20% (wine, cider)."}, {"n": "SIUP-MB Golongan C", "h": 33000000, "c": "Minuman Beralkohol", "d": "Kadar >20% (spirits, minuman keras)."}, {"n": "SITU-MB", "h": 12000000, "c": "Minuman Beralkohol", "d": "Surat Izin Tempat Usaha penjualan minuman beralkohol."}, {"n": "Izin Usaha Hotel", "h": 22500000, "c": "Perizinan Pariwisata & Perhotelan", "d": "Paket lengkap operasional hotel: NIB dengan KBLI perhotelan, sertifikat standar usaha hotel, Sertifikat Laik Fungsi (SLF), dan izin operasional."}, {"n": "Pengurusan MICE (Meeting, Incentive, Conference, Exhibition)", "h": 17550000, "c": "Perizinan Pariwisata & Perhotelan", "d": "Untuk event organizer profesional yang membutuhkan konvensi & licensing ruang acara skala besar."}, {"n": "Sertifikasi Laik Hygiene Sanitasi (Restoran/Hotel)", "h": 5250000, "c": "Perizinan Pariwisata & Perhotelan", "d": "Sertifikasi laik hygiene sanitasi untuk jasa boga, katering, dan restoran melalui audit Dinkes setempat."}, {"n": "Sertifikasi Halal untuk Produk Hospitality", "h": 6750000, "c": "Perizinan Pariwisata & Perhotelan", "d": "Sertifikat halal BPJPH untuk hotel dengan katering halal — fatwa MUI terintegrasi dalam prosesnya."}, {"n": "Izin Operasional Sekolah", "h": 12000000, "c": "Pendidikan & Pelatihan", "d": "SD/SMP/SMA."}, {"n": "Izin Kampus (Perguruan Tinggi)", "h": 22500000, "c": "Pendidikan & Pelatihan", "d": "Perguruan tinggi/universitas."}, {"n": "Izin LKP (Lembaga Kursus Pelatihan)", "h": 9000000, "c": "Pendidikan & Pelatihan", "d": "Lembaga kursus & pelatihan profesi."}, {"n": "Sertifikasi BNSP Lembaga", "h": 7500000, "c": "Pendidikan & Pelatihan", "d": "Lembaga pelatihan terakreditasi."}, {"n": "Pendirian Perkumpulan", "h": 9000000, "c": "Pendirian Badan Usaha", "d": "Perkumpulan + izin dalam satu paket."}, {"n": "Pendirian UD (Usaha Dagang)", "h": 8100000, "c": "Pendirian Badan Usaha", "d": "UD lengkap: NIB + NPWP + izin usaha."}, {"n": "Pendirian Koperasi", "h": 5250000, "c": "Pendirian Badan Usaha", "d": "Koperasi (KUD/KSU/koperasi simpan pinjam): badan hukum Kemenkop, RAT, pengurus."}, {"n": "Kantor Perwakilan Asing (KPPA)", "h": 18000000, "c": "Pendirian Badan Usaha", "d": "Representasi perusahaan asing di Indonesia via BKPM/OSS tanpa badan hukum — jalur validasi pasar."}, {"n": "Air Operator Certificate (AOC)", "h": 75000000, "c": "Penerbangan & Transportasi Udara", "d": "Sertifikat Operator Maskapai."}, {"n": "Sertifikat Standar Angkutan Udara", "h": 37500000, "c": "Penerbangan & Transportasi Udara", "d": "Izin angkutan niaga berjadwal/tidak berjadwal."}, {"n": "SIUP (Surat Izin Usaha Perikanan)", "h": 7500000, "c": "Perikanan & Kelautan", "d": "Penangkapan, pengumpulan, budidaya, pengolahan ikan."}, {"n": "Izin Operasional Yayasan (TDY)", "h": 6750000, "c": "Perizinan Khusus Lainnya", "d": "Tanda Daftar Yayasan."}, {"n": "Izin LKP/LPK", "h": 14250000, "c": "Perizinan Khusus Lainnya", "d": "Lembaga Kursus & Pelatihan."}, {"n": "Sertifikat Laik Hygiene Sanitasi", "h": 5250000, "c": "Perizinan Khusus Lainnya", "d": "Untuk rumah makan/restoran."}, {"n": "Izin Usaha Penyalur BBM", "h": 52500000, "c": "Perizinan Khusus Lainnya", "d": "Izin usaha niaga BBM."}, {"n": "CBAM Registration", "h": 37500000, "c": "Perizinan Khusus Lainnya", "d": "Carbon Border Adjustment Mechanism (Uni Eropa) untuk eksportir."}, {"n": "AMDAL", "h": 52500000, "c": "Perizinan Lingkungan", "d": "Analisis Mengenai Dampak Lingkungan untuk kegiatan berdampak penting."}, {"n": "UKL-UPL", "h": 22500000, "c": "Perizinan Lingkungan", "d": "Upaya Pengelolaan & Pemantauan Lingkungan."}, {"n": "SPPL", "h": 5250000, "c": "Perizinan Lingkungan", "d": "Surat Pernyataan Kesanggupan Pengelolaan Lingkungan."}, {"n": "Penyusunan SPT Tahunan", "h": 3000000, "c": "Perpajakan & Akuntansi", "d": "SPT Badan/Pribadi + audit keuangan."}, {"n": "Laporan Keuangan Audit", "h": 7500000, "c": "Perpajakan & Akuntansi", "d": "Opini auditor & laporan keuangan tahunan."}, {"n": "Konsultasi Pajak & Insentif", "h": 4500000, "c": "Perpajakan & Akuntansi", "d": "Tax holiday, PPnBM, super deduction, dll."}, {"n": "LKPM (Laporan Penanaman Modal)", "h": 1125000, "c": "Perpajakan & Akuntansi", "d": "Kewajiban laporan berkala triwulan/semester via OSS — hindari sanksi & pembekuan NIB."}, {"n": "NPWP Badan", "h": 675000, "c": "Perpajakan & Registrasi", "d": "Untuk PT, CV, Firma, Yayasan."}, {"n": "SKT Badan", "h": 675000, "c": "Perpajakan & Registrasi", "d": "Surat Keterangan Terdaftar."}, {"n": "Pengukuhan PKP", "h": 2700000, "c": "Perpajakan & Registrasi", "d": "Penetapan sebagai Pengusaha Kena Pajak."}, {"n": "EFIN", "h": 750000, "c": "Perpajakan & Registrasi", "d": "Electronik Filing Identification Number untuk layanan pajak online."}, {"n": "IUP (Izin Usaha Pertambangan)", "h": 75000000, "c": "Pertambangan", "d": "Mineral logam/non-logam: eksplorasi sampai operasi produksi."}, {"n": "WIUP (Wilayah Izin Usaha)", "h": 37500000, "c": "Pertambangan", "d": "Tahap awal penunjukan wilayah."}, {"n": "Izin Usaha Pertanian", "h": 4500000, "c": "Pertanian & Perkebunan", "d": "Via portal SIMPEL (Sistem Perizinan Pertanian Elektronik)."}, {"n": "Izin Usaha Perkebunan", "h": 15000000, "c": "Pertanian & Perkebunan", "d": "Kelapa sawit, karet, kopi, kakao, teh."}, {"n": "Perubahan Data Perusahaan", "h": 5250000, "c": "Perubahan & Perpanjangan", "d": "Update alamat, pengurus, modal (akta + NIB + izin turunan)."}, {"n": "Perpanjangan Izin Usaha", "h": 3000000, "c": "Perubahan & Perpanjangan", "d": "Perpanjangan NIB & izin operasional."}, {"n": "Penutupan/Pembubaran Perusahaan", "h": 12000000, "c": "Perubahan & Perpanjangan", "d": "Likuidasi & pencabutan izin — agar tidak meninggalkan kewajiban menggantung."}, {"n": "Sertifikasi SNI", "h": 18000000, "c": "Sertifikasi Produk & Standar", "d": "Standar Nasional Indonesia."}, {"n": "Sertifikasi Industri Hijau (SIH)", "h": 12750000, "c": "Sertifikasi Produk & Standar", "d": "Standar industri hijau."}, {"n": "Sertifikasi CPPOB/GMP", "h": 10500000, "c": "Sertifikasi Produk & Standar", "d": "Cara Produksi Pangan Olahan yang Baik."}, {"n": "Sertifikasi Kompetensi BNSP", "h": 3750000, "c": "Sertifikasi Produk & Standar", "d": "Sertifikasi profesi berbagai bidang."}, {"n": "SIUJPT", "h": 33750000, "c": "Transportasi & Logistik", "d": "Surat Izin Usaha Perusahaan Jasa Transportasi."}, {"n": "Izin Angkutan Barang", "h": 27000000, "c": "Transportasi & Logistik", "d": "Izin usaha & izin trayek."}, {"n": "Izin Angkutan Penumpang", "h": 30000000, "c": "Transportasi & Logistik", "d": "Izin usaha & izin trayek."}, {"n": "Perpajakan & Keuangan Bisnis Haji-Umrah", "h": 3000000, "c": "Perizinan Ibadah & Perjalanan Haji-Umrah", "d": "Travel haji-umrah punya regulasi pajak khusus — terutama penempatan dana jamaah (escrow). Kami bantu setup NPWP & PKP, struktur akun escrow yang tax-compliant, laporan SPT tahunan, dan perencanaan keuangan bisnis."}, {"n": "Audit Compliance PPIU/PIHK (Persiapan Pra-Audit)", "h": 7500000, "c": "Perizinan Ibadah & Perjalanan Haji-Umrah", "d": "Kemenag rutin mengaudit PPIU/PIHK. Kami bantu travel mempersiapkan diri: review kelengkapan dokumen, pengecekan kesesuaian dengan peraturan terbaru, identifikasi gap, sesi mock audit, dan training staf."}]}</script>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" style="color:#fff"><span class="logo">A</span><span>Argolink<small style="color:#7fa392">Perizinan · Sertifikasi</small></span></a>
+        <p>Argolink — PT Arofah Global Sistem Link. Pusat perizinan terlengkap &amp; pusat sertifikasi/akreditasi PPIU &amp; PIHK No. 1 di Indonesia. Diproses tim ahli, legal 100%, garansi uang kembali.</p>
+        <p style="margin-top:12px;font-size:12px">NIB 2503250053856 · KBLI 79121 &amp; 79122</p>
+      </div>
+      <div>
+        <h4>Layanan Populer</h4>
+        <ul>
+          <li><a href="katalog.html?q=NIB">NIB &amp; OSS-RBA</a></li>
+          <li><a href="katalog.html?q=Pendirian PT">Pendirian PT &amp; CV</a></li>
+          <li><a href="paket.html">Sertifikasi PPIU &amp; PIHK</a></li>
+          <li><a href="katalog.html?q=Halal">Sertifikat Halal &amp; BPOM</a></li>
+          <li><a href="katalog.html?q=virtual">Virtual Office 48 Lokasi</a></li>
+          <li><a href="katalog.html?q=pajak">Pajak &amp; Coretax</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="katalog.html">Katalog 144 Layanan</a></li>
+          <li><a href="kbli.html">Database KBLI</a></li>
+          <li><a href="kalkulator.html">Kalkulator Biaya &amp; Pajak</a></li>
+          <li><a href="paket.html">Paket &amp; Bundel</a></li>
+          <li><a href="wilayah.html">Wilayah 38 Provinsi</a></li>
+          <li><a href="blog.html">Blog &amp; Panduan</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="https://github.com/gunaracorp/argolink-shared-hosting" target="_blank" rel="noopener">Repositori GitHub ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><a href="https://wa.me/6281222345856" target="_blank" rel="noopener">+62 812-2234-5856</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:halo@argolink.com">halo@argolink.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Tasikmalaya · Melayani 38 Provinsi Indonesia</li>
+        </ul>
+        <a class="btn btn-wa" style="margin-top:16px" href="https://wa.me/6281222345856" target="_blank" rel="noopener">Konsultasi Gratis</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="container">
+        <span>© 2026 PT Arofah Global Sistem Link · Argolink v3.2.0 · argolink.com</span>
+        <span class="demo-note">Halaman demo statis — konten diambil dari platform Argolink v3.2.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a class="wa-float" href="https://wa.me/6281222345856" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6a11.6 11.6 0 0 1-5.6-5c-.4-.7-.7-1.5-.7-2.2 0-.7.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.9 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.6 1 1.2 1.7 2.1 2.3.5.4 1 .6 1.3.8.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 .9c.3.2.4.3.4.5s0 .7-.2 1.2Z"/></svg>
+</a>
+<button class="top-float" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+
+<!-- Search modal (Ctrl+K) -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+  <div class="modal-box">
+    <div class="m-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0E7A55" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari halaman, layanan, atau kode KBLI…" autocomplete="off">
+      <kbd style="background:rgba(14,122,85,.09);border-radius:7px;padding:3px 9px;font-size:11px;font-weight:800;color:#0E7A55">ESC</kbd>
+    </div>
+    <div class="m-list" id="searchList"></div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("calc-data").textContent);
+  function fmt(n){ return "Rp " + new Intl.NumberFormat("id-ID").format(n); }
+  function num(el){ var v = parseInt(el.value.replace(/[^\d]/g, ""), 10); return isNaN(v) ? 0 : v; }
+
+  /* ---- tabs + hash ---- */
+  var btns = document.querySelectorAll(".tab-btn"), panels = document.querySelectorAll(".tab-panel");
+  function activate(id){
+    btns.forEach(function(b){ b.classList.toggle("active", b.dataset.t === id); });
+    panels.forEach(function(p){ p.classList.toggle("active", p.id === id); });
+  }
+  btns.forEach(function(b){ b.addEventListener("click", function(){ activate(b.dataset.t); }); });
+  var h = location.hash.replace("#", "");
+  if (h && document.getElementById("tab-" + h)) activate("tab-" + h);
+  else activate(btns[0] ? btns[0].dataset.t : "");
+
+  /* ---- tab 1: biaya layanan ---- */
+  var svc = document.getElementById("svc"), res = document.getElementById("svc-res"),
+      wa = document.getElementById("svc-wa");
+  var groups = {};
+  D.p.forEach(function(x){ (groups[x.c] = groups[x.c] || []).push(x); });
+  Object.keys(groups).sort().forEach(function(c){
+    var og = document.createElement("optgroup"); og.label = c;
+    groups[c].forEach(function(x){
+      var o = document.createElement("option"); o.value = x.n; o.textContent = x.n + " — " + fmt(x.h);
+      og.appendChild(o);
+    });
+    svc.appendChild(og);
+  });
+  function svcRender(){
+    var sel = D.p.find(function(x){ return x.n === svc.value; });
+    if (!sel) return;
+    res.innerHTML = '<span class="lbl">Estimasi biaya jasa (v3.2.0)</span><div class="big">' + fmt(sel.h) + '</div>' +
+      (sel.d ? '<p style="margin-top:8px;color:#a9c4b8;font-size:13.5px">' + sel.d + '</p>' : "");
+    var msg = 'Halo Argolink! Saya tertarik dengan layanan "' + sel.n + '" (estimasi biaya jasa ' + fmt(sel.h) + '). Mohon info proses, timeline & rincian biayanya. Terima kasih.';
+    wa.href = "https://wa.me/6281222345856?text=" + encodeURIComponent(msg);
+  }
+  svc.addEventListener("change", svcRender);
+  svcRender();
+
+  /* ---- tab 2: PPh 21 (bracket UU HPP + PTKP) ---- */
+  var BR = [[60000000, 0.05], [250000000, 0.15], [500000000, 0.25], [5000000000, 0.30], [Infinity, 0.35]];
+  document.getElementById("pph-go").addEventListener("click", function(){
+    var netto = num(document.getElementById("netto")),
+        ptkp = parseInt(document.getElementById("ptkp").value, 10),
+        t = Math.max(0, netto - ptkp), tax = 0, prev = 0, rows = "";
+    BR.forEach(function(b){
+      var cap = Math.min(t, b[0]), amt = cap - prev;
+      if (amt > 0) { tax += amt * b[1]; rows += "<tr><td>" + fmt(prev) + (isFinite(b[0]) ? " – " + fmt(b[0]) : " ke atas") + "</td><td>" + (b[1] * 100).toFixed(0) + "%</td><td>" + fmt(Math.round(amt * b[1])) + "</td></tr>"; }
+      prev = b[0];
+    });
+    document.getElementById("pph-res").innerHTML =
+      '<span class="lbl">Estimasi PPh 21 tahunan (penghasilan netto tahunan: ' + fmt(t) + ' setelah PTKP ' + fmt(Math.min(ptkp, netto)) + ')</span>' +
+      '<div class="big">' + fmt(Math.round(tax)) + '</div>' +
+      '<table class="brk"><tbody>' + rows + '</tbody></table>';
+  });
+
+  /* ---- tab 3: PPh Final UMKM 0,5% ---- */
+  document.getElementById("umkm-go").addEventListener("click", function(){
+    var m = num(document.getElementById("omzet")), y = m * 12,
+        warn = document.getElementById("umkm-warn");
+    warn.style.display = y > 4800000000 ? "flex" : "none";
+    document.getElementById("umkm-res").innerHTML =
+      '<span class="lbl">PPh Final 0,5% — per bulan / per tahun</span>' +
+      '<div class="big">' + fmt(Math.round(m * 0.005)) + ' <span style="font-size:.5em;color:#a9c4b8">/bulan</span> · ' + fmt(Math.round(y * 0.005)) + ' <span style="font-size:.5em;color:#a9c4b8">/tahun</span></div>' +
+      '<p style="margin-top:8px;color:#a9c4b8;font-size:13.5px">Omzet tahunan: ' + fmt(y) + ' (syarat PP 23/2018: maksimal Rp 4,8 miliar per tahun)</p>';
+  });
+
+  /* ---- tab 4: PPN 11% ---- */
+  document.getElementById("ppn-go").addEventListener("click", function(){
+    var dpp = num(document.getElementById("dpp"));
+    document.getElementById("ppn-res").innerHTML =
+      '<span class="lbl">PPN 11% dari DPP ' + fmt(dpp) + '</span>' +
+      '<div class="big">' + fmt(Math.round(dpp * 0.11)) + '</div>' +
+      '<p style="margin-top:8px;color:#a9c4b8;font-size:13.5px">Total tagihan dengan PPN: ' + fmt(Math.round(dpp * 1.11)) + '</p>';
+  });
+})();
+</script>
+</body>
+</html>

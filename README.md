@@ -69,7 +69,20 @@ Seluruh isi folder `docs/` pada repo ini di-deploy ke **GitHub Pages** sebagai d
 
 > ### 👉 [https://gunaracorp.github.io/argolink-shared-hosting/](https://gunaracorp.github.io/argolink-shared-hosting/)
 
-Demo ini membuktikan situs **berjalan baik** pada hosting statis murni: hero, katalog layanan, kartu harga (PPIU/PIHK/IATA), paket bundel, toolkit, alur proses, testimoni, FAQ akordeon, pencarian `Ctrl+K`, menu mobile — semuanya responsif dari 375px hingga desktop.
+Demo ini bukan satu halaman — **super web app 10 halaman** yang membuktikan situs berjalan baik pada hosting statis murni:
+
+| Halaman | Isi & Interaktivitas |
+| --- | --- |
+| `index.html` | Landing: hero, statistik animasi, trio harga, bundel, testimoni, FAQ |
+| `katalog.html` | **144 layanan asli** dari 31 kategori — live search + filter, harga v3.2.0 riil, tombol WhatsApp per-layanan |
+| `kbli.html` | **131 kode KBLI 2020 asli** dalam 16 sektor — live search, tautan panduan lengkap |
+| `kalkulator.html` | 4 tab aktif: **biaya 124 layanan ber-harga**, PPh 21 (bracket UU HPP + PTKP), PPh Final UMKM 0,5% (PP 23/2018), PPN 11% |
+| `paket.html` | Trio PPIU/PIHK/IATA + bundel GO UMRAH/GO HAJI PLUS + tabel "termasuk vs terpisah" |
+| `wilayah.html` | 38 provinsi (nyata) + pencarian instan |
+| `blog.html` | 13 artikel asli — tautan ke versi lengkap di GitHub |
+| `tentang.html` · `konsultasi.html` · `faq.html` | Profil legal, **form → WhatsApp berfungsi nyata tanpa backend**, 12 FAQ |
+
+Semuanya responsif dari 375px hingga desktop, dengan pencarian global **Ctrl+K lintas halaman**.
 
 > ⚠️ Catatan jujur: di GitHub Pages **form PHP tidak aktif** (Pages hanya melayani file statis). Di shared hosting sungguhan, `api/leads.php` & `api/subscribe.php` langsung bekerja menangkap form ke CSV. Demo juga mengambil **data asli platform** — nama, harga v3.2.0, nomor NIB, layanan, dan kontak — bukan konten dummy.
 
@@ -84,7 +97,8 @@ Demo ini membuktikan situs **berjalan baik** pada hosting statis murni: hero, ka
 - ⚡ **SEO lengkap** — `sitemap.xml` (index + 16 seksi, hanya URL yang benar-benar ada), `robots.txt`, `feed.xml` (RSS), `manifest.json`, dan **JSON-LD** di tiap halaman.
 - 🤖 **AI discoverability** — `llms.txt` + `llms-full.txt` siap dibaca mesin AI/LLM.
 - 🎨 **Aset hashed & cacheable** — `_next/static/` berisi JS/CSS/font dengan nama ber-hash (cache-busting aman + header cache long di `.htaccess`).
-- 📱 **Responsif penuh** — teruji 0 piksel overflow horizontal pada viewport 375px (mobile) hingga 1440px (desktop).
+- 📱 **Responsif penuh** — teruji 0 piksel overflow horizontal pada viewport 375px (mobile) hingga 1440px (desktop), di **semua 10 halaman demo**.
+- 🧮 **Kalkulator pajak sesuai regulasi** — PPh 21 memakai bracket Pasal 17 UU HPP + PTKP (PMK 101/2016); PPh Final UMKM 0,5% PP 23/2018 dengan peringatan omzet > Rp 4,8 M; PPN 11% + catatan barang mewah. Hasil terverifikasi silang dengan hitung manual.
 
 ---
 
@@ -150,9 +164,14 @@ argolink-shared-hosting/
 │   └── subscribe.php                   # penangkap form kursus email → CSV
 ├── _data/                              # lokasi CSV lead/subscriber (dilindungi deny-all)
 ├── _next/static/                       # aset build Next.js (JS/CSS/font, hashed)
-├── docs/                               # 🌐 DEMO WEB GitHub Pages (mandiri, statis)
-│   ├── index.html                      # halaman demo Argolink
-│   └── assets/                         # screenshot demo untuk README
+├── docs/                               # 🌐 DEMO WEB SUPER APP GitHub Pages (statis)
+│   ├── index.html                      # landing demo
+│   ├── katalog.html                    # 144 layanan asli + search & filter kategori
+│   ├── kbli.html                       # 131 kode KBLI + filter 16 sektor
+│   ├── kalkulator.html                 # biaya layanan · PPh 21 · UMKM 0,5% · PPN
+│   ├── paket.html · wilayah.html · blog.html
+│   ├── tentang.html · konsultasi.html · faq.html
+│   └── assets/                         # style.css · app.js · screenshot README
 ├── sitemap.xml + sitemap/*.xml         # sitemap statis (index + 16 seksi)
 ├── feed.xml · robots.txt · manifest.json · llms.txt · llms-full.txt
 └── nextjs-source/                      # 💻 KODE SUMBER LENGKAP Next.js 16 + TS
@@ -233,12 +252,13 @@ Checklist yang **sudah dijalankan** pada demo `docs/` sebelum rilis (dan cara me
 
 | Pemeriksaan | Hasil | Cara mengulang |
 | --- | --- | --- |
-| Keseimbangan tag HTML | ✅ section 8/8 · div 123/123 · details 6/6 | `grep -o '<div' docs/index.html \| wc -l` |
-| Overflow horizontal @1440px | ✅ **0 px** | Playwright `scrollWidth - clientWidth` |
-| Overflow horizontal @375px (mobile) | ✅ **0 px** | idem, viewport 375 |
+| Link internal 10 halaman | ✅ **semua valid** | parse `href="*.html"` vs file di `docs/` |
+| Overflow horizontal @1440px | ✅ **0 px di 10 halaman** | Playwright `scrollWidth - clientWidth` |
+| Overflow horizontal @375px (mobile) | ✅ **0 px di 10 halaman** | idem, viewport 375 |
 | Error JavaScript runtime | ✅ **nol error** | Playwright `page.on('pageerror')` |
+| Render dinamis | ✅ katalog 144 kartu · KBLI 131 · wilayah 38 · blog 13 · FAQ 12 | buka halaman, hitung selector |
+| Kalkulator PPh 21 | ✅ netto 180 jt TK/0 → **Rp 12.900.000** (cocok hitung manual) | isi `#netto`, klik hitung |
 | Counter statistik tanpa JS | ✅ nilai final langsung di HTML (no-JS safe) | matikan JS → angka tetap benar |
-| Menu mobile & FAQ akordeon | ✅ berfungsi | klik hamburger / buka `<details>` |
 | Screenshot visual desktop + mobile | ✅ lolos | `docs/assets/` |
 
 **Uji cepat di lokal** (meniru shared hosting, tanpa PHP):

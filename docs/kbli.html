@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database KBLI 2020 — 131 Kode Populer + Sektor | Demo Argolink</title>
+<meta name="description" content="Cari 131 kode KBLI 2020 terpopuler yang dipakai Argolink dalam 16 sektor industri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>🏆 <b>PPIU &amp; PIHK No. 1</b> — pusat sertifikasi &amp; akreditasi Indonesia</span>
+    <span>☎ <a href="https://wa.me/6281222345856" target="_blank" rel="noopener">+62 812-2234-5856</a> · ✉ <a href="mailto:halo@argolink.com">halo@argolink.com</a></span>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Argolink beranda">
+      <span class="logo">A</span>
+      <span>Argolink<small>Perizinan · Sertifikasi</small></span>
+    </a>
+    <div class="nav-links" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="katalog.html">Layanan</a><a href="kbli.html" aria-current="page">KBLI</a><a href="kalkulator.html">Kalkulator</a><a href="paket.html">Paket</a><a href="wilayah.html">Wilayah</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="tentang.html">Tentang</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="kalkulator.html">Cek Biaya</a>
+      <a class="btn btn-primary" href="https://wa.me/6281222345856" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6a11.6 11.6 0 0 1-5.6-5c-.4-.7-.7-1.5-.7-2.2 0-.7.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.9 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.6 1 1.2 1.7 2.1 2.3.5.4 1 .6 1.3.8.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 .9c.3.2.4.3.4.5s0 .7-.2 1.2Z"/></svg>
+        Konsultasi Gratis
+      </a>
+    </div>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Beranda</a><a href="katalog.html">Layanan</a><a href="kbli.html" aria-current="page">KBLI</a><a href="kalkulator.html">Kalkulator</a><a href="paket.html">Paket</a><a href="wilayah.html">Wilayah</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="tentang.html">Tentang</a>
+      <a class="btn btn-primary" href="https://wa.me/6281222345856" target="_blank" rel="noopener">Konsultasi Gratis via WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Beranda</a><span class="sep">/</span><b>Database KBLI</b></div>
+    <h1>Database <em>KBLI 2020</em> — 131 Kode Terpopuler</h1>
+    <p>16 sektor industri. Klik kode mana pun untuk membuka panduan lengkap KBLI tersebut di build situs asli (GitHub).</p>
+  </div>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+        <input id="q" type="search" placeholder="Cari kode atau nama usaha… (mis. 56101, restoran)" aria-label="Cari KBLI">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter sektor"></div>
+    </div>
+    <div class="result-bar" id="count"></div>
+    <div class="kbli-grid" id="grid"></div>
+    <div class="empty-state" id="empty" style="display:none">
+      <b>Kode tidak ditemukan di dataset populer</b>
+      Dataset lengkap KBLI 2020 (±1.900 kode) tersedia di situs Argolink — tanyakan kode Anda via konsultasi gratis.
+    </div>
+  </div>
+</section>
+<script id="kbli-data" type="application/json">{"s": ["Akomodasi & Makan Minum", "Hiburan, Seni & Rekreasi", "Industri Pengolahan", "Informasi & Komunikasi", "Jasa Lainnya", "Jasa Profesional & Ilmiah", "Kesehatan & Kesejahteraan Sosial", "Keuangan & Asuransi", "Konstruksi", "Listrik, Gas, Steam & Pendingin", "Pendidikan", "Penyewaan & Manajemen Perusahaan", "Perdagangan Besar & Eceran", "Pertanian, Peternakan & Perikanan", "Real Estat", "Transportasi & Pergudangan"], "k": [{"kode": "01111", "nama": "Pertanian Padi", "slug": "01111-pertanian-padi", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01112", "nama": "Pertanian Jagung", "slug": "01112-pertanian-jagung", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01113", "nama": "Pertanian Kedelai", "slug": "01113-pertanian-kedelai", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01132", "nama": "Pertanian Sayuran", "slug": "01132-pertanian-sayuran", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01141", "nama": "Pertanian Buah Buahan", "slug": "01141-pertanian-buah-buahan", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01270", "nama": "Pertanian Tanaman Rempah", "slug": "01270-pertanian-tanaman-rempah", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01430", "nama": "Peternakan Kambing / Domba", "slug": "01430-peternakan-kambing--domba", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01451", "nama": "Peternakan Ayam Petelur", "slug": "01451-peternakan-ayam-petelur", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01461", "nama": "Peternakan Ayam Pedaging", "slug": "01461-peternakan-ayam-pedaging", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "01493", "nama": "Peternakan Lebah Madu", "slug": "01493-peternakan-lebah-madu", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "03112", "nama": "Penangkapan Ikan Laut", "slug": "03112-penangkapan-ikan-laut", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "03212", "nama": "Budidaya Ikan Air Tawar", "slug": "03212-budidaya-ikan-air-tawar", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "03221", "nama": "Budidaya Udang", "slug": "03221-budidaya-udang", "sector": "Pertanian, Peternakan & Perikanan"}, {"kode": "10330", "nama": "Industri Pengolahan / Pengawetan Ikan", "slug": "10330-industri-pengolahan--pengawetan-ikan", "sector": "Industri Pengolahan"}, {"kode": "10401", "nama": "Industri Minyak / Lemak Nabati", "slug": "10401-industri-minyak--lemak-nabati", "sector": "Industri Pengolahan"}, {"kode": "10711", "nama": "Industri Penggilingan Terigu", "slug": "10711-industri-penggilingan-terigu", "sector": "Industri Pengolahan"}, {"kode": "10715", "nama": "Industri Roti Kue / Sejenisnya", "slug": "10715-industri-roti-kue--sejenisnya", "sector": "Industri Pengolahan"}, {"kode": "10721", "nama": "Industri Gula Pasir", "slug": "10721-industri-gula-pasir", "sector": "Industri Pengolahan"}, {"kode": "10730", "nama": "Industri Makanan / Olahan Lain", "slug": "10730-industri-makanan--olahan-lain", "sector": "Industri Pengolahan"}, {"kode": "10792", "nama": "Industri Kopi / Teh", "slug": "10792-industri-kopi--teh", "sector": "Industri Pengolahan"}, {"kode": "10793", "nama": "Industri Pengolahan Rempah", "slug": "10793-industri-pengolahan-rempah", "sector": "Industri Pengolahan"}, {"kode": "11041", "nama": "Industri Minuman Non Alkohol", "slug": "11041-industri-minuman-non-alkohol", "sector": "Industri Pengolahan"}, {"kode": "13111", "nama": "Industri Benang Kapas", "slug": "13111-industri-benang-kapas", "sector": "Industri Pengolahan"}, {"kode": "14111", "nama": "Industri Pakaian Jadi Kerja", "slug": "14111-industri-pakaian-jadi-kerja", "sector": "Industri Pengolahan"}, {"kode": "14122", "nama": "Industri Pakaian Dalam / Kaos Kaki", "slug": "14122-industri-pakaian-dalam--kaos-kaki", "sector": "Industri Pengolahan"}, {"kode": "18113", "nama": "Industri Percetakan Lainnya", "slug": "18113-industri-percetakan-lainnya", "sector": "Industri Pengolahan"}, {"kode": "22291", "nama": "Industri Produk Plastik Lainnya", "slug": "22291-industri-produk-plastik-lainnya", "sector": "Industri Pengolahan"}, {"kode": "23941", "nama": "Industri Semen", "slug": "23941-industri-semen", "sector": "Industri Pengolahan"}, {"kode": "24311", "nama": "Industri Peleburan Baja", "slug": "24311-industri-peleburan-baja", "sector": "Industri Pengolahan"}, {"kode": "25991", "nama": "Industri Produk Logam Lainnya", "slug": "25991-industri-produk-logam-lainnya", "sector": "Industri Pengolahan"}, {"kode": "27901", "nama": "Industri Alat Listrik Lainnya", "slug": "27901-industri-alat-listrik-lainnya", "sector": "Industri Pengolahan"}, {"kode": "30401", "nama": "Industri Kendaraan Bermotor", "slug": "30401-industri-kendaraan-bermotor", "sector": "Industri Pengolahan"}, {"kode": "32401", "nama": "Industri Permainan / Mainan Anak", "slug": "32401-industri-permainan--mainan-anak", "sector": "Industri Pengolahan"}, {"kode": "35101", "nama": "Pembangkit Listrik Tenaga Uap", "slug": "35101-pembangkit-listrik-tenaga-uap", "sector": "Listrik, Gas, Steam & Pendingin"}, {"kode": "35130", "nama": "Pembangkit Listrik Tenaga Surya", "slug": "35130-pembangkit-listrik-tenaga-surya", "sector": "Listrik, Gas, Steam & Pendingin"}, {"kode": "41011", "nama": "Konstruksi Gedung Tempat Tinggal", "slug": "41011-konstruksi-gedung-tempat-tinggal", "sector": "Konstruksi"}, {"kode": "41012", "nama": "Konstruksi Gedung Non Tempat Tinggal", "slug": "41012-konstruksi-gedung-non-tempat-tinggal", "sector": "Konstruksi"}, {"kode": "42101", "nama": "Konstruksi Jalan Rel / Jalan Raya", "slug": "42101-konstruksi-jalan-rel--jalan-raya", "sector": "Konstruksi"}, {"kode": "42211", "nama": "Konstruksi Jaringan Pipa", "slug": "42211-konstruksi-jaringan-pipa", "sector": "Konstruksi"}, {"kode": "43211", "nama": "Instalasi Listrik", "slug": "43211-instalasi-listrik", "sector": "Konstruksi"}, {"kode": "43301", "nama": "Pekerjaan Finishing Bangunan", "slug": "43301-pekerjaan-finishing-bangunan", "sector": "Konstruksi"}, {"kode": "46101", "nama": "Perantara Perdagangan Umum", "slug": "46101-perantara-perdagangan-umum", "sector": "Perdagangan Besar & Eceran"}, {"kode": "46201", "nama": "Perdagangan Besar Hasil Pertanian", "slug": "46201-perdagangan-besar-hasil-pertanian", "sector": "Perdagangan Besar & Eceran"}, {"kode": "46311", "nama": "Perdagangan Besar Makanan / Minuman", "slug": "46311-perdagangan-besar-makanan--minuman", "sector": "Perdagangan Besar & Eceran"}, {"kode": "46411", "nama": "Perdagangan Besar Tekstil / Pakaian", "slug": "46411-perdagangan-besar-tekstil--pakaian", "sector": "Perdagangan Besar & Eceran"}, {"kode": "46900", "nama": "Perdagangan Besar Lainnya", "slug": "46900-perdagangan-besar-lainnya", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47111", "nama": "Perdagangan Eceran Toko Serba Ada Besar", "slug": "47111-perdagangan-eceran-toko-serba-ada-besar", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47112", "nama": "Perdagangan Eceran Toko Kelontong", "slug": "47112-perdagangan-eceran-toko-kelontong", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47191", "nama": "Perdagangan Eceran Makanan / Minuman Lainnya", "slug": "47191-perdagangan-eceran-makanan--minuman-lainnya", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47214", "nama": "Perdagangan Eceran Sayur / Buah", "slug": "47214-perdagangan-eceran-sayur--buah", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47411", "nama": "Perdagangan Eceran Komputer / Peralatannya", "slug": "47411-perdagangan-eceran-komputer--peralatannya", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47491", "nama": "Perdagangan Eceran Telepon Seluler", "slug": "47491-perdagangan-eceran-telepon-seluler", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47511", "nama": "Perdagangan Eceran Tekstil", "slug": "47511-perdagangan-eceran-tekstil", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47711", "nama": "Perdagangan Eceran Pakaian Jadi", "slug": "47711-perdagangan-eceran-pakaian-jadi", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47714", "nama": "Perdagangan Eceran Kosmetik / Perawatan Tubuh", "slug": "47714-perdagangan-eceran-kosmetik--perawatan-tubuh", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47732", "nama": "Apotek", "slug": "47732-apotek", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47785", "nama": "Perdagangan Eceran Produk Halal Khusus", "slug": "47785-perdagangan-eceran-produk-halal-khusus", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47911", "nama": "Perdagangan Eceran Melalui Media Daring", "slug": "47911-perdagangan-eceran-melalui-media-daring", "sector": "Perdagangan Besar & Eceran"}, {"kode": "47919", "nama": "Perdagangan Eceran Daring Lainnya", "slug": "47919-perdagangan-eceran-daring-lainnya", "sector": "Perdagangan Besar & Eceran"}, {"kode": "49221", "nama": "Angkutan Barang Jalan Umum", "slug": "49221-angkutan-barang-jalan-umum", "sector": "Transportasi & Pergudangan"}, {"kode": "49311", "nama": "Angkutan Penumpang Dalam Kota", "slug": "49311-angkutan-penumpang-dalam-kota", "sector": "Transportasi & Pergudangan"}, {"kode": "52101", "nama": "Gudang / Penyimpanan Umum", "slug": "52101-gudang--penyimpanan-umum", "sector": "Transportasi & Pergudangan"}, {"kode": "52211", "nama": "Kegiatan Pelabuhan Laut", "slug": "52211-kegiatan-pelabuhan-laut", "sector": "Transportasi & Pergudangan"}, {"kode": "53201", "nama": "Kegiatan Pos / Kurir", "slug": "53201-kegiatan-pos--kurir", "sector": "Transportasi & Pergudangan"}, {"kode": "55101", "nama": "Hotel", "slug": "55101-hotel", "sector": "Akomodasi & Makan Minum"}, {"kode": "55120", "nama": "Guest House Motel / Penginapan Lain", "slug": "55120-guest-house-motel--penginapan-lain", "sector": "Akomodasi & Makan Minum"}, {"kode": "55201", "nama": "Rumah Penginapan Homestay", "slug": "55201-rumah-penginapan-homestay", "sector": "Akomodasi & Makan Minum"}, {"kode": "56101", "nama": "Usaha Restoran", "slug": "56101-usaha-restoran", "sector": "Akomodasi & Makan Minum"}, {"kode": "56102", "nama": "Usaha Rumah Makan", "slug": "56102-usaha-rumah-makan", "sector": "Akomodasi & Makan Minum"}, {"kode": "56103", "nama": "Usaha Katering", "slug": "56103-usaha-katering", "sector": "Akomodasi & Makan Minum"}, {"kode": "56104", "nama": "Usaha Kantin / Restoran Makan Cepat", "slug": "56104-usaha-kantin--restoran-makan-cepat", "sector": "Akomodasi & Makan Minum"}, {"kode": "56291", "nama": "Warung Kaki Lima / Gerobak Makanan", "slug": "56291-warung-kaki-lima--gerobak-makanan", "sector": "Akomodasi & Makan Minum"}, {"kode": "56301", "nama": "Usaha Kafe", "slug": "56301-usaha-kafe", "sector": "Akomodasi & Makan Minum"}, {"kode": "56303", "nama": "Kedai Minuman Lainnya", "slug": "56303-kedai-minuman-lainnya", "sector": "Akomodasi & Makan Minum"}, {"kode": "58201", "nama": "Penerbitan Perangkat Lunak", "slug": "58201-penerbitan-perangkat-lunak", "sector": "Informasi & Komunikasi"}, {"kode": "62011", "nama": "Pengembangan Software Custom", "slug": "62011-pengembangan-software-custom", "sector": "Informasi & Komunikasi"}, {"kode": "62020", "nama": "Konsultasi Perangkat Lunak / It", "slug": "62020-konsultasi-perangkat-lunak--it", "sector": "Informasi & Komunikasi"}, {"kode": "62092", "nama": "Kegiatan Layanan Komputer Lainnya", "slug": "62092-kegiatan-layanan-komputer-lainnya", "sector": "Informasi & Komunikasi"}, {"kode": "63122", "nama": "Portal Mesin Pencari / Website", "slug": "63122-portal-mesin-pencari--website", "sector": "Informasi & Komunikasi"}, {"kode": "63192", "nama": "Pengolahan Data / Hosting", "slug": "63192-pengolahan-data--hosting", "sector": "Informasi & Komunikasi"}, {"kode": "64211", "nama": "Bank Umum Konvensional", "slug": "64211-bank-umum-konvensional", "sector": "Keuangan & Asuransi"}, {"kode": "64222", "nama": "Bank Pembiayaan Rakyat Bpr", "slug": "64222-bank-pembiayaan-rakyat-bpr", "sector": "Keuangan & Asuransi"}, {"kode": "65122", "nama": "Asuransi Kerugian", "slug": "65122-asuransi-kerugian", "sector": "Keuangan & Asuransi"}, {"kode": "66112", "nama": "Perdagangan / Perantara Efek", "slug": "66112-perdagangan--perantara-efek", "sector": "Keuangan & Asuransi"}, {"kode": "66192", "nama": "Kegiatan Pembiayaan Lainnya", "slug": "66192-kegiatan-pembiayaan-lainnya", "sector": "Keuangan & Asuransi"}, {"kode": "68101", "nama": "Jasa Perantara Perdagangan Properti", "slug": "68101-jasa-perantara-perdagangan-properti", "sector": "Real Estat"}, {"kode": "68102", "nama": "Jasa Konsultasi Penilaian / Aksi Properti", "slug": "68102-jasa-konsultasi-penilaian--aksi-properti", "sector": "Real Estat"}, {"kode": "68201", "nama": "Sewa / Opsi Jual Properti", "slug": "68201-sewa--opsi-jual-properti", "sector": "Real Estat"}, {"kode": "69101", "nama": "Kegiatan Hukum Advokat", "slug": "69101-kegiatan-hukum-advokat", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "69102", "nama": "Kegiatan Notaris / Ppat", "slug": "69102-kegiatan-notaris--ppat", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "69201", "nama": "Jasa Akuntansi Pencatatan / Audit", "slug": "69201-jasa-akuntansi-pencatatan--audit", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "69202", "nama": "Konsultasi Perpajakan", "slug": "69202-konsultasi-perpajakan", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "70201", "nama": "Konsultasi Manajemen Umum", "slug": "70201-konsultasi-manajemen-umum", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "71101", "nama": "Kegiatan Arsitektur", "slug": "71101-kegiatan-arsitektur", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "71102", "nama": "Kegiatan Rekayasa Engineering", "slug": "71102-kegiatan-rekayasa-engineering", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "71201", "nama": "Pengujian / Pemeriksaan Teknis", "slug": "71201-pengujian--pemeriksaan-teknis", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "72101", "nama": "Riset / Pengembangan Sains", "slug": "72101-riset--pengembangan-sains", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "73101", "nama": "Periklanan Agen Iklan", "slug": "73101-periklanan-agen-iklan", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "73201", "nama": "Riset Pasar / Polling", "slug": "73201-riset-pasar--polling", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "74100", "nama": "Aktivitas Desain Khusus", "slug": "74100-aktivitas-desain-khusus", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "74201", "nama": "Aktivitas Fotografi", "slug": "74201-aktivitas-fotografi", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "74301", "nama": "Aktivitas Penerjemahan", "slug": "74301-aktivitas-penerjemahan", "sector": "Jasa Profesional & Ilmiah"}, {"kode": "77111", "nama": "Penyewaan Kendaraan Bermotor", "slug": "77111-penyewaan-kendaraan-bermotor", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "77291", "nama": "Penyewaan Barang Lainnya", "slug": "77291-penyewaan-barang-lainnya", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "78101", "nama": "Penyediaan Tenaga Kerja Outsourcing", "slug": "78101-penyediaan-tenaga-kerja-outsourcing", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "78202", "nama": "Penempatan Pekerja Migran Indonesia Pmi", "slug": "78202-penempatan-pekerja-migran-indonesia-pmi", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "80101", "nama": "Kegiatan Keamanan Swasta", "slug": "80101-kegiatan-keamanan-swasta", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "81211", "nama": "Jasa Kebersihan Gedung", "slug": "81211-jasa-kebersihan-gedung", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "82201", "nama": "Activity Call Center", "slug": "82201-activity-call-center", "sector": "Penyewaan & Manajemen Perusahaan"}, {"kode": "85113", "nama": "Taman Kanak Kanak Tkpaud", "slug": "85113-taman-kanak-kanak-tkpaud", "sector": "Pendidikan"}, {"kode": "85121", "nama": "Sekolah Dasar Sd", "slug": "85121-sekolah-dasar-sd", "sector": "Pendidikan"}, {"kode": "85221", "nama": "Sekolah Menengah Pertama Smp", "slug": "85221-sekolah-menengah-pertama-smp", "sector": "Pendidikan"}, {"kode": "85311", "nama": "Pendidikan Tinggi Universitas", "slug": "85311-pendidikan-tinggi-universitas", "sector": "Pendidikan"}, {"kode": "85410", "nama": "Pendidikan Kejuruan / Lpk", "slug": "85410-pendidikan-kejuruan--lpk", "sector": "Pendidikan"}, {"kode": "85491", "nama": "Kursus / Pelatihan Lainnya Bimbel", "slug": "85491-kursus--pelatihan-lainnya-bimbel", "sector": "Pendidikan"}, {"kode": "86101", "nama": "Rumah Sakit Umum", "slug": "86101-rumah-sakit-umum", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "86201", "nama": "Puskesmas / Fasilitas Kesehatan Dasar", "slug": "86201-puskesmas--fasilitas-kesehatan-dasar", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "86302", "nama": "Klinik Dokter Praktik Mandiri / Kelompok", "slug": "86302-klinik-dokter-praktik-mandiri--kelompok", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "86314", "nama": "Praktik Dokter Gigi", "slug": "86314-praktik-dokter-gigi", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "86402", "nama": "Apotek / Toko Obat", "slug": "86402-apotek--toko-obat", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "86907", "nama": "Laboratorium Kesehatan", "slug": "86907-laboratorium-kesehatan", "sector": "Kesehatan & Kesejahteraan Sosial"}, {"kode": "90002", "nama": "Aktivitas Seni Pertunjukan", "slug": "90002-aktivitas-seni-pertunjukan", "sector": "Hiburan, Seni & Rekreasi"}, {"kode": "93101", "nama": "Kegiatan Olahraga Profesional", "slug": "93101-kegiatan-olahraga-profesional", "sector": "Hiburan, Seni & Rekreasi"}, {"kode": "93201", "nama": "Taman Hiburan / Theme Park", "slug": "93201-taman-hiburan--theme-park", "sector": "Hiburan, Seni & Rekreasi"}, {"kode": "94110", "nama": "Kegiatan Organisasi Profesi", "slug": "94110-kegiatan-organisasi-profesi", "sector": "Jasa Lainnya"}, {"kode": "95112", "nama": "Reparasi / Perawatan Komputer", "slug": "95112-reparasi--perawatan-komputer", "sector": "Jasa Lainnya"}, {"kode": "95231", "nama": "Reparasi / Perawatan Sepeda Motor", "slug": "95231-reparasi--perawatan-sepeda-motor", "sector": "Jasa Lainnya"}, {"kode": "96092", "nama": "Salon Kecantikan / Barbershop", "slug": "96092-salon-kecantikan--barbershop", "sector": "Jasa Lainnya"}, {"kode": "96093", "nama": "Spa Massage / Perawatan Tubuh", "slug": "96093-spa-massage--perawatan-tubuh", "sector": "Jasa Lainnya"}, {"kode": "96131", "nama": "Jasa Laundry / Dry Clean", "slug": "96131-jasa-laundry--dry-clean", "sector": "Jasa Lainnya"}, {"kode": "96230", "nama": "Jasa Pemakaman / Pelayanan Terkait", "slug": "96230-jasa-pemakaman--pelayanan-terkait", "sector": "Jasa Lainnya"}]}</script>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" style="color:#fff"><span class="logo">A</span><span>Argolink<small style="color:#7fa392">Perizinan · Sertifikasi</small></span></a>
+        <p>Argolink — PT Arofah Global Sistem Link. Pusat perizinan terlengkap &amp; pusat sertifikasi/akreditasi PPIU &amp; PIHK No. 1 di Indonesia. Diproses tim ahli, legal 100%, garansi uang kembali.</p>
+        <p style="margin-top:12px;font-size:12px">NIB 2503250053856 · KBLI 79121 &amp; 79122</p>
+      </div>
+      <div>
+        <h4>Layanan Populer</h4>
+        <ul>
+          <li><a href="katalog.html?q=NIB">NIB &amp; OSS-RBA</a></li>
+          <li><a href="katalog.html?q=Pendirian PT">Pendirian PT &amp; CV</a></li>
+          <li><a href="paket.html">Sertifikasi PPIU &amp; PIHK</a></li>
+          <li><a href="katalog.html?q=Halal">Sertifikat Halal &amp; BPOM</a></li>
+          <li><a href="katalog.html?q=virtual">Virtual Office 48 Lokasi</a></li>
+          <li><a href="katalog.html?q=pajak">Pajak &amp; Coretax</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="katalog.html">Katalog 144 Layanan</a></li>
+          <li><a href="kbli.html">Database KBLI</a></li>
+          <li><a href="kalkulator.html">Kalkulator Biaya &amp; Pajak</a></li>
+          <li><a href="paket.html">Paket &amp; Bundel</a></li>
+          <li><a href="wilayah.html">Wilayah 38 Provinsi</a></li>
+          <li><a href="blog.html">Blog &amp; Panduan</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="https://github.com/gunaracorp/argolink-shared-hosting" target="_blank" rel="noopener">Repositori GitHub ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><a href="https://wa.me/6281222345856" target="_blank" rel="noopener">+62 812-2234-5856</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:halo@argolink.com">halo@argolink.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Tasikmalaya · Melayani 38 Provinsi Indonesia</li>
+        </ul>
+        <a class="btn btn-wa" style="margin-top:16px" href="https://wa.me/6281222345856" target="_blank" rel="noopener">Konsultasi Gratis</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="container">
+        <span>© 2026 PT Arofah Global Sistem Link · Argolink v3.2.0 · argolink.com</span>
+        <span class="demo-note">Halaman demo statis — konten diambil dari platform Argolink v3.2.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a class="wa-float" href="https://wa.me/6281222345856" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6a11.6 11.6 0 0 1-5.6-5c-.4-.7-.7-1.5-.7-2.2 0-.7.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.9 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.6 1 1.2 1.7 2.1 2.3.5.4 1 .6 1.3.8.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 .9c.3.2.4.3.4.5s0 .7-.2 1.2Z"/></svg>
+</a>
+<button class="top-float" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+
+<!-- Search modal (Ctrl+K) -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+  <div class="modal-box">
+    <div class="m-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0E7A55" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari halaman, layanan, atau kode KBLI…" autocomplete="off">
+      <kbd style="background:rgba(14,122,85,.09);border-radius:7px;padding:3px 9px;font-size:11px;font-weight:800;color:#0E7A55">ESC</kbd>
+    </div>
+    <div class="m-list" id="searchList"></div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("kbli-data").textContent);
+  var grid = document.getElementById("grid"), chips = document.getElementById("chips"),
+      input = document.getElementById("q"), count = document.getElementById("count"),
+      empty = document.getElementById("empty");
+  var sec = "Semua", q = (new URLSearchParams(location.search)).get("q") || "";
+  input.value = q;
+  function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function card(x){
+    var url = "https://github.com/gunaracorp/argolink-shared-hosting/blob/main/kbli/" + x.slug + ".html";
+    return '<a class="kbli-card" href="' + url + '" target="_blank" rel="noopener">' +
+      '<span class="kode">' + esc(x.kode) + '</span><b>' + esc(x.nama) + '</b>' +
+      '<span>' + esc(x.sec) + ' · panduan lengkap di build penuh ↗</span></a>';
+  }
+  function render(){
+    var ql = q.toLowerCase().trim();
+    var items = D.k.filter(function(x){
+      var okS = sec === "Semua" || x.sec === sec;
+      var okQ = !ql || (x.kode + " " + x.nama).toLowerCase().indexOf(ql) > -1;
+      return okS && okQ;
+    });
+    count.innerHTML = "Menampilkan <b>" + items.length + "</b> dari " + D.k.length + " kode" +
+      (sec !== "Semua" ? " · sektor <b>" + esc(sec) + "</b>" : "") +
+      (ql ? ' · pencarian \u201c' + esc(ql) + '\u201d' : "");
+    grid.innerHTML = items.map(card).join("");
+    empty.style.display = items.length ? "none" : "block";
+  }
+  chips.innerHTML = ["Semua"].concat(D.s).map(function(s){
+    return '<button class="chip-btn' + (s === sec ? " active" : "") + '" data-sec="' + esc(s) + '">' + esc(s) + '</button>';
+  }).join("");
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip-btn"); if (!b) return;
+    sec = b.dataset.sec;
+    chips.querySelectorAll(".chip-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
+    render();
+  });
+  input.addEventListener("input", function(){ q = input.value; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
