@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Panduan Install Argolink — Shared Hosting + MySQL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: 720px 1020px; margin: 0; }
+:root{
+  --green:#06231a; --green2:#0d3b2e; --cream:#f8f7ef; --ink:#15251d;
+  --emerald:#059669; --gold:#c99a2e; --soft:#eef3ee;
+}
+html,body{margin:0;padding:0;width:720px;background:var(--green);color:var(--ink);
+  font-family:'Plus Jakarta Sans','Noto Sans SC',sans-serif;font-size:13.5px;line-height:1.62}
+@media screen{html{height:auto;display:flex;justify-content:center;background:#101418}
+  body{transform-origin:top center;margin:20px auto;box-shadow:0 20px 80px rgba(0,0,0,.5)}}
+h1,h2,h3{font-family:'Playfair Display','Noto Sans SC',serif}
+
+/* ---------- cover ---------- */
+.cover{width:720px;height:1020px;box-sizing:border-box;break-after:page;overflow:hidden;
+  background:var(--green);color:#eef6f1;position:relative;display:flex;flex-direction:column;
+  justify-content:center;padding:0 64px}
+.cover .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px}
+.cover .c1{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,46,.22),transparent 70%);top:-60px;right:-60px}
+.cover .c2{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(5,150,105,.25),transparent 70%);bottom:-40px;left:-70px}
+.cover .badge{display:inline-block;border:1px solid rgba(255,255,255,.25);color:#f7d9a0;border-radius:999px;padding:7px 18px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;width:max-content;position:relative}
+.cover h1{font-size:52px;line-height:1.08;font-weight:800;margin:26px 0 10px;position:relative;color:#fff}
+.cover h1 em{color:var(--gold);font-style:italic}
+.cover .sub{font-size:15.5px;color:#b9d2c6;max-width:52ch;position:relative;line-height:1.7}
+.cover .meta{margin-top:40px;display:flex;gap:26px;flex-wrap:wrap;position:relative}
+.cover .meta div b{display:block;font-family:'Playfair Display',serif;font-size:23px;color:#fff}
+.cover .meta div span{font-size:11px;color:#9dc2b2;letter-spacing:.06em;text-transform:uppercase}
+.cover .foot{position:absolute;bottom:44px;left:64px;right:64px;display:flex;justify-content:space-between;font-size:11px;color:#8aa99b;letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+
+/* ---------- content ---------- */
+.main-content{background:var(--cream);padding:52px 56px 44px}
+.chapter{break-after:avoid;break-inside:avoid;margin-top:26px}
+.chapter:first-child{margin-top:0}
+.tag{display:inline-block;background:var(--green2);color:#fff;border-radius:999px;padding:4px 14px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:24px;font-weight:800;margin:10px 0 4px;color:var(--ink)}
+.divider{width:64px;height:3px;background:linear-gradient(90deg,var(--emerald),var(--gold));border-radius:3px;margin:10px 0 14px}
+p{margin:0 0 10px;color:#2b4438}
+b.k{color:var(--green2)}
+ol.steps{margin:8px 0 12px 20px;padding:0}
+ol.steps li{margin-bottom:8px}
+code,.mono{font-family:'DejaVu Sans Mono',ui-monospace,monospace;font-size:11.5px;background:var(--soft);border:1px solid #d8e2da;border-radius:5px;padding:1px 6px;color:var(--green2)}
+pre{background:#0d2b20;color:#d9e8df;border-radius:10px;padding:14px 16px;font-size:11px;line-height:1.6;overflow:hidden;white-space:pre-wrap;word-break:break-all;break-inside:avoid;margin:10px 0 14px;font-family:'DejaVu Sans Mono',ui-monospace,monospace;border:1px solid #1c4434}
+pre b{color:#8fd6b4;font-weight:700}
+.callout{background:#fdf6e7;border:1px solid #ecd9ac;border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:12.5px;margin:10px 0 14px;break-inside:avoid;color:#5c4310}
+.callout.green{background:#eef6ee;border-color:#b9d9c4;border-left-color:var(--emerald);color:#1c4a33}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 16px;break-inside:auto}
+th{background:var(--green2);color:#fff;text-align:left;padding:9px 12px;font-weight:700}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:8px 12px;border-bottom:1px solid #dde6df;vertical-align:top}
+.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px;break-inside:avoid}
+.fcard{background:#fff;border:1px solid #dbe4dd;border-radius:12px;padding:14px 16px;break-inside:avoid}
+.fcard b{display:block;color:var(--green2);margin-bottom:3px;font-size:12.5px}
+.fcard span{font-size:11.5px;color:#51665b}
+ul.cmp{list-style:none;margin:12px 0;padding:0}
+ul.cmp li{background:#fff;border:1px solid #dbe4dd;border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:12.5px;break-inside:avoid}
+ul.cmp li b{color:var(--green2)}
+
+/* ---------- ending ---------- */
+.ending{width:720px;height:1020px;box-sizing:border-box;break-before:page;overflow:hidden;position:relative;
+  background:var(--green);color:#eef6f1;display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.ending h2{font-size:40px;color:#fff;margin:0 0 14px}
+.ending p{color:#b9d2c6;font-size:14.5px;max-width:54ch}
+.ending .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px}
+.ending .pos{position:relative}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="gridbg"></div><div class="c1"></div><div class="c2"></div>
+  <div class="badge">Panduan Teknis — Shared Hosting cPanel</div>
+  <h1>Pasang Argolink di<br>Shared Hosting — <em>Tinggal Import</em></h1>
+  <div class="sub">Langkah demi langkah: membuat database MySQL di cPanel, mengimpor <b>argolink.sql.gz</b> lewat phpMyAdmin, mengunggah situs PHP, dan menyambungkan <b>includes/config.php</b>. Total ± 15 menit, tanpa SSH.</div>
+  <div class="meta">
+    <div><b>11 tabel</b><span>database lengkap</span></div>
+    <div><b>10.916</b><span>layanan terimport</span></div>
+    <div><b>1.559</b><span>kode KBLI 2025</span></div>
+    <div><b>± 7 MB</b><span>ukuran file import</span></div>
+  </div>
+  <div class="foot"><span>ARGOLINK — PT AROFAH GLOBAL SISTEM LINK</span><span>EDISI DESEMBER 2026</span></div>
+</div>
+
+<div class="main-content">
+
+  <div class="chapter">
+    <span class="tag">Ringkasan Paket</span>
+    <h2>Apa yang Anda Pasang</h2>
+    <div class="divider"></div>
+    <p>Paket situs PHP memakai desain baru Argolink (Playfair Display + krem hijau-emas, persis situs lama) dengan <b class="k">seluruh data hasil migrasi argolink.web.id</b>: 10.916 halaman layanan, 1.559 kode KBLI 2025 resmi PerBPS 7/2025, 29 artikel blog &amp; panduan, 215 istilah glosarium, 79 perbandingan izin, 554 halaman wilayah, 75 testimoni, 60 FAQ, 9 lowongan, dan 14 halaman statis (tentang, garansi, mitra, kebijakan privasi, dan lainnya). Semua konten tersimpan di MySQL sehingga bisa diedit lewat phpMyAdmin tanpa menyentuh kode.</p>
+    <div class="cardgrid">
+      <div class="fcard"><b>index.php + .htaccess</b><span>Router utama &amp; pretty URL — semua halaman diarahkan lewat satu file.</span></div>
+      <div class="fcard"><b>includes/config.php</b><span>Satu-satunya file yang Anda edit: kredensial database &amp; nomor WA.</span></div>
+      <div class="fcard"><b>database/argolink.sql.gz</b><span>Dump lengkap siap import (± 7 MB terkompresi, isi ± 55 MB).</span></div>
+      <div class="fcard"><b>data/ (JSON)</b><span>Cadangan otomatis — situs tetap hidup walau MySQL bermasalah.</span></div>
+    </div>
+    <div class="callout green"><b>Syarat hosting:</b> PHP ≥ 7.4 (disarankan 8.x) dengan ekstensi <code>pdo_mysql</code>, MySQL ≥ 5.7 / MariaDB ≥ 10.3, dan mod_rewrite aktif — ketiganya sudah standar di shared hosting cPanel.</div>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Langkah 1</span>
+    <h2>Buat Database MySQL di cPanel</h2>
+    <div class="divider"></div>
+    <ol class="steps">
+      <li>Login ke cPanel → menu <b class="k">MySQL® Databases</b>.</li>
+      <li>Bagian <i>Create New Database</i>: isi nama, misal <code>argolink</code> → klik <b>Create Database</b>. Nama lengkapnya otomatis berprefix username cPanel, misal <code>usercp_argolink</code> — <b>catat nama ini</b>.</li>
+      <li>Gulir ke <i>MySQL Users → Add New User</i>: buat user, misal <code>argolink</code>, isi password yang kuat → <b>Create User</b>. Username lengkapnya misal <code>usercp_argolink</code> — <b>catat juga</b>.</li>
+      <li>Bagian <i>Add User To Database</i>: pilih user dan database tadi → <b>Add</b>.</li>
+      <li>Di halaman hak akses, centang <b class="k">ALL PRIVILEGES</b> → <b>Make Changes</b>.</li>
+    </ol>
+    <div class="callout"><b>Penting:</b> cPanel selalu menambahkan prefix username di depan nama database dan user. Yang dipakai di config adalah nama LENGKAP (dengan prefix), bukan nama pendeknya.</div>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Langkah 2</span>
+    <h2>Import Database via phpMyAdmin</h2>
+    <div class="divider"></div>
+    <ol class="steps">
+      <li>cPanel → <b class="k">phpMyAdmin</b>.</li>
+      <li>Di panel kiri, <b>klik nama database baru Anda</b> (bukan Information_schema) — pastikan database terpilih.</li>
+      <li>Tab <b class="k">Import</b> → <i>Choose File</i> → pilih <code>database/argolink.sql.gz</code> (boleh langsung .gz, phpMyAdmin otomatis mengurai) → <b>Go</b>.</li>
+      <li>Tunggu ± 1–3 menit. Jika muncul notifikasi hijau <i>Import has been successfully finished</i>, lanjut verifikasi.</li>
+    </ol>
+    <p>Verifikasi: di panel kiri klik database Anda — harus ada <b class="k">11 tabel</b> berikut, dan tabel <code>services</code> berisi ± 10.916 baris:</p>
+    <table>
+      <tr><th>Tabel</th><th>Isi</th><th>± Baris</th></tr>
+      <tr><td><code>services</code></td><td>Semua layanan: biaya, syarat, proses, FAQ</td><td>10.916</td></tr>
+      <tr><td><code>kbli</code></td><td>KBLI 2025 resmi + deskripsi &amp; kata kunci</td><td>1.559</td></tr>
+      <tr><td><code>posts</code></td><td>Artikel blog (13) + panduan (16)</td><td>29</td></tr>
+      <tr><td><code>glossary</code></td><td>Glosarium istilah perizinan</td><td>215</td></tr>
+      <tr><td><code>comparisons</code></td><td>Perbandingan izin X vs Y</td><td>79</td></tr>
+      <tr><td><code>hubs</code></td><td>Halaman wilayah/layanan per kota &amp; provinsi</td><td>554</td></tr>
+      <tr><td><code>testimonials</code> · <code>faqs</code> · <code>jobs</code> · <code>pages</code> · <code>settings</code></td><td>Testimoni, FAQ, lowongan, halaman statis, pengaturan situs</td><td>—</td></tr>
+    </table>
+    <div class="callout"><b>Jika import gagal</b> karena batas ukuran upload phpMyAdmin (umumnya 50 MB): file .gz hanya ± 7 MB sehingga aman; bila tetap dibatasi, minta hosting menaikkan <code>upload_max_filesize</code>, atau import per-bagian file <code>argolink.sql</code> (tanpa .gz) menggunakan split sederhana.</div>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Langkah 3</span>
+    <h2>Unggah File Situs ke public_html</h2>
+    <div class="divider"></div>
+    <p><b>Cara A — File Manager (paling mudah):</b></p>
+    <ol class="steps">
+      <li>Zip <b>isi folder</b> <code>site/</code> — maksudnya ISI-nya (index.php, includes/, assets/, data/, database/, .htaccess), bukan folder site-nya.</li>
+      <li>cPanel → <b class="k">File Manager</b> → masuk ke <code>public_html</code> (atau subfolder, misal <code>public_html/demo</code>).</li>
+      <li>Upload file zip → klik kanan → <b class="k">Extract</b>.</li>
+      <li>Pastikan <code>index.php</code> dan <code>.htaccess</code> berada langsung di root tujuan (bukan di dalam folder tambahan).</li>
+    </ol>
+    <p><b>Cara B — FTP (FileZilla):</b> unggah seluruh isi <code>site/</code> ke <code>public_html</code> dengan mode transfer <i>Binary</i>. Perhatikan file dot (mulai dengan titik) seperti <code>.htaccess</code> — aktifkan <i>Show hidden files</i> agar tidak terlewat.</p>
+    <pre>public_html/
+├── index.php          ← router utama
+├── .htaccess          ← pretty URL (file tersembunyi — jangan sampai terlewat!)
+├── includes/
+│   └── config.php     ← ⚠ SATU-SATUNYA file yang Anda edit (Langkah 4)
+├── assets/            ← css, js, font, logo
+├── data/              ← cadangan JSON (fallback)
+└── database/
+    └── argolink.sql.gz ← (boleh dihapus setelah import sukses)</pre>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Langkah 4</span>
+    <h2>Sambungkan Database (Edit config.php)</h2>
+    <div class="divider"></div>
+    <p>File Manager → <code>includes/config.php</code> → klik kanan → <b class="k">Edit</b>. Ubah tiga baris berikut memakai nilai dari Langkah 1:</p>
+    <pre><b>define('DB_NAME', 'usercp_argolink');</b>   // ← nama database (dengan prefix cPanel)
+<b>define('DB_USER', 'usercp_argolink');</b>   // ← user database
+<b>define('DB_PASS', 'passwordAnda');</b>      // ← password database</pre>
+    <p>Simpan, lalu buka <code>https://domainanda.com</code>. Tanda MySQL sudah tersambung: beranda tampil cepat, halaman <code>/glosarium</code> dan <code>/kbli</code> terbuka dengan data lengkap, dan tidak ada catatan mode JSON.</p>
+    <div class="callout green"><b>Cek cepat mode aktif:</b> ubah sementara <code>ENV_DEBUG</code> menjadi <code>true</code> di config.php → buka beranda → jika ada masalah koneksi akan tampil pesannya. Setelah lancar, kembalikan ke <code>false</code>.</div>
+    <p>Sekalian sesuaikan identitas di config bila perlu: <code>CONTACT_WA</code> (nomor WhatsApp format internasional, tanpa +), <code>CONTACT_PHONE</code>, <code>CONTACT_EMAIL</code>, dan <code>SITE_URL</code> (domain Anda, tanpa garis miring di akhir).</p>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Langkah 5</span>
+    <h2>Aktifkan HTTPS &amp; Poles Terakhir</h2>
+    <div class="divider"></div>
+    <ol class="steps">
+      <li>cPanel → <b class="k">SSL/TLS Status</b> → <i>Run AutoSSL</i> untuk domain (sertifikat Let's Encrypt gratis).</li>
+      <li>Buka <code>.htaccess</code> → hapus tanda <code>#</code> pada blok <i>paksa HTTPS</i> di bagian bawah file.</li>
+      <li>Jika situs dipasang di subfolder (misal <code>/demo</code>), ubah baris <code># RewriteBase /</code> menjadi <code>RewriteBase /demo/</code>.</li>
+      <li>Submit <code>https://domainanda.com/sitemap.xml</code> ke Google Search Console (sitemap sudah dibuat otomatis dari database).</li>
+      <li>Hapus <code>database/argolink.sql.gz</code> dari server setelah import sukses (tidak perlu publik).</li>
+    </ol>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Fitur</span>
+    <h2>Mode Fallback — Situs Tetap Hidup Tanpa MySQL</h2>
+    <div class="divider"></div>
+    <p>Keunikan arsitektur ini: bila kredensial salah atau database down, situs <b class="k">tidak error</b> — otomatis beralih membaca file JSON di folder <code>data/</code>. Daftar dan pencarian memakai <code>data/services.json</code> (indeks ringan) dan <code>data/kbli.json</code>; halaman detail layanan membaca <code>data/services/&lt;slug&gt;.json</code> satu per satu sehingga tetap cepat.</p>
+    <ul class="cmp">
+      <li><b>Mode MySQL</b> — data dari database, bisa diedit via phpMyAdmin, pencarian paling cepat. Mode normal.</li>
+      <li><b>Mode JSON</b> — tampilan identik; dipakai otomatis saat DB bermasalah. Untuk kembali ke MySQL, cukup benarkan kredensial (tanpa restart apa pun).</li>
+      <li><b>Cara tahu mode aktif</b> — sementara nyalakan <code>ENV_DEBUG</code>, atau lihat respons halaman: mode JSON sedikit lebih lambat pada indeks layanan.</li>
+    </ul>
+    <p>Update data di kemudian hari: import ulang <code>argolink.sql.gz</code> lewat phpMyAdmin (skrip otomatis <code>DROP TABLE</code> dulu, aman dipakai berulang), atau edit langsung tabel <code>settings</code>, <code>faqs</code>, <code>testimonials</code>, <code>posts</code> per baris.</p>
+  </div>
+
+  <div class="chapter">
+    <span class="tag">Bantuan</span>
+    <h2>Troubleshooting Cepat</h2>
+    <div class="divider"></div>
+    <table>
+      <tr><th style="width:34%">Gejala</th><th>Penyebab &amp; Solusi</th></tr>
+      <tr><td>Halaman putih / error 500</td><td>Nyalakan <code>ENV_DEBUG = true</code> di config.php, refresh, baca pesan error, perbaiki, kembalikan <code>false</code>.</td></tr>
+      <tr><td>Semua halaman 404 kecuali beranda</td><td>mod_rewrite/.htaccess tidak aktif — pastikan .htaccess ikut ter-upload; coba isi <code>RewriteBase /</code>.</td></tr>
+      <tr><td>Situs jalan tapi data terasa "mode JSON"</td><td>Kredensial DB salah atau user belum diberi ALL PRIVILEGES — ulangi Langkah 1 &amp; 4.</td></tr>
+      <tr><td>Import gagal "Unknown collation"</td><td>Versi MySQL/MariaDB terlalu lama — pakai PHP 8 &amp; MySQL 5.7+ (tanyakan ke support hosting).</td></tr>
+      <tr><td>Logo/font tidak tampil</td><td>Folder <code>assets/</code> tidak lengkap — unggah ulang seluruh folder (termasuk <code>assets/fonts/</code>).</td></tr>
+      <tr><td>WhatsApp membuka nomor salah</td><td>Perbaiki <code>CONTACT_WA</code> di config.php (format: 628xxxxxxxxxx, tanpa + dan tanpa spasi).</td></tr>
+      <tr><td>Sitemap.xml terasa lambat/terpotong</td><td>Sitemap dibangun dari ± 13 ribu URL — wajar ± 1–2 detik. Bila timeout, naikkan <code>max_execution_time</code> ke 60 di MultiPHP INI Editor.</td></tr>
+      <tr><td>Ingin form terkirim ke email</td><td>Form konsultasi sengaja mengarah ke WhatsApp (tanpa server email). Untuk email, aktifkan fitur SMTP hosting dan minta pengembangan lanjutan.</td></tr>
+    </table>
+    <div class="callout green"><b>Rutinitas backup yang disarankan:</b> sekali seminggu, buka phpMyAdmin → pilih database → tab <b>Export</b> → format <b>gzipped</b> → simpan file di komputer lokal. Dengan ± 13 ribu baris data, backup biasanya selesai di bawah 10 detik — dan Anda selalu punya salinan lengkap konten situs.</div>
+    <div class="cardgrid">
+      <div class="fcard"><b>✅ 11 tabel terimport</b><span><code>services</code> ± 10.916 baris terverifikasi di phpMyAdmin.</span></div>
+      <div class="fcard"><b>✅ config.php terisi</b><span>DB_NAME, DB_USER, DB_PASS sesuai cPanel; ENV_DEBUG false.</span></div>
+      <div class="fcard"><b>✅ Halaman inti lancar</b><span>/, /layanan, /kbli, /blog, /glosarium, /wilayah terbuka normal.</span></div>
+      <div class="fcard"><b>✅ HTTPS + sitemap</b><span>AutoSSL aktif, redirect nyala, sitemap masuk Search Console.</span></div>
+    </div>
+    <p>Semua langkah di panduan ini tidak memerlukan akses SSH dan aman diulang: mengimpor ulang <code>argolink.sql.gz</code> kapan pun akan menyegarkan seluruh data tanpa mengubah file situs. Simpan halaman ini sebagai referensi tim, dan selamat mengelola database Argolink milik Anda sendiri.</p>
+  </div>
+
+</div>
+
+<div class="ending">
+  <div class="gridbg"></div>
+  <div class="pos">
+    <span class="tag" style="background:rgba(255,255,255,.1);color:#f7d9a0">Selesai — Situs Live</span>
+    <h2>Selamat, Argolink sudah online.</h2>
+    <p>Database berisi seluruh 11.849 halaman hasil migrasi + KBLI 2025 resmi kini berjalan di shared hosting Anda — bisa diedit kapan saja lewat phpMyAdmin tanpa menyentuh kode.</p>
+    <p style="margin-top:22px">Butuh bantuan teknis? Hubungi tim di <b style="color:#fff">+62 812-2234-5856</b> (WhatsApp) atau <b style="color:#fff">halo@argolink.com</b>.</p>
+  </div>
+  <div class="foot" style="position:absolute;bottom:44px;left:70px;right:70px;display:flex;justify-content:space-between;font-size:11px;color:#8aa99b;letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.14);padding-top:16px">
+    <span>ARGOLINK — PANDUAN INSTALL SHARED HOSTING</span><span>EDISI DESEMBER 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
