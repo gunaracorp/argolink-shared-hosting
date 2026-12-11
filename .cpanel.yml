@@ -1,0 +1,19 @@
+---
+# ============================================================
+# ARGOLINK — Autodeploy cPanel (Git™ Version Control)
+# ------------------------------------------------------------
+# Dipakai otomatis saat klik "Deploy Head Commit" di cPanel:
+#   cPanel → Git™ Version Control → Manage → tab "Pull or Push"
+#   → Pull from Remote → tombol "Deploy Head Commit".
+# Semua isi folder site/ disalin ke $HOME/public_html.
+# config.php milik Anda (yang sudah diisi kredensial DB)
+# TIDAK akan ditimpa — dibackup & dipulihkan otomatis.
+# ============================================================
+deployment:
+  tasks:
+    - export DEPLOYPATH="$HOME/public_html"
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - (test -f "$DEPLOYPATH/includes/config.php" && /bin/cp -f "$DEPLOYPATH/includes/config.php" "$HOME/.argolink-config-backup.php") || true
+    - /bin/cp -R site/. "$DEPLOYPATH"/
+    - (test -f "$HOME/.argolink-config-backup.php" && /bin/cp -f "$HOME/.argolink-config-backup.php" "$DEPLOYPATH/includes/config.php") || true
+    - (test -f "$DEPLOYPATH/includes/config.php" || /bin/cp -f site/includes/config.php "$DEPLOYPATH/includes/config.php") || true

@@ -76,6 +76,41 @@ Kalau kredensial DB salah/MySQL down, situs **tidak mati** — otomatis memakai 
 - Halaman detail layanan membaca `data/services/<slug>.json`.
 - Untuk kembali ke mode MySQL: benarkan kredensial — tidak perlu restart apa pun.
 
+## Autodeploy — update situs otomatis dari GitHub
+
+Ada **dua jalur**; pilih salah satu (bisa keduanya).
+
+### Jalur A — Git™ Version Control cPanel (disarankan, "gitlink")
+
+1. cPanel → **Git™ Version Control** → **Create**:
+   - *Clone URL*: `https://github.com/gunaracorp/argolink-shared-hosting.git`
+   - *Repository Path*: biarkan default (mis. `repositories/argolink-shared-hosting`)
+   → klik **Create** (clone ± 1–5 menit, repo berisi data besar).
+2. Masuk repo → **Manage** → tab **Pull or Push** → **Pull from Remote** (ambil versi terbaru).
+3. Buka tab **Deploy** → **Deploy Head Commit** → cPanel menjalankan `.cpanel.yml`:
+   semua isi `site/` disalin ke `public_html`, dan **config.php Anda dilindungi** — file
+   itu dibackup otomatis sebelum deploy lalu dipulihkan setelahnya, jadi kredensial
+   database tidak pernah tertimpa versi template.
+4. **Untuk update berikutnya:** cukup buka repo di cPanel → **Pull** → **Deploy**.
+   GitHub push perubahan → Anda pull → situs langsung ter-update.
+
+> Repo juga berisi `docs/` (demo GitHub Pages) — folder itu ikut ter-clone tapi TIDAK ikut dideploy, karena `.cpanel.yml` hanya menyalin isi `site/`.
+
+### Jalur B — GitHub Actions via FTP (tanpa Git di cPanel)
+
+1. GitHub → repo **Settings → Secrets and variables → Actions → New repository secret**, tambahkan:
+   `FTP_SERVER` (mis. `ftp.domainanda.com`), `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_PORT` (biasanya `21`).
+2. Selesai — workflow `.github/workflows/deploy-ftp.yml` otomatis berjalan **setiap push ke main**,
+   mengunggah isi `site/` ke `public_html` via FTP (folder `data/services` & `database` dilewatkan
+   agar cepat; situs berjalan penuh dari MySQL).
+3. Bisa juga dijalankan manual: tab **Actions** → *Deploy ke cPanel via FTP* → **Run workflow**.
+
+### Proteksi yang sudah terpasang otomatis
+
+File `.htaccess` berisi `Require all denied` sudah menyertai folder `database/`,
+`data/`, dan `includes/` — dump SQL (± 55 MB) dan fallback JSON **tidak bisa diunduh
+publik** lewat browser, sementara PHP tetap membacanya secara normal.
+
 ## Update data di kemudian hari
 
 - **Via phpMyAdmin:** import ulang `argolink.sql.gz` (skrip otomatis `DROP TABLE` dulu, jadi aman dipakai berulang).
@@ -99,6 +134,7 @@ Kalau kredensial DB salah/MySQL down, situs **tidak mati** — otomatis memakai 
 - [ ] Halaman: `/`, `/layanan`, `/kbli`, `/blog`, `/glosarium`, `/wilayah` terbuka normal
 - [ ] Tombol WhatsApp membuka chat ke nomor yang benar (edit `CONTACT_WA` di config bila perlu)
 - [ ] AutoSSL aktif + redirect HTTPS di `.htaccess`
+- [ ] Autodeploy terpasang (Git cPanel **atau** secrets FTP di GitHub) — update situs cukup pull & deploy
 - [ ] Submit `https://domainanda.com/sitemap.xml` ke Google Search Console
 
 ---

@@ -53,6 +53,9 @@ th{background:var(--green2);color:#fff;text-align:left;padding:9px 12px;font-wei
 th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
 td{padding:8px 12px;border-bottom:1px solid #dde6df;vertical-align:top}
 .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px;break-inside:avoid}
+.chapter:last-of-type .cardgrid{grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.chapter:last-of-type .fcard{padding:10px 12px;font-size:11px}
+.chapter:last-of-type .fcard b{font-size:11.5px}
 .fcard{background:#fff;border:1px solid #dbe4dd;border-radius:12px;padding:14px 16px;break-inside:avoid}
 .fcard b{display:block;color:var(--green2);margin-bottom:3px;font-size:12.5px}
 .fcard span{font-size:11.5px;color:#51665b}
@@ -189,6 +192,20 @@ ul.cmp li b{color:var(--green2)}
   </div>
 
   <div class="chapter">
+    <span class="tag">Langkah 6</span>
+    <h2>Autodeploy — Update Situs <em style="color:var(--gold);font-style:italic">Otomatis</em> dari GitHub</h2>
+    <div class="divider"></div>
+    <p>Setiap kali Argolink di-GitHub di-update, Anda tidak perlu upload ulang manual. Dua jalur tersedia — pilih salah satu (bisa keduanya).</p>
+    <div class="cardgrid">
+      <div class="fcard"><b>Jalur A — Git™ Version Control cPanel (disarankan)</b><span>cPanel → <i>Git™ Version Control</i> → Create → isi Clone URL <code>github.com/gunaracorp/argolink-shared-hosting.git</code> → Create. Lalu buka repo → Manage → tab <i>Pull or Push</i> → Pull from Remote → tab Deploy → <b>Deploy Head Commit</b>.</span></div>
+      <div class="fcard"><b>Apa yang terjadi saat Deploy</b><span>cPanel menjalankan <code>.cpanel.yml</code>: seluruh isi <code>site/</code> disalin ke <code>public_html</code>. <b>config.php Anda dibackup lalu dipulihkan otomatis</b> — kredensial database tidak pernah tertimpa versi template.</span></div>
+      <div class="fcard"><b>Jalur B — GitHub Actions via FTP</b><span>Tanpa Git di cPanel: repo GitHub → Settings → Secrets → tambah <code>FTP_SERVER</code>, <code>FTP_USERNAME</code>, <code>FTP_PASSWORD</code>, <code>FTP_PORT</code>. Workflow <code>deploy-ftp.yml</code> lalu otomatis mengunggah <code>site/</code> ke <code>public_html</code> setiap push ke main.</span></div>
+      <div class="fcard"><b>Proteksi bawaan</b><span>Folder <code>database/</code>, <code>data/</code>, dan <code>includes/</code> dilindungi <code>.htaccess</code> (Require all denied) — dump SQL &amp; fallback JSON tak bisa diunduh publik, PHP tetap membaca normal.</span></div>
+    </div>
+    <div class="callout green"><b>Rutinitas update selanjutnya:</b> GitHub di-push → buka repo di cPanel → <b>Pull</b> → <b>Deploy</b> — selesai dalam 2 klik. Folder <code>docs/</code> (demo Pages) ikut ter-clone tapi tidak ikut dideploy karena <code>.cpanel.yml</code> hanya menyalin <code>site/</code>.</div>
+  </div>
+
+  <div class="chapter">
     <span class="tag">Fitur</span>
     <h2>Mode Fallback — Situs Tetap Hidup Tanpa MySQL</h2>
     <div class="divider"></div>
@@ -223,7 +240,7 @@ ul.cmp li b{color:var(--green2)}
       <div class="fcard"><b>✅ Halaman inti lancar</b><span>/, /layanan, /kbli, /blog, /glosarium, /wilayah terbuka normal.</span></div>
       <div class="fcard"><b>✅ HTTPS + sitemap</b><span>AutoSSL aktif, redirect nyala, sitemap masuk Search Console.</span></div>
     </div>
-    <p>Semua langkah di panduan ini tidak memerlukan akses SSH dan aman diulang: mengimpor ulang <code>argolink.sql.gz</code> kapan pun akan menyegarkan seluruh data tanpa mengubah file situs. Simpan halaman ini sebagai referensi tim, dan selamat mengelola database Argolink milik Anda sendiri.</p>
+    <p>Semua langkah di panduan ini tidak memerlukan SSH dan aman diulang: mengimpor ulang <code>argolink.sql.gz</code> kapan pun menyegarkan seluruh data tanpa mengubah file situs.</p>
   </div>
 
 </div>
