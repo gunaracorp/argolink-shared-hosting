@@ -75,8 +75,8 @@ header.site{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#
 .menu>div>a{display:flex;align-items:center;gap:5px;padding:10px 13px;border-radius:10px;font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
 .menu>div>a:hover,.menu>div.open>a{background:rgba(255,255,255,.14);color:var(--gold)}
 .menu>div>a::after{content:"▾";font-size:11px;color:var(--gold);opacity:.9}
-.drop{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px;min-width:250px;display:none;flex-direction:column;z-index:70}
-.menu>div:hover .drop,.menu>div:focus-within .drop,.menu>div.open .drop{display:flex}
+.drop{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px;min-width:250px;display:flex;flex-direction:column;z-index:70;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.985);transform-origin:top center;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility 0s linear .2s}
+.menu>div:hover .drop,.menu>div:focus-within .drop,.menu>div.open .drop{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
 .drop a{padding:9px 12px;border-radius:9px;font-size:14px;font-weight:700;color:var(--ink)}
 .drop a:hover{background:var(--emerald-soft);color:var(--green-900)}
 .drop a span{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
@@ -325,10 +325,13 @@ footer.site .legal a{display:inline;margin-bottom:0}
 .totop{position:fixed;right:20px;bottom:84px;width:42px;height:42px;border-radius:12px;background:var(--grad-gold);color:#3d2c00;border:none;font-size:19px;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;z-index:80;box-shadow:0 10px 22px -6px rgba(242,169,0,.7)}
 .totop.show{opacity:1;pointer-events:auto}
 
-/* ---------- reveal & misc ---------- */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* ---------- reveal & misc (ArgoMotion: GPU-only) ---------- */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:am-rise .65s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes am-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes am-pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes am-fade{from{opacity:0}to{opacity:1}}
+@keyframes am-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
@@ -353,7 +356,7 @@ footer.site .legal a{display:inline;margin-bottom:0}
   .menu{display:none;position:fixed;top:74px;left:0;right:0;background:var(--green-900);flex-direction:column;align-items:stretch;padding:14px 22px 24px;box-shadow:var(--shadow-lg);max-height:calc(100vh - 74px);overflow:auto;z-index:65;gap:4px;border-top:2px solid var(--gold)}
   .menu.open{display:flex}
   .menu>div>a{padding:13px 14px;font-size:16px}
-  .drop{position:static;display:none;box-shadow:none;border:0;background:rgba(255,255,255,.06);margin:0 6px 6px}
+  .drop{position:static;display:none;box-shadow:none;border:0;background:rgba(255,255,255,.06);margin:0 6px 6px;opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none}
   .menu>div.open .drop{display:flex}
   .drop a{color:#fff}
   .drop a:hover{background:rgba(255,255,255,.1);color:var(--gold)}
@@ -392,4 +395,74 @@ footer.site .legal a{display:inline;margin-bottom:0}
   .laurel-badge img.laurel{width:34px;height:62px}
   .cta-banner .container{padding-bottom:110px}
   .cta-banner .mosque{height:110px}
+}
+
+/* ================= ArgoMotion — sistem animasi ringan (GPU-only) =================
+   Prinsip: hanya animate transform & opacity (composited, tanpa reflow),
+   IO untuk reveal, satu listener scroll ber-rAF, hormati reduced-motion. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* page fade masuk — sekali, 240ms */
+body{animation:am-fade .24s ease-out both}
+
+/* koreografi hero: anak kolom teks muncul berurutan saat load */
+.hero-grid>div:first-child>*{animation:am-rise .65s var(--ease-out) both}
+.hero-grid>div:first-child>*:nth-child(1){animation-delay:.05s}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:.13s}
+.hero-grid>div:first-child>*:nth-child(3){animation-delay:.21s}
+.hero-grid>div:first-child>*:nth-child(4){animation-delay:.29s}
+.hero-grid>div:first-child>*:nth-child(5){animation-delay:.37s}
+.hero-grid>div:first-child>*:nth-child(6){animation-delay:.45s}
+
+/* mikro-interaksi tombol: angkat halus + tekan */
+.btn{transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out),filter .18s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.btn-gold,.badge-gold{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn-gold:hover::after{transform:translateX(120%);transition:transform .7s var(--ease-out)}
+.btn-gold::after{transition:none}
+
+/* kartu: hover lift seragam */
+.card.link,.svc-card,.kbli-card,.quote{transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),border-color .2s var(--ease-out)}
+.card.link:hover,.svc-card:hover,.kbli-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+.kbli-card:hover{border-color:var(--gold)}
+
+/* langkah alur: ikon memantul lembut saat hover kartu */
+.step{transition:transform .2s var(--ease-out)}
+.step:hover{transform:translateY(-4px)}
+.step:hover .s-ico{animation:am-bounce .6s var(--ease-spring)}
+@keyframes am-bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+
+/* progress bar scroll (transform-only, digerakkan JS via rAF) */
+.am-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),#ffe28a);transform:scaleX(0);transform-origin:0 50%;z-index:90;pointer-events:none}
+
+/* header: bayangan muncul saat discroll */
+header.site{transition:box-shadow .3s ease}
+header.site.scrolled{box-shadow:0 14px 34px -12px rgba(4,45,21,.65)}
+
+/* siluet masjid: mengapung sangat pelan (ambient tunggal) */
+.cta-banner .mosque{animation:am-float 9s ease-in-out infinite}
+
+/* output kalkulator/roadmap yang diinjeksi JS: pop halus */
+#calc-out table,#tax-out table,#cek-out .form-ok,.rm-summary,.rm-actions{animation:am-pop .45s var(--ease-out) both}
+.rm-month{animation:am-pop .5s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms)}
+
+/* counter statistik */
+.am-count{display:inline-block}
+
+/* accordion halus (progressive enhancement — browser lama tetap instan) */
+details.acc{interpolate-size:allow-keywords}
+details.acc::details-content{transition:height .35s var(--ease-out),content-visibility .35s allow-discrete;height:0;overflow:hidden}
+details.acc[open]::details-content{height:auto}
+
+/* tombol melayang: sedikit membesar saat hover */
+.totop,.wa-float{transition:transform .2s var(--ease-spring),opacity .2s ease,filter .2s ease}
+.totop.show:hover,.wa-float:hover{transform:scale(1.09)}
+
+/* noscript/akselerasi: hormati preferensi pengurangi gerak */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1!important}
+  .am-progress{display:none}
 }

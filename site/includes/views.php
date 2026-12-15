@@ -348,7 +348,7 @@ function roadmap_page(): void {
 
     var wa = 'Halo Argolink! Roadmap 12 bulan saya:\n• Bidang: ' + bid + '\n• Status badan: ' + bad + '\n• Target: ' + tgt + '\n\nTolong bantu rincikan langkahnya ya.';
     var html = M.map(function (x) {
-      return '<div class="rm-month"><div class="rm-num">' + x.m + '</div><div><b>' + x.t + '</b><p>' + x.d + '</p><span class="rm-tag">' + x.g + '</span></div></div>';
+      return '<div class="rm-month" style="--i:' + (x.m - 1) + '"><div class="rm-num">' + x.m + '</div><div><b>' + x.t + '</b><p>' + x.d + '</p><span class="rm-tag">' + x.g + '</span></div></div>';
     }).join('');
     html += '<div class="rm-summary">📋 Roadmap ini <b>indikatif & personal</b> dari jawaban Anda — rincian final menyesuaikan regulasi terkini & kondisi usaha. Konsultasi pasti: gratis 15 menit dengan konsultan senior.</div>';
     html += '<div class="rm-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/__WA__?text=' + encodeURIComponent(wa) + '">💬 Kirim Roadmap ke WhatsApp →</a><button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>';

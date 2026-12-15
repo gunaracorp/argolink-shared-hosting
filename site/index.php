@@ -57,18 +57,18 @@ function view_home(): void {
         '<div class="hero-cta">' .
         '<a class="btn btn-gold" href="/konsultasi"><span class="stack"><span class="big">📝 KONSULTASI GRATIS Sekarang!</span><small>Tanpa biaya · Tanpa komitmen</small></span></a>' .
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' . e(wa_link()) . '"><span class="stack"><span class="big">💬 Chat WhatsApp</span><small>Respon Cepat 24 Jam</small></span></a>' .
-        '</div><p class="cta-note">⭐ 4.9/5 dari 880+ ulasan · <b>3.899+</b> perizinan selesai · <b>' . number_format($nSvc,0,',','.') . '+</b> layanan orderable</p></div>';
-    echo '<div class="hero-media rv in">' .
+        '</div><p class="cta-note">⭐ 4.9/5 dari 880+ ulasan · <b><span class="am-count" data-to="3899" data-suffix="+">3.899+</span></b> perizinan selesai · <b><span class="am-count" data-to="' . $nSvc . '" data-suffix="+">' . number_format($nSvc,0,',','.') . '+</span></b> layanan orderable</p></div>';
+    echo '<div class="hero-media rv in" style="--i:6">' .
         '<img class="photo" src="/assets/img/hero-kaaba.png" alt="Ka\'bah Masjidil Haram — Argolink Pusat Sertifikasi PPIU &amp; PIHK" width="1344" height="768">' .
         '<div class="flag"><span class="crown">👑</span>SOLUSI TERCEPAT<br>TERLENGKAP<br>TERJAMIN RESMI</div></div>';
     echo '</div>';
     /* badge laurel */
-    echo '<div class="laurel-wrap"><div class="laurel-badge rv in">' .
+    echo '<div class="laurel-wrap"><div class="laurel-badge rv in" style="--i:7">' .
         '<img class="laurel" src="/assets/img/laurel.svg" alt="" aria-hidden="true">' .
         '<div class="lb-text"><div class="lb-top">PUSAT AKREDITASI DAN SERTIFIKASI</div><div class="lb-main">PPIU PIHK INDONESIA (PASTI)</div></div>' .
         '<img class="laurel flip" src="/assets/img/laurel.svg" alt="" aria-hidden="true"></div></div>';
     /* strip 5 keunggulan */
-    echo '<div class="feature-strip rv in">';
+    echo '<div class="feature-strip rv in" style="--i:8">';
     $feats = [
         ['🛡️', 'Resmi &amp; Legal', 'NIB, PT, Halal, BPOM'],
         ['⚡', 'Proses Cepat &amp; Efisien', '± 7–14 Hari'],
@@ -154,7 +154,7 @@ function view_home(): void {
     /* BANNER PENUTUP — siluet masjid */
     echo '<section class="cta-banner"><div class="container"><span class="badge badge-gold">✦ PPIU &amp; PIHK (PASTI) · RESPON CEPAT 24 JAM</span>' .
         '<h2 style="margin-top:16px">Wujudkan Bisnis Umrah &amp; Haji Anda<br><em>Secara Legal, Cepat, dan Profesional<br>bersama Argolink (PASTI)</em></h2>' .
-        '<p class="sub">' . number_format($nSvc,0,',','.') . '+ layanan orderable · database ' . number_format($nKbli,0,',','.') . '+ kode KBLI 2025 · tim konsultan siaga 24/7 di ' . number_format($nHubs ?: 38,0,',','.') . '+ kota dan 17 negara tujuan.</p>' .
+        '<p class="sub"><span class="am-count" data-to="' . $nSvc . '" data-suffix="+">' . number_format($nSvc,0,',','.') . '+</span> layanan orderable · database <span class="am-count" data-to="' . $nKbli . '" data-suffix="+">' . number_format($nKbli,0,',','.') . '+</span> kode KBLI 2025 · tim konsultan siaga 24/7 di <span class="am-count" data-to="' . ($nHubs ?: 38) . '" data-suffix="+">' . number_format($nHubs ?: 38,0,',','.') . '+</span> kota dan 17 negara tujuan.</p>' .
         '<div class="row"><a class="btn btn-gold" href="/konsultasi">Konsultasi Gratis</a><a class="btn btn-wa" target="_blank" rel="noopener" href="' . e(wa_link()) . '">💬 Chat WhatsApp</a></div></div>' .
         '<img class="mosque" src="/assets/img/mosque.svg" alt="" aria-hidden="true" loading="lazy"></section>';
 }

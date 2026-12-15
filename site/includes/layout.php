@@ -13,7 +13,8 @@ function argo_head(string $title, string $desc, string $canonical = ''): string 
         '<meta property="og:title" content="' . e($title) . '"><meta property="og:description" content="' . e($desc) . '">' .
         '<meta property="og:type" content="website"><meta property="og:site_name" content="Argolink">' .
         '<meta property="og:image" content="' . e(SITE_URL . '/assets/img/hero-kaaba.png') . '"><meta name="twitter:card" content="summary_large_image">' .
-        '<link rel="stylesheet" href="/assets/style.css">';
+        '<link rel="stylesheet" href="/assets/style.css">' .
+        '<noscript><style>.rv{opacity:1!important}.am-progress{display:none}</style></noscript>';
 }
 function argo_nav(array $active = []): string {
     $menu = [

@@ -24,9 +24,53 @@
   document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
   // to-top
   var top = document.querySelector('.totop');
-  if (top) {
-    window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 600); }, { passive: true });
-    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---- ArgoMotion: progress bar + header shadow + totop dalam SATU rAF scroll ---- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.createElement('div'); bar.className = 'am-progress'; document.body.appendChild(bar);
+  var header = document.querySelector('header.site'), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement, max = h.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+      if (top) top.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // stagger grid: kartu berderet muncul satu per satu (delay via --i, cap 8)
+  if (!reduce && io) {
+    document.querySelectorAll('.g2,.g3,.g4,.tool-grid,.steps,.why-items').forEach(function (g) {
+      Array.prototype.forEach.call(g.children, function (c, i) {
+        if (c.classList.contains('rv')) return;
+        c.classList.add('rv'); c.style.setProperty('--i', Math.min(i, 7));
+        io.observe(c);
+      });
+    });
+  }
+
+  // counter statistik: angka berhitung naik saat terlihat (ease-out cubic)
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var el = e.target, to = parseInt(el.getAttribute('data-to'), 10) || 0,
+            suf = el.getAttribute('data-suffix') || '', t0 = null, dur = 1100;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur); p = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(to * p).toLocaleString('id-ID') + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .4 });
+    document.querySelectorAll('.am-count').forEach(function (el) { cio.observe(el); });
   }
   // tahun footer
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
