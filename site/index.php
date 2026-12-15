@@ -132,6 +132,18 @@ function view_home(): void {
     foreach ($steps as $i => $st) echo '<div class="step"><div class="s-badge">' . ($i + 1) . '</div><div class="s-ico">' . $st[0] . '</div><b>' . $st[1] . '</b><small>' . $st[2] . '</small></div>';
     echo '</div><div class="center" style="margin-top:30px"><a class="btn btn-gold" href="/konsultasi">Mulai Langkah 1 — Konsultasi Gratis →</a></div></div></section>';
 
+    /* TOOLKIT GRATIS */
+    echo '<section class="section alt"><div class="container">', section_head('Toolkit Gratis', 'Peralatan bisnis <em class="acc">tanpa biaya</em>', 'Gunakan langsung — semua berjalan di browser, tanpa daftar akun, hasilnya bisa dikirim ke WhatsApp.');
+    $tools = [
+        ['🗺️', 'AI Roadmap 12 Bulan', 'Peta jalan legalitas personal untuk usaha Anda', '/roadmap'],
+        ['🧮', 'Kalkulator Biaya', 'Estimasi legalitas tahun pertama + pajak', '/kalkulator'],
+        ['🤖', 'Cek Izin 60 Detik', 'Rekomendasi izin & KBLI yang cocok', '/cek-izin'],
+        ['📚', 'Database KBLI 2025', 'Cari kode usaha Anda dari ribuan kode', '/kbli'],
+    ];
+    echo '<div class="tool-grid">';
+    foreach ($tools as $t) echo '<a class="card link" href="' . e($t[3]) . '"><div class="ico">' . $t[0] . '</div><h3>' . $t[1] . '</h3><p>' . $t[2] . '</p></a>';
+    echo '</div></div></section>';
+
     if ($testi) {
         echo '<section class="section alt"><div class="container">', section_head('Testimoni', 'Kisah nyata <em class="acc">klien kami</em>');
         echo '<div class="grid g3">';

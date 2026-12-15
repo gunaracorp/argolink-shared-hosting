@@ -11,7 +11,9 @@ function argo_head(string $title, string $desc, string $canonical = ''): string 
         '<meta property="og:url" content="' . e($u) . '">' .
         '<link rel="icon" href="/assets/img/logo-icon.png">' .
         '<meta property="og:title" content="' . e($title) . '"><meta property="og:description" content="' . e($desc) . '">' .
-        '<meta property="og:type" content="website"><link rel="stylesheet" href="/assets/style.css">';
+        '<meta property="og:type" content="website"><meta property="og:site_name" content="Argolink">' .
+        '<meta property="og:image" content="' . e(SITE_URL . '/assets/img/hero-kaaba.png') . '"><meta name="twitter:card" content="summary_large_image">' .
+        '<link rel="stylesheet" href="/assets/style.css">';
 }
 function argo_nav(array $active = []): string {
     $menu = [
@@ -59,7 +61,7 @@ function argo_nav(array $active = []): string {
 function argo_footer(): string {
     $cols = [
         'Layanan Utama' => [['Perizinan PPIU', '/layanan/izin-usaha-ppiu-umrah'], ['Perizinan PIHK', '/layanan/sertifikasi-pihk'], ['Sertifikasi PPIU', '/layanan/sertifikasi-ppiu'], ['Sertifikasi Halal MUI', '/layanan/sertifikasi-halal-mui-produk-pangan-kecil-pp-bu-042'], ['Izin Edar BPOM', '/layanan/bpom'], ['Pendirian PT', '/layanan/jasa-pendirian-pt-lokal']],
-        'Database' => [['KBLI 2025', '/kbli'], ['Glosarium', '/glosarium'], ['Perbandingan Izin', '/bandingkan'], ['Wilayah Layanan', '/wilayah'], ['Daftar Biaya', '/biaya'], ['Alur & Panduan', '/panduan']],
+        'Database' => [['KBLI 2025', '/kbli'], ['Glosarium', '/glosarium'], ['Perbandingan Izin', '/bandingkan'], ['Wilayah Layanan', '/wilayah'], ['Daftar Biaya', '/biaya'], ['Roadmap 12 Bulan', '/roadmap']],
         'Perusahaan' => [['Tentang Kami', '/tentang'], ['Kontak', '/kontak'], ['Mitra', '/mitra'], ['Karier', '/lowongan-kerja'], ['Garansi', '/garansi'], ['Syarat & Ketentuan', '/syarat']],
     ];
     $h = '<footer class="site"><div class="container"><div class="cols">' .

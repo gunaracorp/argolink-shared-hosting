@@ -34,6 +34,13 @@ function special_page(string $path, array $seg): void {
         case '/tentang': tentang_page(); return;
         case '/kontak': kontak_page(); return;
         case '/sitemap.xml': sitemap_xml(); return;
+        case '/robots.txt':
+            /* FIX: router kini menguasai robots.txt juga — bila .htaccess/Nginx
+               tidak memetakan robots.txt → robots.php, SEO tidak pincang */
+            require_once __DIR__ . '/../robots.php';
+            return;
+        case '/llms.txt': llms_txt(); return;
+        case '/roadmap': roadmap_page(); return;
     }
     /* fallback generik: tabel pages (semua halaman statis hasil scrape) */
     $slug = trim($path, '/');
@@ -221,6 +228,145 @@ function kontak_page(): void {
         '<div class="full"><label for="kp2">Pesan</label><textarea id="kp2" name="pesan" rows="3"></textarea></div>' .
         '<div class="full"><button class="btn btn-primary">Kirim →</button></div></div></form></div></div></section>';
 }
+function llms_txt(): void {
+    /* llms.txt — ringkasan situs untuk agen AI (janji fitur README v3.2.0,
+       sebelumnya hilang saat pembersihan repo) */
+    header('Content-Type: text/plain; charset=utf-8');
+    $nSvc = data_count('services'); $nKbli = data_count('kbli');
+    echo '# Argolink — PT Arofah Global Sistem Link' . "\n\n";
+    echo '> Pusat akreditasi & sertifikasi PPIU PIHK Indonesia (PASTI): perizinan usaha, ' .
+        number_format($nSvc,0,',','.') . '+ layanan orderable, database ' . number_format($nKbli,0,',','.') .
+        ' kode KBLI 2025, kalkulator biaya & pajak, roadmap legalitas 12 bulan. Konsultasi gratis via WhatsApp ' .
+        CONTACT_PHONE . ' (respon cepat 24 jam).' . "\n\n";
+    echo '## Halaman utama' . "\n";
+    $pages = [
+        ['/', 'Beranda & layanan utama PPIU/PIHK'],
+        ['/layanan', 'Katalog semua layanan + pencarian instan'],
+        ['/kbli', 'Database KBLI 2025 lengkap per kode'],
+        ['/roadmap', 'AI Roadmap Perizinan 12 Bulan (generator interaktif, gratis)'],
+        ['/kalkulator', 'Kalkulator biaya legalitas tahun pertama'],
+        ['/kalkulator-pajak', 'Simulasi PPh 21 tarif progresif UU HPP'],
+        ['/cek-izin', 'Cek izin 60 detik + rekomendasi via WhatsApp'],
+        ['/biaya', 'Daftar biaya transparan semua layanan'],
+        ['/faq', 'FAQ perizinan & sertifikasi'],
+        ['/testimoni', 'Testimoni klien'],
+        ['/tentang', 'Profil PT Arofah Global Sistem Link'],
+        ['/kontak', 'Kontak & jam kerja'],
+    ];
+    foreach ($pages as $pg) echo '- [' . $pg[1] . '](' . SITE_URL . $pg[0] . ")\n";
+    echo "\n## Kebijakan\n";
+    echo '- Semua pengurusan lewat kanal resmi pemerintah (OSS-RBA, Kemenkum, BPOM, Kemenag, Halal MUI).' . "\n";
+    echo '- Garansi uang kembali bila izin gagal terbit. Detail: ' . SITE_URL . "/garansi\n";
+    echo "- Syarat & ketentuan: " . SITE_URL . "/syarat · Privasi: " . SITE_URL . "/kebijakan-privasi\n";
+}
+
+
+function roadmap_page(): void {
+    /* AI Roadmap Perizinan 12 Bulan — generator interaktif (client-side, tanpa
+       dependensi server) + konten SEO dari tabel pages tetap dirender di bawah.
+       JS ditulis via nowdoc agar bebas dari drama escaping PHP/JS. */
+    $p = data_one('pages', 'roadmap');
+    page_start('AI Roadmap Perizinan 12 Bulan — Gratis, Instan, Personal | Argolink',
+        'Susun roadmap legalitas usaha Anda 12 bulan: NIB, badan usaha, PPIU/PIHK, halal, pajak — instan, personal, gratis, langsung kirim ke WhatsApp.');
+    echo '<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><b>Roadmap 12 Bulan</b></div>' .
+        '<h1>AI Roadmap Perizinan <em class="acc">12 Bulan</em></h1>' .
+        '<p class="lead">Jawab 3 pertanyaan — generator menyusun peta jalan legalitas bisnis Anda bulan demi bulan: apa yang diurus, kapan, dan apa prioritasnya. Gratis, instan, tanpa daftar akun.</p></div></section>' .
+        '<section class="section"><div class="container"><div class="content-shell" style="max-width:860px">' .
+        '<form id="rm-form"><div class="f-grid">' .
+        '<div><label for="r1">Bidang usaha *</label><select id="r1" name="bidang">' .
+        '<option>Travel / Umrah-Haji</option><option>Kuliner / F&amp;B</option><option>Perdagangan / Retail</option>' .
+        '<option>Jasa / Konsultasi</option><option>Konstruksi / Properti</option><option>Manufaktur</option>' .
+        '<option>Kesehatan / Klinik</option><option>Pendidikan</option><option>Lainnya</option></select></div>' .
+        '<div><label for="r2">Status badan usaha saat ini *</label><select id="r2" name="badan">' .
+        '<option>Belum punya sama sekali</option><option>Perorangan (baru NIB)</option><option>Sudah CV</option><option>Sudah PT</option></select></div>' .
+        '<div class="full"><label for="r3">Target utama 12 bulan ke depan *</label><select id="r3" name="target">' .
+        '<option>Buka travel umrah resmi (PPIU)</option><option>Dapat izin haji khusus (PIHK)</option>' .
+        '<option>Perizinan &amp; sertifikasi usaha umum</option><option>Sertifikasi halal / BPOM produk</option>' .
+        '<option>Siap ekspor / kerja sama luar negeri</option></select></div>' .
+        '<div class="full"><button class="btn btn-gold" style="width:100%;justify-content:center">🗺️ Susun Roadmap Saya Sekarang →</button></div>' .
+        '</div></form><div id="rm-out" class="rm-out"></div>' .
+        '<script>' . str_replace('__WA__', CONTACT_WA, <<<'JS'
+(function () {
+  'use strict';
+  var f = document.getElementById('rm-form'), out = document.getElementById('rm-out');
+  if (!f || !out) return;
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f), bid = d.get('bidang'), bad = d.get('badan'), tgt = d.get('target');
+    var M = [], bln = 0;
+    function push(t, dsc, g) { M.push({ m: ++bln, t: t, d: dsc, g: g }); }
+
+    /* Fase 1 — fondasi sesuai status badan usaha */
+    if (bad === 'Belum punya sama sekali') {
+      push('NIB & KBLI via OSS-RBA', 'Daftar NIB online dengan KBLI yang tepat untuk bidang ' + bid.toLowerCase() + ' — fondasi semua perizinan berikutnya, selesai cepat.', 'Fondasi');
+    }
+    if (bad === 'Belum punya sama sekali' || bad === 'Perorangan (baru NIB)') {
+      push('Pendirian badan usaha (PT/CV sesuai kebutuhan)', 'PT/CV membuka akses izin khusus, tender, dan kemitraan resmi. Termasuk akta notaris & pengesahan.', 'Badan usaha');
+    }
+    if (bln === 0) {
+      push('Audit legalitas & kesiapan', 'Tim kami memetakan izin yang sudah Anda miliki, yang kedaluwarsa, dan yang belum ada — supaya roadmap ini presisi.', 'Audit');
+    }
+    push('NPWP badan & aturan pajak awal', 'Aktifkan NPWP badan usaha, atur skema PPh final/UMKM (PP 55/2022) dan kewajiban bulanan sejak awal.', 'Pajak');
+
+    /* Fase 2 — jalur khusus per target */
+    var umrah = tgt === 'Buka travel umrah resmi (PPIU)', haji = tgt === 'Dapat izin haji khusus (PIHK)';
+    if (umrah || haji) {
+      var kb = umrah ? '79121' : '79122';
+      push('Kesiapan izin Kemenag (KBLI ' + kb + ')', 'Kumpulkan syarat struktur organisasi, SOP operasional, bukti modal & sarana — kami pandu checklist-nya.', 'Kemenag');
+      push('Pengajuan izin ' + (umrah ? 'PPIU' : 'PIHK') + ' ke kanal resmi', 'Pengajuan terdokumentasi lengkap + pendampingan saat verifikasi & jawaban atas temuan.', 'Izin inti');
+      push('Pemenuhan temuan & terbit izin', 'Koreksi dokumen bila ada temuan, lalu terbit izin resmi. Kami pastikan tidak ada langkah menggantung.', 'Penyelesaian');
+    }
+    if (tgt === 'Sertifikasi halal / BPOM produk' || bid === 'Kuliner / F&B') {
+      push('Sertifikasi Halal produk/proses', 'Selenggarakan proses halal (THM), dokumen bahan & SJPH — wajib sebelum produk boleh diklaim halal.', 'Halal');
+    }
+    if (tgt === 'Sertifikasi halal / BPOM produk' || bid === 'Manufaktur') {
+      push('Izin edar BPOM / SNI produk', 'MD/CPOTB untuk pangan-obat, atau standar SNI yang relevan dengan produk Anda.', 'BPOM/SNI');
+    }
+    if (tgt === 'Siap ekspor / kerja sama luar negeri') {
+      push('Kepabeanan & API (API-U/API-P)', 'Aktifkan status impor-ekspor di OSS, pahami HS code produk, dan siapkan dokumen perdagangan.', 'Ekspor');
+    }
+    if (bid === 'Kesehatan / Klinik') {
+      push('Izin klinik / fasilitas kesehatan', 'Standar profesi, sarana & STR sesuai regulasi kesehatan terkini.', 'Kesehatan');
+    }
+    if (bid === 'Pendidikan') {
+      push('Izin lembaga & akreditasi', 'Izin operasional lembaga, lalu siapkan akreditasi BAN sesuai jenjang.', 'Pendidikan');
+    }
+
+    /* Fase 3 — kepatuhan & pertumbuhan sampai bulan 12 (pengisi bervariasi) */
+    var fills = [
+      ['Rapikan kewajiban pajak berjalan', 'Pastikan laporan bulanan (PPh, dan PPN bila PKP) tepat waktu — hindari denda yang menumpuk.', 'Pajak'],
+      ['Perlindungan merek (KIHK)', 'Daftarkan merek usaha Anda di DJKI — aset hukum yang sering dilupakan, padahal menentukan nilai bisnis.', 'Merek'],
+      ['Dokumen SDM & kontrak kerja', 'Kontrak kerja, BPJS ketenagakerjaan & kesehatan untuk karyawan inti agar operasional aman.', 'SDM'],
+      ['Asuransi usaha & mitigasi risiko', 'Kaji perlindungan aset, armada, dan operasional sesuai profil risiko bisnis Anda.', 'Risiko']
+    ];
+    while (bln < 10) {
+      var F = fills[(bln - 3) % fills.length];
+      push(F[0], F[1], F[2]);
+    }
+    push('Evaluasi roadmap & prioritas lanjutan', 'Bandingkan target vs realisasi — atur urutan 12 bulan berikutnya bersama konsultan.', 'Evaluasi');
+    push('Siap berkembang: kemitraan & pembiayaan', 'Dengan legalitas rapi, buka akses kemitraan BUMN/swasta, pembiayaan, dan tender.', 'Pertumbuhan');
+
+    var wa = 'Halo Argolink! Roadmap 12 bulan saya:\n• Bidang: ' + bid + '\n• Status badan: ' + bad + '\n• Target: ' + tgt + '\n\nTolong bantu rincikan langkahnya ya.';
+    var html = M.map(function (x) {
+      return '<div class="rm-month"><div class="rm-num">' + x.m + '</div><div><b>' + x.t + '</b><p>' + x.d + '</p><span class="rm-tag">' + x.g + '</span></div></div>';
+    }).join('');
+    html += '<div class="rm-summary">📋 Roadmap ini <b>indikatif & personal</b> dari jawaban Anda — rincian final menyesuaikan regulasi terkini & kondisi usaha. Konsultasi pasti: gratis 15 menit dengan konsultan senior.</div>';
+    html += '<div class="rm-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/__WA__?text=' + encodeURIComponent(wa) + '">💬 Kirim Roadmap ke WhatsApp →</a><button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>';
+    out.innerHTML = html;
+    out.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+JS) . '</script>' .
+        '</div></div></section>';
+    if ($p) {
+        echo '<section class="section alt"><div class="container"><div class="content-shell">' .
+            '<h2 style="margin-top:0">Panduan lengkap roadmap 12 bulan</h2>' . render_sections($p['sections']) .
+            '<div class="infobox">💬 <b>Mau roadmap ini ditinjau ahlinya?</b> <a target="_blank" rel="noopener" href="' . e(wa_link('Halo Argolink, saya sudah menyusun roadmap 12 bulan — mohon ditinjau.')) . '">Chat konsultan kami</a> — gratis 15 menit.</div>' .
+            '<div class="cross-links"><a class="btn btn-ghost" href="/kalkulator">Kalkulator Biaya</a><a class="btn btn-ghost" href="/cek-izin">Cek Izin 60 Detik</a><a class="btn btn-ghost" href="/kbli">Database KBLI</a><a class="btn btn-primary" href="/konsultasi">Konsultasi Gratis</a></div>' .
+            '</div></div></section>';
+    }
+}
+
 function sitemap_xml(): void {
     header('Content-Type: application/xml; charset=utf-8');
     /* FIX: '/syarat-ketentuan' dihapus dari daftar statis (slug aktual: 'syarat',
