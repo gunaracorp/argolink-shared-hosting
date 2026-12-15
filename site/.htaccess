@@ -1,55 +1,51 @@
 # ============================================================
-# Argolink — Apache config untuk shared hosting (cPanel)
+# ARGOLINK — Konfigurasi Apache untuk shared hosting
+# (cPanel / idwebhost / InfinityFree / 000webhost, dsb.)
+# Dihasilkan oleh scripts/build-static.mjs — jangan edit manual
+# di out/, edit sumbernya di scripts/static-hosting/.htaccess.
 # ============================================================
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
 Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # RewriteBase /   ← sesuaikan bila situs ada di subfolder, mis. RewriteBase /demo/
 
-  # robots.txt dinamis → robots.php (agar Sitemap otomatis pakai SITE_URL)
-  RewriteRule ^robots\.txt$ robots.php [L]
+  # --- API glue: form landing → PHP (tanpa database Node/PostgreSQL) ---
+  RewriteRule ^api/leads/?$ api/leads.php [L]
+  RewriteRule ^api/subscribe/?$ api/subscribe.php [L]
 
-  # /index.php → / (hindari konten duplikat). THE_REQUEST hanya cocok utk request
-  # asli browser — internal rewrite pretty-URL tidak ikut ter-redirect (tanpa loop).
-  RewriteCond %{THE_REQUEST} \s[^?]*index\.php [NC]
-  RewriteRule ^index\.php$ ./ [R=301,L]
+  # --- Pretty URL: /path → /path.html (output `next build` statis) ---
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 
-  # File/folder yang benar-benar ada dilayani langsung (css, js, gambar)
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  # --- Direktori dengan index.html di dalamnya ---
   RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
-
-  # Semua route ke router utama
-  RewriteRule ^ index.php [L]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*?)/?$ $1/index.html [L]
 </IfModule>
 
-# ---------- Keamanan ----------
-<IfModule mod_headers.c>
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
-
-# ---------- Kompresi ----------
+# --- Kompresi teks (hemat bandwidth hosting gratis) ---
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript \
+    application/javascript application/json image/svg+xml \
+    text/xml application/xml text/plain
 </IfModule>
 
-# ---------- Cache aset statis ----------
+# --- Cache: aset build Next.js hashed → cache agresif; HTML → selalu segar ---
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType image/png "access plus 30 days"
-  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/xml "access plus 1 day"
 </IfModule>
-
-# Optional: paksa HTTPS — hapus komentar bila SSL aktif
-# <IfModule mod_rewrite.c>
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
-
-ErrorDocument 404 /index.php

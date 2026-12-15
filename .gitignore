@@ -1,0 +1,23 @@
+# Argolink — shared hosting (PHP)
+# Jangan commit file lokal / build / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.orig
+.vscode/
+.idea/
+node_modules/
+vendor/
+# lingkungan dev (di server pakai site/includes/config.php yang sudah terisi)
+.env
+.env.*
+# data yang dibangun ulang lewat scripts/bundle_services.py
+site/data/services/
+# dump SQL mentah (cukup simpan argolink.sql.gz)
+site/database/*.sql
+# cache PHP & upload lokal
+*.cache
+site/upload/

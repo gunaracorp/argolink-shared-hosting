@@ -99,7 +99,25 @@ function data_all(string $t): array {
 }
 function data_one(string $t, string $slug): ?array {
     if ($t === 'services' && !$GLOBALS['ARGO_DB']) {
-        $f = dirname(__DIR__) . '/data/services/' . preg_replace('/[^a-z0-9\-]/', '', $slug) . '.json';
+        $clean = preg_replace('/[^a-z0-9\-]/', '', $slug);
+        /* Detail layanan dibaca dari shard gzip (data/services-shards/<ab>.jsonl.gz).
+           Satu shard = semua slug berawalan 2 huruf sama; dibaca & di-cache sesuai
+           permintaan — hemat memori dibanding memuat semua detail sekaligus.
+           Fallback: file per-slug lama (data/services/<slug>.json) bila ada. */
+        $shardName = preg_replace('/[^a-z0-9]/', '', substr($clean, 0, 2));
+        if ($shardName === '') $shardName = 'xx';
+        if (!isset($GLOBALS['ARGO_SVC_SHARD'][$shardName])) {
+            $GLOBALS['ARGO_SVC_SHARD'][$shardName] = [];
+            $f = dirname(__DIR__) . '/data/services-shards/' . $shardName . '.jsonl.gz';
+            if (is_file($f)) {
+                foreach (gzfile($f) as $ln) {
+                    $r = json_decode(trim($ln), true);
+                    if (is_array($r) && !empty($r['slug'])) $GLOBALS['ARGO_SVC_SHARD'][$shardName][$r['slug']] = $r;
+                }
+            }
+        }
+        if (isset($GLOBALS['ARGO_SVC_SHARD'][$shardName][$clean])) return $GLOBALS['ARGO_SVC_SHARD'][$shardName][$clean];
+        $f = dirname(__DIR__) . '/data/services/' . $clean . '.json'; /* fallback lama */
         if (is_file($f)) { $r = json_decode(file_get_contents($f), true); return is_array($r) ? $r : null; }
         return null;
     }

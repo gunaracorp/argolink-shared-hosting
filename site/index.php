@@ -40,47 +40,97 @@ function http404(string $msg = 'Halaman tidak ditemukan'): void {
 function view_home(): void {
     $nSvc = data_count('services'); $nKbli = data_count('kbli');
     $nPost = data_count('posts'); $nHubs = data_count('hubs');
-    /* FIX: slug unggulan disesuaikan dengan data aktual + query slim svc_featured() */
     $featured = svc_featured(['nib', 'jasa-pendirian-pt-lokal', 'jasa-pendirian-cv', 'bpom', 'sertifikasi-ppiu', 'sertifikasi-pihk', 'jasa-pendirian-pt-pma', 'sertifikasi-halal-mui-produk-pangan-kecil-pp-bu-042']);
     if (count($featured) < 4) $featured = array_slice(data_all('services'), 0, 8);
     $cats = array_slice(service_categories(), 0, 8);
     $testi = array_slice(data_all('testimonials'), 0, 3);
-    page_start('Argolink — Platform Perizinan Terlengkap Indonesia | PPIU & PIHK No. 1',
-        'PT Arofah Global Sistem Link: pusat perizinan, sertifikasi & akreditasi terlengkap — NIB, PT, Halal, BPOM, PPIU/PIHK. ' . number_format($nSvc,0,',','.') . '+ layanan, ' . number_format($nKbli,0,',','.') . ' kode KBLI 2025. Konsultasi gratis.');
-    echo '<section class="hero"><div class="container wrap">';
-    echo '<div><span class="eyebrow">PT Arofah Global Sistem Link · NIB 2503250053856 · KBLI 79121 &amp; 79122</span>' .
-        '<h1>The Most Complete &amp; <em class="acc">Trusted Licensing Hub</em> PPIU &amp; PIHK Certification — <em class="acc">No. 1 in Indonesia</em></h1>' .
-        '<p class="lead">Argolink — PT Arofah Global Sistem Link: pusat perizinan terlengkap Indonesia dan sertifikasi PPIU/PIHK terbaik. Dari NIB, PT, Halal, BPOM sampai perizinan travel umrah-haji — dikerjakan ahlinya, 100% legal, <b>garansi uang kembali</b>.</p>' .
-        '<ul class="checks"><li><span class="dot">✓</span> NIB 1 hari · PT 3 hari · tanpa antre di instansi</li><li><span class="dot">✓</span> Kanal resmi pemerintah — dokumen valid &amp; terverifikasi</li><li><span class="dot">✓</span> 100% garansi uang kembali bila izin gagal terbit</li></ul>' .
-        '<div class="trust"><div><b>4.9</b><small>rating rata-rata</small></div><div class="stars">★★★★★</div><div><b>880+</b><small>ulasan klien</small></div><div><b>3.899+</b><small>perizinan selesai</small></div></div>' .
-        '<div class="stats"><div><b>' . number_format($nSvc,0,',','.') . '+</b><span>layanan orderable</span></div><div><b>' . number_format($nKbli,0,',','.') . '</b><span>kode KBLI 2025</span></div><div><b>38</b><span>provinsi terjangkau</span></div><div><b>24/7</b><span>konsultan siaga</span></div></div></div>';
-    echo '<div class="form-card rv in"><h3>Konsultasi Gratis 15 Menit</h3><span class="free">Free</span>' .
-        '<p class="note">Tanpa biaya, tanpa komitmen — langsung dengan konsultan senior.</p>' .
-        '<form action="/konsultasi" method="get"><div class="f-grid">' .
-        '<div><label for="hfn">Nama Lengkap *</label><input id="hfn" name="nama" required placeholder="cth: Budi Santoso"></div>' .
-        '<div><label for="hfw">Nomor WhatsApp *</label><input id="hfw" name="wa" required placeholder="cth: 0812 3456 7890"></div>' .
-        '<div><label for="hfb">Jenis Usaha</label><select id="hfb" name="bidang"><option>Perdagangan & Retail</option><option>Kuliner & F&B</option><option>Travel & Umrah-Haji</option><option>Konstruksi & Properti</option><option>Manufaktur</option><option>Kesehatan & Klinik</option><option>Tambang & Energi</option><option>Lainnya</option></select></div>' .
-        '<div><label for="hfk">Kebutuhan</label><select id="hfk" name="kebutuhan"><option>Belum yakin / konsultasi dulu</option><option>NIB & KBLI</option><option>Pendirian badan usaha</option><option>Sertifikasi Halal/BPOM</option><option>PPIU/PIHK</option><option>Perpajakan</option></select></div>' .
-        '<div class="full"><label for="hfm">Ceritakan usaha Anda <small>(opsional)</small></label><textarea id="hfm" name="pesan" rows="3" placeholder="cth: Saya mau buka travel umroh di Bandung, sudah punya PT, belum punya izin…"></textarea></div>' .
-        '<div class="full"><button class="btn btn-primary" style="width:100%;justify-content:center">Daftar Konsultasi Gratis →</button></div>' .
-        '</div></form><p class="safe">🔒 Data Anda aman & tidak dibagikan ke pihak ketiga.</p></div>';
-    echo '</div></section>';
+    page_start('Argolink — Pusat Akreditasi & Sertifikasi PPIU PIHK Indonesia (PASTI)',
+        'PT Arofah Global Sistem Link: pusat lengkap & terpercaya untuk perizinan, akreditasi, dan sertifikasi PPIU/PIHK — NIB, PT, Halal, BPOM. ' . number_format($nSvc,0,',','.') . '+ layanan, konsultasi gratis, respon cepat 24 jam.');
 
-    echo '<section class="section"><div class="container">', section_head('Kategori Layanan', 'Pilih jalur perizinan <em class="acc">Anda</em>', 'Dari legalitas dasar sampai sertifikasi global — semua dikerjakan tim ahli dengan kanal resmi pemerintah.');
-    echo '<div class="grid g4">';
-    foreach ($cats as $c) echo '<a class="card link" href="/layanan?kategori=' . urlencode($c['name']) . '"><div class="ico">🏛️</div><h3>' . e($c['name']) . '</h3><p>' . number_format($c['n'],0,',','.') . ' layanan tersedia</p></a>';
+    /* HERO — komposisi hijau-emas sesuai desain brand */
+    echo '<section class="hero-v2"><div class="container">';
+    echo '<div class="hero-grid">';
+    echo '<div><span class="eyebrow">Argolink · PT Arofah Global Sistem Link</span>' .
+        '<h1>Pusat Lengkap &amp;<br><em class="acc">Terpercaya</em></h1>' .
+        '<div class="hero-sub">Perizinan • Akreditasi • Sertifikasi <b>PPIU &amp; PIHK</b></div>' .
+        '<p class="lead">Dari NIB, PT, Halal, sampai BPOM dan sertifikasi travel umrah-haji — dikerjakan ahlinya lewat kanal resmi pemerintah, 100% legal, <b>garansi uang kembali</b> bila izin gagal terbit.</p>' .
+        '<div class="hero-cta">' .
+        '<a class="btn btn-gold" href="/konsultasi"><span class="stack"><span class="big">📝 KONSULTASI GRATIS Sekarang!</span><small>Tanpa biaya · Tanpa komitmen</small></span></a>' .
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' . e(wa_link()) . '"><span class="stack"><span class="big">💬 Chat WhatsApp</span><small>Respon Cepat 24 Jam</small></span></a>' .
+        '</div><p class="cta-note">⭐ 4.9/5 dari 880+ ulasan · <b>3.899+</b> perizinan selesai · <b>' . number_format($nSvc,0,',','.') . '+</b> layanan orderable</p></div>';
+    echo '<div class="hero-media rv in">' .
+        '<img class="photo" src="/assets/img/hero-kaaba.png" alt="Ka\'bah Masjidil Haram — Argolink Pusat Sertifikasi PPIU &amp; PIHK" width="1344" height="768">' .
+        '<div class="flag"><span class="crown">👑</span>SOLUSI TERCEPAT<br>TERLENGKAP<br>TERJAMIN RESMI</div></div>';
+    echo '</div>';
+    /* badge laurel */
+    echo '<div class="laurel-wrap"><div class="laurel-badge rv in">' .
+        '<img class="laurel" src="/assets/img/laurel.svg" alt="" aria-hidden="true">' .
+        '<div class="lb-text"><div class="lb-top">PUSAT AKREDITASI DAN SERTIFIKASI</div><div class="lb-main">PPIU PIHK INDONESIA (PASTI)</div></div>' .
+        '<img class="laurel flip" src="/assets/img/laurel.svg" alt="" aria-hidden="true"></div></div>';
+    /* strip 5 keunggulan */
+    echo '<div class="feature-strip rv in">';
+    $feats = [
+        ['🛡️', 'Resmi &amp; Legal', 'NIB, PT, Halal, BPOM'],
+        ['⚡', 'Proses Cepat &amp; Efisien', '± 7–14 Hari'],
+        ['👥', 'Didampingi Tim Ahli', 'Berpengalaman'],
+        ['✅', 'Jaminan 100% Aman', '&amp; Sesuai Regulasi'],
+        ['🎧', 'Pendampingan Penuh', 'hingga Terbit'],
+    ];
+    foreach ($feats as $f) echo '<div class="fs-item"><div class="fs-ico">' . $f[0] . '</div><b>' . $f[1] . '</b><small>' . $f[2] . '</small></div>';
+    echo '</div></div></section>';
+
+    /* LAYANAN UTAMA — 4 kartu inti + promo */
+    echo '<section class="section"><div class="container">', section_head('Layanan Utama', 'Layanan Utama <em class="acc">Argolink (PASTI)</em>', 'Empat pintu utama legalitas bisnis ibadah — plus semua perizinan umum usaha di bawah satu atap.');
+    echo '<div class="svc-main">';
+    $svcMain = [
+        ['🕋', 'Perizinan PPIU', 'Penyelenggaraan Perjalanan Ibadah Umrah', 'Proses Cepat &amp; Pasti Terbit', '/layanan/izin-usaha-ppiu-umrah'],
+        ['🕌', 'Perizinan PIHK', 'Penyelenggaraan Ibadah Haji Khusus', 'Pendampingan Penuh &amp; Profesional', '/layanan/sertifikasi-pihk'],
+        ['🏅', 'Akreditasi', 'Standar &amp; Kepatuhan Kemnag RI', 'Sesuai Regulasi Terbaru 2026', '/layanan?kategori=' . rawurlencode('Sertifikasi & Mutu')],
+        ['📜', 'Sertifikasi', 'PPIU &amp; PIHK (Standar Nasional)', 'Legal, Diakui &amp; Terpercaya', '/layanan/sertifikasi-ppiu'],
+    ];
+    foreach ($svcMain as $s) echo '<a class="svc-card" href="' . e($s[4]) . '"><div class="ico">' . $s[0] . '</div><h3>' . $s[1] . '</h3><p>' . $s[2] . '</p><span class="tag">' . $s[3] . '</span></a>';
+    echo '<div class="promo-card"><div class="p-head"><small>📣</small>PROMO SPESIAL<br>HARI INI!</div><div class="p-body">' .
+        '<div class="p-ico">📢</div><div class="p-label">Diskon hingga</div><div class="p-big">20%*</div>' .
+        '<div class="p-foot">*Syarat &amp; Ketentuan Berlaku</div></div>' .
+        '<a class="btn btn-gold btn-sm" href="/konsultasi">Klaim Promo →</a></div>';
     echo '</div><div class="center" style="margin-top:26px"><a class="btn btn-ghost" href="/layanan">Lihat semua ' . number_format($nSvc,0,',','.') . '+ layanan →</a></div></div></section>';
 
-    echo '<section class="section alt"><div class="container">', section_head('Layanan Terpopuler', 'Paling banyak <em class="acc">diurus klien</em>');
+    echo '<section class="section alt"><div class="container">', section_head('Kategori Layanan', 'Pilih jalur perizinan <em class="acc">Anda</em>', 'Dari legalitas dasar sampai sertifikasi global — semua dikerjakan tim ahli dengan kanal resmi pemerintah.');
+    echo '<div class="grid g4">';
+    foreach ($cats as $c) echo '<a class="card link" href="/layanan?kategori=' . urlencode($c['name']) . '"><div class="ico">🏛️</div><h3>' . e($c['name']) . '</h3><p>' . number_format($c['n'],0,',','.') . ' layanan tersedia</p></a>';
+    echo '</div></div></section>';
+
+    echo '<section class="section"><div class="container">', section_head('Layanan Terpopuler', 'Paling banyak <em class="acc">diurus klien</em>');
     echo '<div class="grid g4">';
     foreach ($featured as $s) echo '<a class="card link" href="/layanan/' . e($s['slug']) . '"><div class="ico">📋</div><h3>' . e($s['title']) . '</h3><p>' . e(mb_substr($s['summary'] ?? '', 0, 110)) . '…</p><div class="meta"><span class="price">' . e($s['price_text'] ?: 'Konsultasi') . '</span><span>·</span><span>' . e($s['duration'] ?: 'cepat') . '</span></div></a>';
     echo '</div></div></section>';
 
-    echo '<section class="section"><div class="container">', section_head('Kenapa Argolink', 'Satu pintu, <em class="acc">semua terurus.</em>', number_format($nSvc,0,',','.') . '+ layanan orderable · database ' . number_format($nKbli + $nSvc + $nPost + $nHubs,0,',','.') . '+ halaman · tim konsultan siaga 24/7 memandu usaha Anda dari hulu ke hilir, di 38 provinsi dan 17 negara tujuan.');
-    $why = [['⚡','Proses Tercepat','NIB dalam 1 hari kerja, PT 3 hari — tanpa antre, tanpa turun ke instansi. Status diupdate via WhatsApp.'],['🛡️','100% Legal & Garansi','Semua lewat kanal resmi (OSS, Kemenkum, BPOM, Kemenag). Gagal terbit? Uang kembali.'],['📚','Database Terlengkap','KBLI 2025 penuh, biaya transparan per layanan, glosarium & panduan gratis untuk Anda.'],['🤝','Pendampingan Hulu-Hilir','Konsultasi awal, pembentukan, perizinan, sertifikasi, sampai kepatuhan bulanan — satu tim.']];
-    echo '<div class="grid g4">';
-    foreach ($why as $w) echo '<div class="card rv"><div class="ico">' . $w[0] . '</div><h3>' . $w[1] . '</h3><p>' . $w[2] . '</p></div>';
+    /* MENGAPA MEMILIH — strip hijau dengan shield emas */
+    echo '<section class="why-strip"><div class="container">';
+    echo '<div class="why-title"><div class="shield">👍</div><div><b>Mengapa Memilih<br>Argolink?</b><small>Bukan janji — rekam jejak.</small></div></div>';
+    $whyItems = [
+        ['👥', 'Tim Ahli &amp;', 'Berpengalaman'],
+        ['📈', 'Tingkat Keberhasilan', '100%'],
+        ['🤝', 'Jaringan Resmi', 'Kemnag &amp; Lembaga Terkait'],
+        ['📍', 'Layanan di', 'Seluruh Indonesia'],
+        ['✅', 'Aman, Transparan', '&amp; Terpercaya'],
+    ];
+    echo '<div class="why-items">';
+    foreach ($whyItems as $w) echo '<div class="why-item"><div class="wi-ico">' . $w[0] . '</div><div><b>' . $w[1] . '</b><small>' . $w[2] . '</small></div></div>';
     echo '</div></div></section>';
+
+    /* ALUR LAYANAN — 5 langkah */
+    echo '<section class="section"><div class="container">', section_head('Alur &amp; Proses', 'Alur Layanan <em class="acc">Mudah &amp; Cepat</em>', 'Lima langkah jelas dari konsultasi pertama sampai izin/sertifikat resmi di tangan Anda.');
+    $steps = [
+        ['🎧', 'Konsultasi', '&amp; Analisis Kebutuhan'],
+        ['📄', 'Persiapan', 'Dokumen'],
+        ['⚙️', 'Proses', 'Pengajuan'],
+        ['🔍', 'Verifikasi &amp;', 'Pendampingan'],
+        ['🏆', 'Terbit Izin /', 'Sertifikat'],
+    ];
+    echo '<div class="steps">';
+    foreach ($steps as $i => $st) echo '<div class="step"><div class="s-badge">' . ($i + 1) . '</div><div class="s-ico">' . $st[0] . '</div><b>' . $st[1] . '</b><small>' . $st[2] . '</small></div>';
+    echo '</div><div class="center" style="margin-top:30px"><a class="btn btn-gold" href="/konsultasi">Mulai Langkah 1 — Konsultasi Gratis →</a></div></div></section>';
 
     if ($testi) {
         echo '<section class="section alt"><div class="container">', section_head('Testimoni', 'Kisah nyata <em class="acc">klien kami</em>');
@@ -88,10 +138,13 @@ function view_home(): void {
         foreach ($testi as $t) echo '<div class="quote rv"><div class="stars">★★★★★</div><p>“' . e(mb_substr(strip_tags($t['quote'] ?? ''), 0, 220)) . '”</p><div class="who"><b>' . e($t['name'] ?? 'Klien Argolink') . '</b> · ' . e($t['source_page'] ?? '') . '</div></div>';
         echo '</div><div class="center" style="margin-top:26px"><a class="btn btn-ghost" href="/testimoni">Semua testimoni →</a></div></div></section>';
     }
-    echo '<section class="cta-banner"><div class="container"><span class="badge badge-gold">✦ PLATFORM PERIZINAN TERLENGKAP INDONESIA</span>' .
-        '<h2 style="margin-top:16px">Dari NIB sampai Sertifikasi Global —<br><em class="acc">satu pintu, semua terurus.</em></h2>' .
-        '<p class="sub">' . number_format($nSvc,0,',','.') . '+ layanan orderable · database ' . number_format($nKbli,0,',','.') . '+ kode KBLI · tim konsultan siaga 24/7 memandu usaha Anda dari hulu ke hilir, di 38 provinsi dan 17 negara tujuan.</p>' .
-        '<div class="row"><a class="btn btn-primary" href="/konsultasi">Konsultasi Gratis</a><a class="btn btn-ghost" href="/kbli">Jelajahi Database KBLI</a></div></div></section>';
+
+    /* BANNER PENUTUP — siluet masjid */
+    echo '<section class="cta-banner"><div class="container"><span class="badge badge-gold">✦ PPIU &amp; PIHK (PASTI) · RESPON CEPAT 24 JAM</span>' .
+        '<h2 style="margin-top:16px">Wujudkan Bisnis Umrah &amp; Haji Anda<br><em>Secara Legal, Cepat, dan Profesional<br>bersama Argolink (PASTI)</em></h2>' .
+        '<p class="sub">' . number_format($nSvc,0,',','.') . '+ layanan orderable · database ' . number_format($nKbli,0,',','.') . '+ kode KBLI 2025 · tim konsultan siaga 24/7 di ' . number_format($nHubs ?: 38,0,',','.') . '+ kota dan 17 negara tujuan.</p>' .
+        '<div class="row"><a class="btn btn-gold" href="/konsultasi">Konsultasi Gratis</a><a class="btn btn-wa" target="_blank" rel="noopener" href="' . e(wa_link()) . '">💬 Chat WhatsApp</a></div></div>' .
+        '<img class="mosque" src="/assets/img/mosque.svg" alt="" aria-hidden="true" loading="lazy"></section>';
 }
 
 /* ============ LAYANAN ============ */

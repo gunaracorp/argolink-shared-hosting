@@ -6,13 +6,30 @@ name: Deploy ke cPanel via FTP
 #   FTP_USERNAME → username FTP cPanel
 #   FTP_PASSWORD → password FTP
 #   FTP_PORT     → biasanya 21 (opsional bila beda)
+# Deploy hanya jalan setelah lint PHP lolos — file rusak tidak pernah sampai
+# ke hosting. Jalur utama tetap .cpanel.yml (Git™ Version Control cPanel).
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 jobs:
+  lint:
+    name: Lint PHP (php -l)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek sintaks semua file PHP di site/
+        run: |
+          ERR=0
+          while IFS= read -r -d '' f; do
+            php -l "$f" || ERR=1
+          done < <(find site -name '*.php' -print0)
+          exit $ERR
+
   ftp-deploy:
+    name: Upload site/ via FTP
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,9 +43,9 @@ jobs:
           port: ${{ secrets.FTP_PORT || 21 }}
           local-dir: ./site/
           server-dir: ./public_html/
-          # folder fallback JSON besar (±10.9 rb file) dilewat agar FTP cepat;
-          # situs produksi berjalan penuh dari MySQL. Hapus baris di bawah bila
-          # ingin fallback JSON ikut terunggah (deploy pertama bisa lama).
+          # shard gzip detail layanan (±3 MB, 101 file) + dump DB dilewat agar
+          # FTP cepat; situs produksi berjalan penuh dari MySQL. Shard hanya
+          # dipakai mode fallback JSON — deploy via .cpanel.yml tetap membawanya.
           exclude: |
-            **/data/services/**
+            **/data/services-shards/**
             **/database/**

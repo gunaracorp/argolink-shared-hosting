@@ -15,57 +15,51 @@ function argo_head(string $title, string $desc, string $canonical = ''): string 
 }
 function argo_nav(array $active = []): string {
     $menu = [
-        'Layanan' => [
-            ['Perizinan Usaha', 'NIB, KBLI, sertifikat standar, izin khusus', '/layanan'],
-            ['Badan Usaha', 'PT, CV, PMA, Yayasan, Koperasi', '/layanan'],
-            ['Sertifikasi', 'Halal, BPOM, SNI, ISO, akreditasi', '/layanan'],
-            ['Perpajakan', 'NPWP, Coretax, PKP, PPh 21', '/layanan'],
+        'Beranda' => [
+            ['Layanan Utama PPIU & PIHK', 'Perizinan, akreditasi, sertifikasi', '/layanan'],
+            ['Database KBLI 2025', 'Kode usaha lengkap + halaman detail', '/kbli'],
+            ['Alur & Proses', 'Langkah pengurusan dari awal sampai terbit', '/panduan'],
         ],
-        'Harga & Paket' => [
+        'Layanan' => [
+            ['Perizinan PPIU', 'Penyelenggaraan perjalanan ibadah umrah', '/layanan/izin-usaha-ppiu-umrah'],
+            ['Perizinan PIHK', 'Penyelenggaraan ibadah haji khusus', '/layanan/sertifikasi-pihk'],
+            ['Sertifikasi Halal & BPOM', 'Halal MUI, izin edar BPOM', '/layanan/bpom'],
+            ['Badan Usaha & NIB', 'PT, CV, PMA, NIB/OSS-RBA', '/layanan?kategori=' . rawurlencode('Pendirian Badan Usaha')],
+        ],
+        'Paket & Harga' => [
             ['Daftar Biaya', 'Daftar harga transparan semua layanan', '/biaya'],
             ['Paket Usaha', 'Bundling hemat dari NIB sampai operasional', '/paket-usaha'],
-            ['Kepatuhan Pro', 'Langganan kepatuhan bulanan', '/kepatuhan-pro'],
             ['Kalkulator', 'Hitung biaya & pajak usaha Anda', '/kalkulator'],
+            ['Kepatuhan Pro', 'Langganan kepatuhan bulanan', '/kepatuhan-pro'],
         ],
-        'Database' => [
-            ['KBLI 2025', '1.559 kode lengkap + halaman detail', '/kbli'],
-            ['Glosarium', 'Istilah perizinan dijelaskan singkat', '/glosarium'],
-            ['Perbandingan', 'X vs Y — pilih yang tepat', '/bandingkan'],
-            ['Wilayah', 'Layanan di 38 provinsi & kota', '/wilayah'],
-        ],
-        'Wawasan' => [
-            ['Blog', 'Panduan & analisis perizinan terbaru', '/blog'],
-            ['Panduan', 'Tutorial langkah-demi-langkah', '/panduan'],
-            ['Testimoni', 'Kisah nyata 1.247+ klien', '/testimoni'],
-            ['Kalender Kepatuhan', 'Deadline pajak & laporan bulanan', '/kalender-kepatuhan'],
-        ],
-        'Perusahaan' => [
-            ['Tentang Kami', 'PT Arofah Global Sistem Link', '/tentang'],
+        'Tentang Kami' => [
+            ['Profil Perusahaan', 'PT Arofah Global Sistem Link', '/tentang'],
+            ['Testimoni Klien', 'Kisah nyata 880+ ulasan, rating 4.9', '/testimoni'],
             ['Kontak', 'WhatsApp, telepon, email, jam kerja', '/kontak'],
-            ['Mitra', 'Program kemitraan & reseller', '/mitra'],
-            ['Karier', 'Lowongan terbuka', '/lowongan-kerja'],
+            ['Garansi', 'Jaminan uang kembali bila gagal terbit', '/garansi'],
         ],
     ];
-    $h = '<header class="site"><div class="topbar"><div class="container"><span>🏆 <b class="hl">PPIU &amp; PIHK No. 1</b> — pusat sertifikasi &amp; akreditasi Indonesia</span><span>📞 <a href="tel:' . e(str_replace(' ', '', CONTACT_PHONE)) . '">' . e(CONTACT_PHONE) . '</a> · ✉ <a href="mailto:' . CONTACT_EMAIL . '">' . e(CONTACT_EMAIL) . '</a></span></div></div>' .
+    $h = '<header class="site"><div class="topbar"><div class="container"><span>🏆 <b class="hl">PUSAT AKREDITASI &amp; SERTIFIKASI PPIU PIHK INDONESIA (PASTI)</b> — respon cepat 24 jam</span><span>📞 <a href="tel:' . e(str_replace(' ', '', CONTACT_PHONE)) . '">' . e(CONTACT_PHONE) . '</a> · ✉ <a href="mailto:' . CONTACT_EMAIL . '">' . e(CONTACT_EMAIL) . '</a></span></div></div>' .
         '<div class="container"><nav class="nav">' .
-        '<a class="brand" href="/"><img src="/assets/img/logo-icon.png" alt="Logo Argolink" width="42" height="42"><span><span class="name">Argo<i>link</i></span><small>' . e(SITE_TAGLINE) . '</small></span></a>' .
+        '<a class="brand" href="/"><img src="/assets/img/logo-icon.png" alt="Logo Argolink" width="46" height="46"><span><span class="name">Argo<i>link</i></span><small>PT Arofah Global Sistem Link</small></span></a>' .
         '<div class="menu" id="menu">';
     foreach ($menu as $m => $items) {
-        $h .= '<div><a href="' . e($items[0][2]) . '">' . e($m) . '</a><div class="drop">';
+        $first = $items[0][2];
+        $h .= '<div><a href="' . e($first) . '">' . e($m) . '</a><div class="drop">';
         foreach ($items as $it) $h .= '<a href="' . e($it[2]) . '">' . e($it[0]) . '<span>' . e($it[1]) . '</span></a>';
         $h .= '</div></div>';
     }
     $h .= '</div><div class="nav-cta">' .
-        '<a class="btn btn-ghost btn-sm" href="' . e(wa_link()) . '" target="_blank" rel="noopener">💬 WhatsApp</a>' .
-        '<a class="btn btn-primary btn-sm" href="/konsultasi">Konsultasi Gratis</a></div>' .
+        '<span class="lang">🌐 ID</span>' .
+        '<a class="btn btn-gold btn-sm" href="/kontak">📞 Hubungi Kami</a></div>' .
         '<button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>' .
         '</nav></div></header>';
     return $h;
 }
 function argo_footer(): string {
     $cols = [
-        'Layanan Populer' => [['Pendirian PT', '/layanan/pendirian-pt'], ['Pendirian CV', '/layanan/pendirian-cv'], ['NIB & OSS-RBA', '/layanan/nib-oss-rba'], ['Sertifikasi Halal', '/layanan/sertifikasi-halal'], ['Izin Edar BPOM', '/layanan/bpom'], ['PPIU Umroh', '/layanan/sertifikasi-ppiu']],
-        'Database' => [['KBLI 2025', '/kbli'], ['Glosarium', '/glosarium'], ['Perbandingan Izin', '/bandingkan'], ['Wilayah Layanan', '/wilayah'], ['Daftar Biaya', '/biaya']],
+        'Layanan Utama' => [['Perizinan PPIU', '/layanan/izin-usaha-ppiu-umrah'], ['Perizinan PIHK', '/layanan/sertifikasi-pihk'], ['Sertifikasi PPIU', '/layanan/sertifikasi-ppiu'], ['Sertifikasi Halal MUI', '/layanan/sertifikasi-halal-mui-produk-pangan-kecil-pp-bu-042'], ['Izin Edar BPOM', '/layanan/bpom'], ['Pendirian PT', '/layanan/jasa-pendirian-pt-lokal']],
+        'Database' => [['KBLI 2025', '/kbli'], ['Glosarium', '/glosarium'], ['Perbandingan Izin', '/bandingkan'], ['Wilayah Layanan', '/wilayah'], ['Daftar Biaya', '/biaya'], ['Alur & Panduan', '/panduan']],
         'Perusahaan' => [['Tentang Kami', '/tentang'], ['Kontak', '/kontak'], ['Mitra', '/mitra'], ['Karier', '/lowongan-kerja'], ['Garansi', '/garansi'], ['Syarat & Ketentuan', '/syarat']],
     ];
     $h = '<footer class="site"><div class="container"><div class="cols">' .
