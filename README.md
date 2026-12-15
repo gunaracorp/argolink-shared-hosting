@@ -2,16 +2,18 @@
 
 # 🛡️ ARGOLINK — Static Build untuk Shared Hosting
 
-**Build statis siap-unggah dari platform Argolink v3.2.0 "Shared Hosting Ready"**
+**Build statis siap-unggah dari platform Argolink v3.2.1 "Shared Hosting Ready"**
 Pusat Perizinan Terlengkap & Terpercaya · Sertifikasi PPIU & PIHK No. 1 di Indonesia
 
-[![Version](https://img.shields.io/badge/version-3.2.0-0E7A55?style=for-the-badge&labelColor=0A3D2E)](#-riwayat-versi)
+[![Version](https://img.shields.io/badge/version-3.2.1-0E7A55?style=for-the-badge&labelColor=0A3D2E)](#-riwayat-versi)
 [![Halaman](https://img.shields.io/badge/halaman_statis-±2.700-0E7A55?style=for-the-badge&labelColor=0A3D2E)](#-fitur-utama)
+[![PHP App](https://img.shields.io/badge/php_app_%2B_MySQL-FIXED_12_bug-0E7A55?style=for-the-badge&labelColor=0A3D2E)](#-dua-jalur-deploy)
 [![Output](https://img.shields.io/badge/output-HTML·CSS·JS·PHP-0E7A55?style=for-the-badge&labelColor=0A3D2E)](#-yang-bekerja-di-shared-hosting)
 [![Demo](https://img.shields.io/badge/🌐_demo_web-live-E8B942?style=for-the-badge&labelColor=0A3D2E)](#-demo-web)
 
 **[🌐 LIHAT DEMO WEB LIVE](https://gunaracorp.github.io/argolink-shared-hosting/)** ·
 **[📦 Cara Deploy 5 Menit](#-deploy-5-menit)** ·
+**[🛠️ Paket PHP+MySQL FIXED (12 bug)](#-dua-jalur-deploy--paket-phpmysql-fixed)** ·
 **[💰 Kebijakan Harga v3.2.0](#-kebijakan-harga-v320)**
 
 <br>
@@ -29,19 +31,20 @@ Pusat Perizinan Terlengkap & Terpercaya · Sertifikasi PPIU & PIHK No. 1 di Indo
 ## 📑 Daftar Isi
 
 1. [Tentang Proyek Ini](#-tentang-proyek-ini)
-2. [Demo Web](#-demo-web)
-3. [Fitur Utama](#-fitur-utama)
-4. [Yang Bekerja di Shared Hosting](#-yang-bekerja-di-shared-hosting)
-5. [Deploy 5 Menit](#-deploy-5-menit)
-6. [Struktur Repositori](#-struktur-repositori)
-7. [Arsitektur](#-arsitektur)
-8. [Kebijakan Harga v3.2.0](#-kebijakan-harga-v320)
-9. [Rebuild dari Kode Sumber](#️-rebuild-dari-kode-sumber)
-10. [SEO & AI Discoverability](#-seo--ai-discoverability)
-11. [Memastikan Situs Berjalan Baik (QA)](#-memastikan-situs-berjalan-baik-qa)
-12. [Troubleshooting & FAQ](#-troubleshooting--faq)
-13. [Riwayat Versi](#-riwayat-versi)
-14. [Kredit & Kontak](#-kredit--kontak)
+2. [Dua Jalur Deploy & Paket PHP+MySQL FIXED](#-dua-jalur-deploy--paket-phpmysql-fixed)
+3. [Demo Web](#-demo-web)
+4. [Fitur Utama](#-fitur-utama)
+5. [Yang Bekerja di Shared Hosting](#-yang-bekerja-di-shared-hosting)
+6. [Deploy 5 Menit](#-deploy-5-menit)
+7. [Struktur Repositori](#-struktur-repositori)
+8. [Arsitektur](#-arsitektur)
+9. [Kebijakan Harga v3.2.0](#-kebijakan-harga-v320)
+10. [Rebuild dari Kode Sumber](#️-rebuild-dari-kode-sumber)
+11. [SEO & AI Discoverability](#-seo--ai-discoverability)
+12. [Memastikan Situs Berjalan Baik (QA)](#-memastikan-situs-berjalan-baik-qa)
+13. [Troubleshooting & FAQ](#-troubleshooting--faq)
+14. [Riwayat Versi](#-riwayat-versi)
+15. [Kredit & Kontak](#-kredit--kontak)
 
 ---
 
@@ -60,6 +63,26 @@ Repo ini berisi **hasil build statis** (HTML + CSS + JS + PHP glue) dari platfor
 | Instansi yang diproses | OSS-RBA, Kemenkumham, DJP, BPJPH, BPOM, Kemenag, ESDM, LPJK + 12 lainnya |
 
 > 💡 **Kenapa build statis?** Karena 90% nilai bisnis (katalog, harga, panduan, SEO, form lead) tidak butuh server dinamis. Shared hosting Rp15rb/bulan sudah lebih dari cukup — sementara fitur transaksional penuh tetap tersedia lewat deploy VPS dari [`nextjs-source/`](nextjs-source).
+
+---
+
+## 🚚 Dua Jalur Deploy & Paket PHP+MySQL FIXED
+
+Repo ini menyediakan **dua varian deploy** untuk kebutuhan berbeda. Pilih satu — keduanya jalan di shared hosting cPanel biasa tanpa Node.js/VPS:
+
+| | **Jalur A — Build Statis (root repo)** | **Jalur B — Aplikasi PHP+MySQL (`site/`)** |
+| --- | --- | --- |
+| Isi | ±2.700 halaman HTML ter-prerender + form PHP (CSV) | **Aplikasi PHP penuh**: router tunggal + MySQL, ±10.916 layanan, 1.559 KBLI, blog, glosarium, wilayah, dll. |
+| Database | ❌ tidak perlu | ✅ MySQL 11 tabel (`database/argolink.sql.gz`, import via phpMyAdmin) |
+| Instalasi | Upload → jalan (±5 menit) | Buat DB → import SQL → upload → edit `config.php` (±15 menit) |
+| Katalog terbesar | 500 layanan inti + katalog v2/v3 (prerender) | **Seluruh 10.916 layanan** + pencarian server-side |
+| Mode pengaman | — | **Fallback JSON**: MySQL mati → situs tetap jalan penuh dari `data/*.json` |
+| Cocok untuk | Hosting sangat kecil / kuota 1 GB | Situs utama perusahaan dengan katalog penuh |
+| Dokumen | bagian ini | [`site/PANDUAN-INSTALL.md`](site/PANDUAN-INSTALL.md) · [`site/CATATAN-FIX.md`](site/CATATAN-FIX.md) |
+
+> 🛠️ **v3.2.1 "PHP App FIXED & Hardened"** — aplikasi `site/` telah melalui audit menyeluruh: **12 bug asli diperbaiki** (halaman 404 dobel yang tersembunyi, pencarian mati, kalkulator PPh 21 salah PTKP, seksi KBLI kosong, konsumsi memori berlebih penyebab 500 di hosting kecil, dan lainnya) plus **data database diperbaiki** (seksi A–U untuk 1.559 kode KBLI 2025). Semua diverifikasi otomatis: `php -l` + smoke test **43 rute** (0 error) + sitemap 13.405 URL. Rincian lengkap: [`site/CATATAN-FIX.md`](site/CATATAN-FIX.md) · log kerja: [`nextjs-source/WORKLOG.md`](nextjs-source/WORKLOG.md).
+
+**Deploy Jalur B ringkas:** (1) buat database + user di cPanel → MySQL® Databases; (2) import `site/database/argolink.sql.gz` via phpMyAdmin; (3) upload isi `site/` ke `public_html` (atau pakai zip cPanel-ready bila tersedia); (4) isi `DB_NAME`/`DB_USER`/`DB_PASS` di `site/includes/config.php`; (5) aktifkan AutoSSL. Panduan bergambar langkah-demi-langkah: [`site/PANDUAN-INSTALL.md`](site/PANDUAN-INSTALL.md).
 
 ---
 
@@ -175,9 +198,18 @@ argolink-shared-hosting/
 │   └── assets/                         # style.css · app.js · screenshot README
 ├── sitemap.xml + sitemap/*.xml         # sitemap statis (index + 16 seksi)
 ├── feed.xml · robots.txt · manifest.json · llms.txt · llms-full.txt
+├── site/                               # 🛠️ APLIKASI PHP+MySQL (Jalur B, FIXED v3.2.1)
+│   ├── index.php                       # router utama (semua URL)
+│   ├── includes/                       # config (edit DB di sini) · db · views · layout · helpers
+│   ├── assets/                         # CSS · JS · font lokal · logo
+│   ├── data/                           # fallback JSON lengkap (situs jalan tanpa MySQL)
+│   ├── database/argolink.sql(.gz)      # 11 tabel — import via phpMyAdmin
+│   ├── robots.php · .htaccess          # SEO + pretty URL + keamanan
+│   ├── PANDUAN-INSTALL.md              # panduan instalasi cPanel langkah-demi-langkah
+│   └── CATATAN-FIX.md                  # dokumentasi 12 perbaikan bug v3.2.1
 └── nextjs-source/                      # 💻 KODE SUMBER LENGKAP Next.js 16 + TS
     ├── scripts/build-static.mjs        # pipeline build statis
-    ├── WORKLOG.md                      # log versi & keputusan (v3.1.0 → v3.2.0)
+    ├── WORKLOG.md                      # log versi & keputusan (v3.0.0 → v3.2.1)
     └── …                               # app router, komponen, data layanan
 ```
 
@@ -308,6 +340,7 @@ GitHub Pages murni statis — PHP tidak dieksekusi di sana. Itu memang batas dem
 
 | Versi | Tanggal | Ringkasan |
 | --- | --- | --- |
+| **v3.2.1** | 2026-12-15 | **Aplikasi `site/` (PHP+MySQL) FIXED & hardened**: 12 bug asli diperbaiki (halaman 404 dobel di semua halaman spesial/statis, pencarian `/layanan` mati, PPh 21 PTKP kawin salah, seksi KBLI kosong di SQL+JSON, memori berlebih ±95% dihemat, `/syarat-ketentuan` 404, canonical, `DB_FALLBACK_JSON`, robots.txt, urutan FAQ, polyfill mbstring, pengerasan) + verifikasi otomatis 43 rute · PANDUAN-INSTALL diperbarui · CATATAN-FIX baru |
 | **v3.2.0** | 2026-11-30 | Harga jasa +50% seragam; kebijakan "biaya negara tidak naik"; sinkron penuh katalog, v2/v3, JSON-LD & llms.txt; **+ demo web GitHub Pages (`docs/`) & penulisan ulang README** |
 | v3.1.0 | — | Katalog Premium v2 `PP-XXX` + Pro v3 `PP3-XXX`, 200 halaman wilayah, pipeline `BUILD_SLUG_LIMIT` |
 

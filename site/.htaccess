@@ -7,6 +7,14 @@ Options -Indexes
   RewriteEngine On
   # RewriteBase /   ← sesuaikan bila situs ada di subfolder, mis. RewriteBase /demo/
 
+  # robots.txt dinamis → robots.php (agar Sitemap otomatis pakai SITE_URL)
+  RewriteRule ^robots\.txt$ robots.php [L]
+
+  # /index.php → / (hindari konten duplikat). THE_REQUEST hanya cocok utk request
+  # asli browser — internal rewrite pretty-URL tidak ikut ter-redirect (tanpa loop).
+  RewriteCond %{THE_REQUEST} \s[^?]*index\.php [NC]
+  RewriteRule ^index\.php$ ./ [R=301,L]
+
   # File/folder yang benar-benar ada dilayani langsung (css, js, gambar)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

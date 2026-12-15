@@ -21,7 +21,7 @@ define('DB_FALLBACK_JSON', true);      // true = pakai data/*.json bila MySQL ga
 /* ---------- IDENTITAS SITUS ---------- */
 define('SITE_NAME', 'Argolink');
 define('SITE_TAGLINE', 'Licensing, Certification & PPIU/PIHK Accreditation');
-define('SITE_URL', 'https://argolink.web.id');       // tanpa slash di akhir
+define('SITE_URL', 'https://argolink.web.id');       // ← ganti: domain Anda (tanpa slash di akhir). Dipakai utk canonical, sitemap & robots.txt
 define('CONTACT_PHONE', '+62 812-2234-5856');
 define('CONTACT_WA', '6281222345856');                // format internasional tanpa +
 define('CONTACT_EMAIL', 'halo@argolink.com');

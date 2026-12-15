@@ -81,7 +81,9 @@
   var svcGrid = document.getElementById('svc-grid');
   if (svcData && svcGrid) {
     var S = JSON.parse(svcData.textContent);
-    var sq = document.getElementById('sq'), sCount = document.getElementById('svc-count');
+    // FIX: id elemen sebelumnya 'sq' tapi di halaman dirender sebagai 'svc-q'
+    // — akibatnya pencarian instan /layanan mati + error JS menghentikan skrip berikutnya.
+    var sq = document.getElementById('svc-q'), sCount = document.getElementById('svc-count');
     var sqv = (new URLSearchParams(location.search)).get('q') || '';
     sq.value = sqv;
     function esc2(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -137,7 +139,9 @@
       var bj = Math.min(bruto * 0.05, 6000000);                 // biaya jabatan 5%, maks 6 jt/th
       var neto = bruto - bj;
       var ptkp = 54000000;                                      // TK/0
-      if (status[0] === 'K') ptkp += 54000000;                  // kawin
+      // FIX: sebelumnya += 54000000 (salah) — status kawin hanya menambah 4,5 jt
+      // (K/0 = 58,5 jt; K/3 = 72 jt). Angka lama membuat pajak K/* jauh terlalu kecil.
+      if (status[0] === 'K') ptkp += 4500000;                   // kawin +4,5 jt
       var tang = Math.min(parseInt(status[1]) || 0, 3);
       ptkp += tang * 4500000;
       var pk = Math.max(0, neto - ptkp), sisa = pk, pajak = 0;

@@ -1,8 +1,9 @@
 <?php
-/* dev server bawaan PHP (php -S): layani file statis langsung */
+/* dev server bawaan PHP (php -S): layani file statis langsung
+   (guard $f !== __FILE__ mencegah double-include saat /index.php diminta langsung) */
 if (PHP_SAPI === 'cli-server') {
     $f = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    if (is_file($f)) return false;
+    if (is_file($f) && $f !== __FILE__) return false;
 }
 /* ============================================================
    ARGOLINK — Router utama (shared hosting, PHP 7.4+)
@@ -39,7 +40,8 @@ function http404(string $msg = 'Halaman tidak ditemukan'): void {
 function view_home(): void {
     $nSvc = data_count('services'); $nKbli = data_count('kbli');
     $nPost = data_count('posts'); $nHubs = data_count('hubs');
-    $featured = array_slice(array_filter(data_all('services'), fn($s) => in_array($s['slug'] ?? '', ['pendirian-pt','nib','pendirian-cv','sertifikasi-halal','bpom','sertifikasi-ppiu','pma','sertifikasi-pihk'], true)), 0, 8);
+    /* FIX: slug unggulan disesuaikan dengan data aktual + query slim svc_featured() */
+    $featured = svc_featured(['nib', 'jasa-pendirian-pt-lokal', 'jasa-pendirian-cv', 'bpom', 'sertifikasi-ppiu', 'sertifikasi-pihk', 'jasa-pendirian-pt-pma', 'sertifikasi-halal-mui-produk-pangan-kecil-pp-bu-042']);
     if (count($featured) < 4) $featured = array_slice(data_all('services'), 0, 8);
     $cats = array_slice(service_categories(), 0, 8);
     $testi = array_slice(data_all('testimonials'), 0, 3);
@@ -118,7 +120,7 @@ function view_services(): void {
     foreach ($list as $s) echo '<a class="kbli-card" href="/layanan/' . e($s['slug']) . '"><span class="kode">' . e($s['category'] ?: 'Layanan') . '</span><b>' . e($s['title']) . '</b><span>' . ($s['price_text'] ? e($s['price_text']) : 'Harga via konsultasi') . ' · ' . e($s['duration'] ?: 'estimasi cepat') . '</span></a>';
     echo '</div>';
     $svcJson = array_map(fn($s) => ['slug' => $s['slug'], 't' => $s['title'], 'c' => $s['category'] ?: 'Layanan', 'p' => $s['price_text'], 'w' => $s['duration'], 'd' => mb_substr($s['summary'] ?? '', 0, 140)], array_slice($all, 0, 4000));
-    echo '<script id="svc-data" type="application/json">' . json_encode($svcJson, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>';
+    echo '<script id="svc-data" type="application/json">' . json_encode($svcJson, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>';
     echo '<noscript><p class="infobox amber">Pencarian instan butuh JavaScript — daftar di atas tetap bisa diklik.</p></noscript>';
     echo '</div></section>';
 }
@@ -126,7 +128,7 @@ function view_service(string $slug): void {
     $s = data_one('services', $slug);
     if (!$s) http404('Layanan tidak tersedia.');
     $cats = service_categories();
-    $related = array_slice(array_values(array_filter(data_all('services'), fn($r) => ($r['category'] ?? '') === ($s['category'] ?? '') && $r['slug'] !== $slug)), 0, 8);
+    $related = svc_related(($s['category'] ?? '') ?: 'Layanan', $slug, 8);
     page_start($s['title'] . ' — Biaya, Syarat & Proses | Argolink', mb_substr($s['summary'] ?? $s['meta_desc'] ?? '', 0, 155));
     echo '<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><a href="/layanan">Layanan</a><span class="sep">/</span><b>' . e($s['title']) . '</b></div>' .
         '<h1>' . e($s['title']) . '</h1>' .
@@ -151,8 +153,9 @@ function view_service(string $slug): void {
     $faqs = json_dec_field($s['faqs']);
     if ($faqs) { echo '<h2>Pertanyaan yang Sering Diajukan</h2>'; echo faq_details($s['faqs']); }
     echo '</div>';
+    /* FIX: sebelumnya label "Kode lain" (salah) — ini halaman layanan, bukan KBLI */
     if ($related) {
-        echo '<div style="margin-top:30px"><h3 style="margin-bottom:16px">Kode lain di kategori ' . e($s['category'] ?: 'Layanan') . '</h3><div class="chips">';
+        echo '<div style="margin-top:30px"><h3 style="margin-bottom:16px">Layanan lain di kategori ' . e($s['category'] ?: 'Layanan') . '</h3><div class="chips">';
         foreach ($related as $r) echo '<a class="chip-btn" href="/layanan/' . e($r['slug']) . '">' . e(mb_substr($r['title'], 0, 46)) . '</a>';
         echo '</div></div>';
     }
@@ -181,14 +184,14 @@ function view_kbli(): void {
     echo '</div><div class="center" style="margin-top:26px"><button class="btn btn-ghost" id="more" style="display:none">Tampilkan lebih banyak ↓</button></div>' .
         '<div class="empty-state" id="empty" style="display:none"><b>Kode tidak ditemukan</b>Coba kata kunci lain — atau konsultasi gratis, tim kami bantu cari kode KBLI 2025 yang tepat untuk bisnis Anda.</div>' .
         '<div class="cross-links" style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap"><a class="btn btn-ghost" href="/kalkulator">Hitung Biaya Usaha →</a><a class="btn btn-primary" href="/konsultasi">Tanya Kode KBLI yang Tepat</a></div>';
-    echo '<script id="kbli-data" type="application/json">' . json_encode(['s' => array_keys($secs), 'k' => $slim], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>';
+    echo '<script id="kbli-data" type="application/json">' . json_encode(['s' => array_keys($secs), 'k' => $slim], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>';
     echo '</div></section>';
 }
 function view_kbli_detail(string $slug): void {
     $r = kbli_one($slug);
     if (!$r) http404('Kode KBLI tidak ditemukan.');
     [$prev, $next] = kbli_neighbors($r['kode']);
-    $sibs = array_slice(array_values(array_filter(data_all('kbli'), fn($x) => ($x['section'] ?? '') === ($r['section'] ?? '') && $x['kode'] !== $r['kode'])), 0, 8);
+    $sibs = kbli_sibs((string)($r['section'] ?? ''), (string)$r['kode'], 8);
     page_start('KBLI ' . $r['kode'] . ' — ' . $r['judul'] . ' | KBLI 2025 Argolink',
         'KBLI ' . $r['kode'] . ' (' . $r['judul'] . '): klasifikasi, deskripsi mencakup & tidak termasuk, dan layanan pendampingan pengurusannya.');
     echo '<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><a href="/kbli">KBLI 2025</a><span class="sep">/</span><b>' . e($r['kode']) . '</b></div>' .
@@ -316,5 +319,10 @@ if (count($segments) >= 2) {
     }
 }
 /* halaman statis & spesial */
+/* FIX KRITIS: sebelumnya tanpa exit — special_page() hanya 'return', sehingga router
+   lanjut ke http404() dan MENEMPEL halaman 404 + DOCTYPE + nav + footer ganda di
+   akhir SETIAP halaman spesial/statis (kalkulator, faq, tentang, pages, dll.).
+   Bila special_page selesai normal, halaman sudah selesai dirender → exit. */
 special_page($path, $segments);
+exit;
 http404();

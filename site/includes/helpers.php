@@ -1,5 +1,27 @@
 <?php
 /* Helper kecil: escape, WhatsApp, format, dsb */
+
+/* FIX: polyfill mbstring — sebagian hosting minimal mematikan ekstensi mb_*;
+   tanpa ini setiap halaman yang memakai mb_substr/matang error fatal */
+if (!function_exists('mb_substr')) {
+    function mb_substr($s, $start, $len = null, $enc = null) {
+        $s = (string)$s;
+        if (function_exists('iconv_substr')) {
+            $r = iconv_substr($s, $start, $len === null ? iconv_strlen($s, 'UTF-8') : $len, 'UTF-8');
+            return $r === false ? substr($s, $start, $len) : $r;
+        }
+        return $len === null ? substr($s, $start) : substr($s, $start, $len);
+    }
+}
+if (!function_exists('mb_strlen')) {
+    function mb_strlen($s, $enc = null) {
+        return function_exists('iconv_strlen') ? (iconv_strlen((string)$s, 'UTF-8') ?: strlen((string)$s)) : strlen((string)$s);
+    }
+}
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower($s, $enc = null) { return strtolower((string)$s); }
+}
+
 function e(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function wa_link(string $text = ''): string {
     $t = rawurlencode($text ?: 'Halo Argolink, saya ingin konsultasi perizinan usaha.');

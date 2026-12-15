@@ -7,6 +7,78 @@
 
 ---
 
+## v3.2.1 — "PHP App FIXED & Hardened" · 2026-12-15 · Task `T-HOSTING-PHP-FIX-1`
+
+**Tujuan:** audit menyeluruh + perbaikan seluruh bug pada aplikasi PHP+MySQL
+(`site/`) — varian deploy kedua selain build statis root — sampai aman untuk
+shared hosting cPanel, termasuk memperbaiki data database dan dokumentasi
+instalasinya.
+
+### Audit & temuan (semua diverifikasi, bukan spekulasi)
+
+- Smoke test **43 rute** (semua tipe halaman + error page) memakai PHP 8.3 CLI
+  + `php -S` mode router: HTTP status, jumlah DOCTYPE/footer, pesan error PHP
+  diperiksa otomatis.
+- `php -l` lulus untuk seluruh file PHP (`site/` + `api/`).
+- SQL diaudit programatik: skema 11 tabel, escape, duplikat slug, ukuran
+  statement (maks ±360 KB — aman `max_allowed_packet`), ENGINE/collation.
+
+### Bug asli yang diperbaiki (12) — rincian teknis: [`site/CATATAN-FIX.md`](site/CATATAN-FIX.md)
+
+1. **Fatal & tersembunyi:** `special_page()` hanya `return` → router lanjut ke
+   `http404()` → **DOCTYPE + nav + halaman 404 + footer dobel menempel di akhir
+   SEMUA halaman spesial/statis** (`/kalkulator`, `/faq`, `/tentang`, semua
+   halaman `pages`) + warning `http_response_code()`. Fix: `exit` setelah render.
+2. `assets/app.js` mencari `id="sq"` vs halaman merender `svc-q` → pencarian
+   instan `/layanan` mati + TypeError menghentikan skrip. Fix: samakan ID.
+3. Kalkulator PPh 21 menambah PTKP kawin **Rp54 jt** (seharusnya Rp4,5 jt;
+   K/0 = 58,5 jt) → pajak pegawai kawin jauh terlalu kecil. Fix di `app.js`.
+4. **Kolom `section` tabel `kbli` kosong untuk seluruh 1.559 kode** (SQL &
+   JSON) → filter sektor + badge rusak. Fix: isi peta golongan→seksi A–U
+   (struktur ISIC/KBLI 2025; distribusi C=464, G=199, dst.) di SQL + `kbli.json`.
+5. **Memori meledak di shared hosting:** data layer memuat seluruh tabel
+   `services` (±10.916 baris MEDIUMTEXT) berulang per request; sitemap memuat
+   SEMUA tabel penuh. Fix: cache per-request, query slim, `WHERE/LIMIT`,
+   `GROUP BY`, sitemap `SELECT slug` saja — memori turun ±95%.
+6. `/syarat-ketentuan` selalu 404 (slug aktual `syarat`) → footer ditautkan ke
+   `/syarat`, alias lama 301, sitemap pakai slug aktual.
+7. Canonical memuat query string → duplikasi di Google; fix: path saja + `og:url`.
+8. `DB_FALLBACK_JSON = false` diabaikan (kode no-op) → kini dihormati.
+9. Tidak ada `robots.txt` untuk app PHP → `robots.php` dinamis + rule `.htaccess`.
+10. `faqs` tanpa urutan → `ORDER BY sort ASC, id ASC`.
+11. Polyfill `mb_substr/mb_strlen/mb_strtolower` untuk hosting tanpa mbstring.
+12. Pengerasan: encoding JSON blok `<script>`, redirect `/index.php` (301
+    aman-subfolder), label "Kode lain"→"Layanan lain", slug unggulan beranda
+    yang 4/8-nya tidak ada di data, guard double-include `cli-server`.
+
+**Koreksi diri (transparan):** dua temuan awal **bukan** bug kode asli dan
+ditarik dari daftar — (a) fallback JSON `posts.json`/`pages.json` ternyata
+sudah ada & benar sejak repo (analisis awal keliru karena daftar file
+terpotong); (b) `robots.php` adalah file baru paket ini, bug kecilnya ketemu
+di log uji lalu diperbaiki.
+
+### File berubah
+
+- PHP: `site/index.php`, `includes/{db,views,layout,helpers,config}.php`
+- JS/HTML: `site/assets/app.js`, `site/.htaccess`, **baru** `site/robots.php`
+- Data: `site/data/kbli.json` (section), `site/database/argolink.sql(.gz)`
+- Docs: **baru** `site/CATATAN-FIX.md`, `site/PANDUAN-INSTALL.md` diperbarui
+- README.md → v3.2.1 (badge, bagian dua jalur deploy, riwayat versi)
+
+### Verifikasi
+
+- ✅ 43 rute smoke test: semua 200 (atau 404/301 yang diharapkan), 0 warning,
+  0 fatal, tepat 1 DOCTYPE + 1 footer per halaman
+- ✅ `sitemap.xml` = 13.405 URL (semua `< 50.000` batas Google), ±1,1 MB
+- ✅ `robots.txt` dinamis berisi `Sitemap:` dari `SITE_URL`
+- ✅ Sesi KBLI A–U terisi di SQL & `kbli.json` (chip filter + badge berfungsi)
+- ✅ Mode fallback JSON penuh: seluruh tipe halaman terbuka tanpa MySQL
+- ✅ PPh 21: TK/0 & K/0 dikalkulasi ulang manual = cocok
+- ✅ Import SQL: 11 tabel; per-INSERT ≤ ±360 KB; tanpa DEFINER/trigger;
+  InnoDB + `utf8mb4_unicode_ci` (MySQL 5.7+/MariaDB 10.3+)
+
+---
+
 ## v3.2.0 — "Shared Hosting Ready" · 2026-11-30 · Task `T-HOSTING-STATIS-1`
 
 **Tujuan:** (1) kenaikan harga layanan **+50%** di seluruh platform atas

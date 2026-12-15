@@ -37,6 +37,13 @@ function special_page(string $path, array $seg): void {
     }
     /* fallback generik: tabel pages (semua halaman statis hasil scrape) */
     $slug = trim($path, '/');
+    /* FIX: alias URL lama → 301 redirect ke slug aktual di tabel pages
+       (sebelumnya /syarat-ketentuan selalu 404 karena slug aktualnya 'syarat') */
+    $aliases = ['syarat-ketentuan' => 'syarat', 'panduan-harga' => 'paket', 'paket-harga' => 'paket', 'layanan-paket' => 'paket-usaha'];
+    if (isset($aliases[$slug])) {
+        header('Location: /' . $aliases[$slug], true, 301);
+        exit;
+    }
     $p = data_one('pages', $slug);
     if (!$p) http404('Halaman tidak ditemukan: ' . $slug);
     page_start(($p['title'] ?: $p['h1']) . ' | Argolink', mb_substr($p['meta_desc'] ?? '', 0, 155));
@@ -139,9 +146,7 @@ function kalender_page(): void {
         '<div class="infobox">🗓️ Ingin deadline ini diingatkan? <a target="_blank" rel="noopener" href="' . e(wa_link('Halo Argolink, saya mau ikut program pengingat deadline kepatuhan (Kepatuhan Pro).')) . '">Tanya Kepatuhan Pro via WhatsApp</a>.</div></div></div></section>';
 }
 function biaya_page(): void {
-    $all = data_all('services');
-    $priced = array_values(array_filter($all, fn($s) => (int)($s['price_num'] ?? 0) > 0));
-    usort($priced, fn($a, $b) => ($a['price_num'] ?? 0) <=> ($b['price_num'] ?? 0));
+    $priced = svc_priced(); /* FIX: query slim + urut harga di SQL, bukan load semua kolom */
     $cats = [];
     foreach ($priced as $s) $cats[$s['category'] ?: 'Layanan'][] = $s;
     page_start('Daftar Biaya Layanan — Harga Transparan | Argolink', 'Daftar harga jasa pengurusan perizinan & sertifikasi Argolink — transparan, mulai dari ratusan ribu rupiah, garansi uang kembali.');
@@ -166,8 +171,7 @@ function katalog_page(): void {
     echo '</div></div></section>';
 }
 function industri_page(): void {
-    $all = data_all('services');
-    $inds = array_values(array_filter($all, fn($s) => strpos($s['slug'] ?? '', 'industri') === 0 || strpos($s['slug'] ?? '', 'nib-industri') === 0));
+    $inds = svc_industri(); /* FIX: query LIKE di SQL, bukan load seluruh tabel */
     page_start('Perizinan Per Industri — Kuliner, Tambang, Kesehatan | Argolink', 'Peta izin per industri: kuliner F&B, tambang & energi, kesehatan, konstruksi, logistik, pendidikan, dan lainnya.');
     echo '<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><b>Industri</b></div>' .
         '<h1>Perizinan per <em class="acc">Industri</em></h1><p class="lead">Setiap industri punya kombinasi izin berbeda — kami petakan yang paling sering dicari.</p></div></section>' .
@@ -219,20 +223,23 @@ function kontak_page(): void {
 }
 function sitemap_xml(): void {
     header('Content-Type: application/xml; charset=utf-8');
+    /* FIX: '/syarat-ketentuan' dihapus dari daftar statis (slug aktual: 'syarat',
+       ikut lewat loop pages di bawah) — daftar statis hanya route yang benar-benar ada */
     $urls = ['/', '/layanan', '/kbli', '/blog', '/panduan', '/glosarium', '/bandingkan', '/testimoni', '/wilayah',
         '/kalkulator', '/kalkulator-pajak', '/cek-izin', '/cek-dokumen', '/konsultasi', '/kalender-kepatuhan',
         '/biaya', '/katalog', '/industri', '/faq', '/tentang', '/kontak', '/garansi', '/mitra', '/lowongan-kerja',
-        '/kepatuhan-pro', '/solusi-korporat', '/bumdes', '/virtual-office', '/kanal-resmi', '/kebijakan-privasi', '/syarat-ketentuan'];
+        '/kepatuhan-pro', '/solusi-korporat', '/bumdes', '/virtual-office', '/kanal-resmi', '/kebijakan-privasi'];
     $today = date('Y-m-d');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($urls as $u) echo "<url><loc>" . e(SITE_URL . $u) . "</loc><lastmod>$today</lastmod></url>\n";
-    foreach (data_all('services') as $s) echo "<url><loc>" . e(SITE_URL . '/layanan/' . $s['slug']) . "</loc></url>\n";
-    foreach (data_all('kbli') as $k) echo "<url><loc>" . e(SITE_URL . '/kbli/' . $k['slug']) . "</loc></url>\n";
-    foreach (data_all('posts') as $p) echo "<url><loc>" . e(SITE_URL . '/' . $p['type'] . '/' . $p['slug']) . "</loc></url>\n";
-    foreach (data_all('hubs') as $h) echo "<url><loc>" . e(SITE_URL . '/wilayah/' . $h['slug']) . "</loc></url>\n";
-    foreach (data_all('glossary') as $g) echo "<url><loc>" . e(SITE_URL . '/glosarium/' . $g['slug']) . "</loc></url>\n";
-    foreach (data_all('comparisons') as $c) echo "<url><loc>" . e(SITE_URL . '/bandingkan/' . $c['slug']) . "</loc></url>\n";
-    foreach (data_all('jobs') as $j) echo "<url><loc>" . e(SITE_URL . '/lowongan-kerja/' . $j['slug']) . "</loc></url>\n";
-    foreach (data_all('pages') as $p) if ($p['slug'] && strpos($p['slug'], '/') === false) echo "<url><loc>" . e(SITE_URL . '/' . $p['slug']) . "</loc></url>\n";
+    /* FIX: sitemap kini hanya SELECT slug (bukan SELECT * — hemat ±80 MB memori di shared hosting) */
+    foreach (sitemap_slugs('services') as $s) echo "<url><loc>" . e(SITE_URL . '/layanan/' . $s['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('kbli') as $k) echo "<url><loc>" . e(SITE_URL . '/kbli/' . $k['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('posts') as $p) echo "<url><loc>" . e(SITE_URL . '/' . $p['type'] . '/' . $p['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('hubs') as $h) echo "<url><loc>" . e(SITE_URL . '/wilayah/' . $h['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('glossary') as $g) echo "<url><loc>" . e(SITE_URL . '/glosarium/' . $g['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('comparisons') as $c) echo "<url><loc>" . e(SITE_URL . '/bandingkan/' . $c['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('jobs') as $j) echo "<url><loc>" . e(SITE_URL . '/lowongan-kerja/' . $j['slug']) . "</loc></url>\n";
+    foreach (sitemap_slugs('pages') as $p) if ($p['slug'] && strpos($p['slug'], '/') === false) echo "<url><loc>" . e(SITE_URL . '/' . $p['slug']) . "</loc></url>\n";
     echo '</urlset>';
 }
