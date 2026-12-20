@@ -466,3 +466,58 @@ details.acc[open]::details-content{height:auto}
   .rv{opacity:1!important}
   .am-progress{display:none}
 }
+
+/* ================= DESIGN v2 — sesuai mockup argolink-desktop/mobile-baru =================
+   Nav putih pill, aksen serif-italic emas, tombol WA hijau tua, latar krem hangat,
+   connector dotted pada alur, kartu kategori/terpopuler lebih rapat & presisi. */
+
+/* --- 1. Latar krem hangat (bukan hijau dingin) --- */
+:root{--bg:#f5f7eb;--bg-soft:#eaf1de}
+
+/* --- 2. Nav putih (sesuai mockup) --- */
+header.site{background:#fff;box-shadow:0 4px 18px -6px rgba(12,35,23,.14);border-bottom:1px solid var(--border)}
+header.site.scrolled{box-shadow:0 14px 30px -12px rgba(12,35,23,.26)}
+.brand img{box-shadow:0 3px 10px rgba(12,35,23,.18);border-color:rgba(240,169,10,.5)}
+.brand .name{color:var(--green-900)}
+.brand .name i{color:var(--gold-deep)}
+.brand small{color:var(--ink-soft);opacity:.72}
+.menu>div>a{color:var(--ink)}
+.menu>div>a:hover,.menu>div.open>a{background:var(--emerald-soft);color:var(--green-800)}
+.menu>div>a::after{color:var(--gold-deep)}
+.lang{font-size:12.5px;font-weight:800;color:var(--ink-soft);border:1.5px solid var(--border-strong);border-radius:999px;padding:5px 11px;letter-spacing:.03em}
+.drop a span{color:var(--muted)}
+
+/* --- 3. Aksen heading: serif italic emas (identitas mockup) --- */
+em.acc{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:.005em}
+.hero-v2 h1 .acc{color:#ffc63a;font-size:1.1em}
+.cta-banner h2 em{font-family:var(--serif)}
+
+/* --- 4. Tombol WhatsApp hijau tua khas mockup --- */
+.btn-wa{background:linear-gradient(180deg,#0e6b34,#09521f);box-shadow:0 8px 22px -8px rgba(9,82,31,.55)}
+
+/* --- 5. Alur: garis dotted penghubung antar lingkaran nomor (desktop) --- */
+@media (min-width:881px){
+  .step:not(:last-child)::before{content:"";position:absolute;top:30px;left:calc(50% + 30px);width:calc(100% - 60px);border-top:2px dotted rgba(240,169,10,.55)}
+}
+
+/* --- 6. Kartu layanan utama: ikon emas (mockup), bukan hijau --- */
+.svc-card .ico{background:linear-gradient(180deg,#fff3d1,#ffe49a);border-color:rgba(240,169,10,.55)}
+
+/* --- 7. Kartu kategori & terpopuler: lebih rapat, ikon lebih kecil --- */
+.card.link{padding:20px 18px}
+.card.link .ico{width:44px;height:44px;font-size:20px;border-radius:12px;margin-bottom:12px}
+.card.link h3{font-size:1.02rem}
+.card .price{font-weight:800}
+.card.link:has(.meta)::after{content:"Konsultasi →";display:inline-flex;align-self:flex-start;margin-top:14px;padding:7px 14px;border:1.5px solid var(--green-600);color:var(--green-800);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;transition:.18s var(--ease-out)}
+.card.link:hover::after{background:var(--green-600);color:#fff}
+
+/* --- 8. Section head: H2 sedikit lebih besar ala mockup --- */
+h2{font-size:clamp(1.55rem,2.6vw,2.15rem)}
+
+/* --- 9. Drawer mobile tetap gelap: link putih di atas hijau (nav bar putih di semua ukuran) --- */
+@media (max-width:880px){
+  .menu>div>a{color:#fff}
+  .menu>div>a:hover,.menu>div.open>a{background:rgba(255,255,255,.12);color:var(--gold)}
+  .menu>div>a::after{color:var(--gold)}
+  .drop a span{color:#b9d6c2}
+}
