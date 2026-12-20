@@ -14,7 +14,7 @@
 | `.cpanel.yml` di root repo (instruksi deploy cPanel) | ✅ benar & lengkap |
 | Repo `gunaracorp/argolink-shared-hosting` | ✅ **public** — bisa di-clone cPanel **tanpa token** |
 | Clone anonim `https://github.com/gunaracorp/argolink-shared-hosting.git` | ✅ berhasil |
-| Repo Git di cPanel | ❌ **belum pernah dibuat** — makanya selama ini hanya bisa zip-upload |
+| Repo Git di cPanel | ✅ ada (`/home/argolink/repositories/argolink-shared-hosting`) — tapi checkout tertinggal, lihat **bagian 1.5** |
 
 Dua fakta penting tentang cPanel:
 
@@ -25,6 +25,34 @@ Dua fakta penting tentang cPanel:
    **FTP di Actions** — yang saat ini **di-skip otomatis** karena 3 secrets
    (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) belum diisi. CI tampak hijau
    karena job lint-nya jalan, tapi upload-nya dilewati.
+
+### 1.5 Playbook: "The system cannot deploy" (tombol deploy tidak muncul)
+
+Tercatat 20 Des 2026, terverifikasi langsung dari GitHub: checkout cPanel
+masih berhenti di commit **6d388c3 (10 Des 2026)** — **9 commit di belakang
+`main`**. Di commit itu `.cpanel.yml` **belum ada** (file ini baru masuk di
+`94d1dfa5`), sehingga syarat pertama cPanel ("valid `.cpanel.yml` di root")
+tidak terpenuhi → deploy dimatikan. Ini bukan kerusakan: checkout cPanel
+tidak maju dengan sendirinya (lihat fakta #1 di atas).
+
+**Solusi 2 klik — aman fast-forward (terbukti: `6d388c3` adalah leluhur
+langsung `main`, tidak mungkin konflik):**
+
+1. Tab **Pull or Deploy** → klik **Update from Remote** → checkout maju 9
+   commit (`.cpanel.yml`, DESIGN v2, `cpanel/auto-deploy.sh`, panduan ini).
+2. Klik **Deploy Head Commit** → live site langsung ke versi terbaru.
+
+Syarat kedua ("tidak ada perubahan yang tidak terikat") otomatis terpenuhi —
+folder repo di cPanel tidak pernah diedit manual. Bila suatu saat muncul
+"perubahan tak terikat", jalankan sekali di cPanel Terminal:
+
+```bash
+cd ~/repositories/argolink-shared-hosting && git reset --hard origin/main
+```
+
+Setelah cron (Langkah 3) terpasang, kondisi "tertinggal → cannot deploy"
+tidak akan terulang: script cron menarik & deploy otomatis tiap 10 menit,
+dan bila perlu melakukan `git reset --hard origin/main` sendiri.
 
 ---
 

@@ -19,7 +19,6 @@ set -u
 export PATH=/usr/local/bin:/usr/bin:/bin:$PATH
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-LOG="$HOME/.argolink-autodeploy.log"
 DEPLOYPATH="$HOME/public_html"
 
 log(){ echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
@@ -30,13 +29,19 @@ git fetch origin main --quiet 2>/dev/null || { log "fetch gagal (kondisi jaringa
 
 LOCAL=$(git rev-parse HEAD 2>/dev/null || echo "?")
 REMOTE=$(git rev-parse origin/main 2>/dev/null || echo "?")
-if [ "$LOCAL" = "$REMOTE" ]; then
+FORCE=${FORCE_DEPLOY:-0}
+# Deploy diperlukan bila: ada update di remote, ATAU public_html belum berisi
+# situs (deploy pertama pada clone baru), ATAU dijalankan dengan FORCE_DEPLOY=1.
+if [ "$LOCAL" = "$REMOTE" ] && [ -f "$DEPLOYPATH/index.php" ] && [ "$FORCE" != "1" ]; then
   log "ok: sudah terbaru ($LOCAL) — tidak ada aksi"
   exit 0
 fi
-
-log "update ditemukan: $LOCAL → $REMOTE — menarik & deploy..."
-git reset --hard origin/main --quiet
+if [ "$LOCAL" = "$REMOTE" ]; then
+  log "repo sudah terbaru ($LOCAL) — deploy karena public_html kosong / FORCE=1"
+else
+  log "update ditemukan: $LOCAL → $REMOTE — menarik & deploy..."
+  git reset --hard origin/main --quiet
+fi
 
 /bin/mkdir -p "$DEPLOYPATH"
 (test -f "$DEPLOYPATH/includes/config.php" && /bin/cp -f "$DEPLOYPATH/includes/config.php" "$HOME/.argolink-config-backup.php") || true
